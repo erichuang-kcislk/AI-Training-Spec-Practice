@@ -1,0 +1,7 @@
+flowchart TD
+    accTitle: 一個菱形用三個狀態判讀報修單在等誰
+    accDescr: 閱讀一張未結束的報修單，待指派表示等管理者指派，處理中表示等承辦處理，待確認表示等提單人確認。
+    Start(["查一張未結束的報修單"]) --> State{"目前是哪個狀態？"}
+    State -->|待指派| Manager(["等管理者<br/>指派"])
+    State -->|處理中| Handler(["等承辦<br/>處理"])
+    State -->|待確認| Reporter(["等提單人<br/>確認"])

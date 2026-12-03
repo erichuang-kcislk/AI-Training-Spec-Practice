@@ -1,0 +1,12 @@
+flowchart TD
+    accTitle: 依序檢查必填資料與選填照片
+    accDescr: 先檢查必填欄位，缺項回去補填。填齊後才判斷有沒有附照片，兩種情形都能成立報修單。
+    Submit(["提單人送出報修資料"]) --> Required{"三項必填<br/>都填了嗎？"}
+    Required -->|否| Retry["系統：提示缺項<br/>保留資料"]
+    Retry --> Complete["提單人：補填<br/>並再送出"]
+    Complete --> Required
+    Required -->|是| Photo{"有附照片嗎？"}
+    Photo -->|有| With["系統：連同照片<br/>成立報修單"]
+    Photo -->|沒有| Without["系統：用文字資料<br/>成立報修單"]
+    With --> Done(["送件完成，等待指派"])
+    Without --> Done

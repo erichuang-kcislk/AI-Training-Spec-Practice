@@ -182,6 +182,33 @@ html:has(#u4:not([hidden])) { scroll-behavior: auto; scroll-padding-top: var(--g
   .md-demo { display: block; }
   .grill-readable, .md-raw, #u4-md-text { max-height: none; overflow: visible; }
 }
+.flow-symbol-key { margin: 18px 0; }
+.flow-symbol-key > div {
+  display: grid; grid-template-columns: 74px minmax(0,1fr); gap: 2px 14px;
+  align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line);
+}
+.flow-symbol-key dt { display: contents; font-weight: 700; color: var(--navy); }
+.flow-symbol-key dd { grid-column: 2; margin: 0; line-height: 1.65; }
+.flow-glyph { grid-row: span 2; display: grid; place-items: center; height: 48px; color: var(--accent); }
+.flow-glyph::before { content: ""; display: block; width: 54px; height: 24px; background: var(--soft); border: 2px solid currentColor; }
+.flow-glyph[data-shape="end"]::before { border-radius: 20px; }
+.flow-glyph[data-shape="decision"]::before { width: 29px; height: 29px; transform: scaleX(1.3) rotate(45deg); }
+.flow-glyph[data-shape="data"]::before { width: 44px; transform: skewX(-20deg); }
+.flow-glyph[data-shape="arrow"]::before { content: "→"; width: auto; height: auto; border: 0; background: none; font: bold 42px/1 Arial,sans-serif; }
+.flow-example { max-width: 780px; margin: 18px auto 30px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+.flow-example p { margin: 4px 0; }
+.flow-example img { display: block; margin: 0 auto 12px; border: 0; max-width: 100%; height: auto; }
+.flow-example figcaption { padding-top: 9px; border-top: 1px solid var(--line); font-size: 16px; }
+.flow-example a { font-size: 15px; }
+@media(max-width:600px) {
+  .flow-symbol-key > div { grid-template-columns: 52px minmax(0,1fr); gap: 3px 10px; }
+  .flow-glyph { transform: scale(.78); }
+  .flow-example { padding: 8px; }
+}
+@media print {
+  .flow-example { break-inside: avoid; }
+  .flow-example img { max-height: 140mm; }
+}
 </style></head><body class="tabs-page"><div class="sticky-head"><header class="topbar"><div class="brand">林口康橋國際學校｜規格文件班</div><div class="top-links"><a href="../01_%E5%AD%B8%E5%93%A1%E8%AC%9B%E7%BE%A9%E8%88%87%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97.html">學員講義</a><a href="01_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_%E5%8E%9F%E5%A7%8B%E8%B3%87%E6%96%99.html">原始資料</a><a href="04_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_Excel%E6%B5%81%E7%A8%8B%E8%A1%A8.xlsx" download>下載 Excel 公版</a><a href="../03_%E6%88%91%E7%9A%84%E8%AA%B2%E5%A0%82%E7%B4%80%E9%8C%84.txt" download>下載課堂紀錄</a><button type="button" id="print-guide">列印／存成 PDF</button></div></header><nav class="tabbar" aria-label="單元"><a href="#u1" data-tab="u1">單元一　5W1H</a><a href="#u2" data-tab="u2">單元二　寫作六招</a><a href="#u3" data-tab="u3">單元三　GrillMe 追問</a><a href="#u4" data-tab="u4">單元四　Markdown</a><a href="#u5" data-tab="u5">單元五　流程圖</a><a href="#u6" data-tab="u6">單元六　驗收與交付</a><a href="#u7" data-tab="u7">單元七　帶回單位</a></nav></div><div class="layout single"><main id="main"><div class="page-note">講師講到哪個單元，就點上方的分頁。每個分頁照順序做：先動手，再勾選，最後對答案。勾選不會存檔，答案請寫在課堂紀錄。</div><h1>規格文件班課堂練習：七個單元，一頁做完</h1>
 <section class="tab-panel" id="u1" aria-label="單元一　5W1H">
 
@@ -1050,7 +1077,7 @@ html:has(#u4:not([hidden])) { scroll-behavior: auto; scroll-padding-top: var(--g
 </tbody></table></div>
 <p>答不出來的沒關係，那正是等一下讓 AI 追問、或回單位問人的地方。挑一段<strong>起點和結果都說得出來的小流程</strong>，例如一種申請、預約或登記；太大的系統先切一段。</p>
 <p>想跟著教材一起做的人，可以用設備報修範例：起點是「改善現有做法」，素材是<a href="01_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_%E5%8E%9F%E5%A7%8B%E8%B3%87%E6%96%99.html">原始資料</a>的 S01、S02；AI 追問時，到 S03 找答案，附 C 編號回答。</p>
-<details class="source-card"><summary>展開：S01 現況與 S02 希望改善的流程（單元三貼給 AI）</summary><div class="code-card"><div class="code-tools"><span>S01 現況與 S02 希望改善的流程</span><button type="button" data-copy="copy-10" aria-label="複製S01 現況與 S02 希望改善的流程">複製此段</button></div><pre id="copy-10" tabindex="0">## S01 現況與問題
+<details class="source-card"><summary>展開：S01 現況與 S02 希望改善的流程（單元三貼給 AI）</summary><div class="code-card"><div class="code-tools"><span>S01 現況與 S02 希望改善的流程</span><button type="button" data-copy="copy-11" aria-label="複製S01 現況與 S02 希望改善的流程">複製此段</button></div><pre id="copy-11" tabindex="0">## S01 現況與問題
 
 同仁發現教室設備有問題時，用訊息找人協助。處理結果可能散在不同對話，提單人不易知道是否有人接手、現在進度及是否需要補充資料。
 
@@ -1097,7 +1124,7 @@ html:has(#u4:not([hidden])) { scroll-behavior: auto; scroll-padding-top: var(--g
 
 不要讓 AI 直接補上期限、附件大小、真實管理者或自動結案規則。</pre></div></details>
 
-<details class="source-card"><summary>展開：S03 設備報修的補充回答（用這個案例時，依題目查找來源）</summary><div class="code-card"><div class="code-tools"><span>S03 設備報修的補充回答</span><button type="button" data-copy="copy-11" aria-label="複製S03 設備報修的補充回答">複製此段</button></div><pre id="copy-11" tabindex="0">## S03 AI 追問後的補充訪談
+<details class="source-card"><summary>展開：S03 設備報修的補充回答（用這個案例時，依題目查找來源）</summary><div class="code-card"><div class="code-tools"><span>S03 設備報修的補充回答</span><button type="button" data-copy="copy-12" aria-label="複製S03 設備報修的補充回答">複製此段</button></div><pre id="copy-12" tabindex="0">## S03 AI 追問後的補充訪談
 
 **閱讀時點：AI 開始追問後，再依問題來這裡找答案。** 這些是虛構業務代表的回答（第一題由講師在台上示範）。這些是本教材新增的教學條件，在本案例中可引用；真實業務須重新確認，不能直接套用。
 
@@ -1716,8 +1743,107 @@ R04 寫仍有問題時「由管理者重新指派」，對嗎？</p>
 <p class="tab-next"><a href="#u5">下一個：單元五 流程圖 →</a></p></section><section class="tab-panel" id="u5" aria-label="單元五　流程圖">
 
 <h2 id="section-13">單元五：畫出好的流程圖</h2>
-<p><strong>這一段要做</strong>：先用六個原則找出一張錯圖的毛病，再用 Excel 一步一格排出自己系統的流程，請 AI 畫圖，貼回文件走讀。</p>
-<p><strong><a href="#u5-practice">① 勾選：這張圖哪裡錯</a>　<a href="#u5-answers">② 對答案</a>　<a href="#flow-excel">③ 動手：Excel 排流程</a>　<a href="#flow-to-mermaid">④ 動手：請 AI 畫圖</a>　<a href="#flow-preview">⑤ 動手：貼回文件走讀</a>　<a href="#flow-reference">範例圖</a></strong></p>
+<p>先看五個基本圖形，再用設備報修試走菱形的兩條路、三條路。接著用六個原則找錯、用 Excel 排出自己的流程，最後把圖放回規格第 4.2 節。</p>
+<p><a href="#flow-symbols">基本圖形</a>　<a href="#flow-diamond">菱形怎麼畫</a>　<a href="#flow-multiple">超過兩條路怎麼畫</a>　<a href="#flow-rules">六個原則</a></p>
+<p><a href="#u5-practice">找錯題</a>　<a href="#u5-answers">對答案</a>　<a href="#flow-excel">Excel 排流程</a>　<a href="#flow-to-mermaid">請 AI 畫圖</a>　<a href="#flow-preview">貼回文件走讀</a>　<a href="#flow-reference">範例圖</a></p>
+<p><a id="flow-symbols"></a></p>
+<h3>1 認識流程圖的基本圖形</h3>
+<p>拿設備報修來看。導師發現投影機故障，送出報修單。哪一格表示事情開始？哪一格要做事？從哪一格起，填齊和漏填的人會走不同的路？</p>
+<dl class="flow-symbol-key">
+<div><dt><span class="flow-glyph" data-shape="end" aria-hidden="true"></span>橢圓或膠囊形｜開始、結束</dt><dd>框裡寫啟動事件或走到這裡的結果。整張報修圖可以從「提單人發現設備故障」開始，分別在「已結案」或「已取消」結束。</dd></div>
+<div><dt><span class="flow-glyph" data-shape="action" aria-hidden="true"></span>長方形｜一個處理動作</dt><dd>框裡寫誰做什麼。例如「管理者：指定承辦」。如果一句裡有兩個人分別做事，就讓每個人各有一格，交接點才看得見。</dd></div>
+<div><dt><span class="flow-glyph" data-shape="decision" aria-hidden="true"></span>菱形｜判斷、選路</dt><dd>框內放一個會改變下一步的問題，例如「三項必填都填了嗎？」。每條出口標上答案，箭頭指向該答案的下一步。</dd></div>
+<div><dt><span class="flow-glyph" data-shape="data" aria-hidden="true"></span>平行四邊形｜資料輸入、輸出</dt><dd>想讓讀者注意「傳進來或交出去的是什麼」時使用。例如輸入「地點、設備、問題描述」，或輸出「報修單目前狀態」。如果要交代操作人，則可把「提單人：送出報修資料」寫在動作框。</dd></div>
+<div><dt><span class="flow-glyph" data-shape="arrow" aria-hidden="true"></span>箭頭｜下一步的方向</dt><dd>由前一步連到下一步，箭頭尖端指向要去的框。缺資料需補填時，把箭頭接回「提單人：補填並送出」，讓讀者能繼續沿線走。</dd></div>
+</dl>
+
+<details>
+<summary>其他常見圖形：文件、資料儲存、連接點與泳道</summary>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>看見什麼</th>
+<th>用在哪裡</th>
+<th>讀圖時怎麼念</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>底邊呈波浪形的文件框</td>
+<td>表示流程會收到或產出一份文件。</td>
+<td>「這一步會交出一份維修紀錄。」</td>
+</tr>
+<tr>
+<td>圓柱形的資料儲存</td>
+<td>表示需要保存、之後可取回的資料。</td>
+<td>「這裡保存報修紀錄。」</td>
+</tr>
+<tr>
+<td>帶字母或數字的小圓圈</td>
+<td>同頁的接續點。成對使用同一標號，讓長線容易追。</td>
+<td>「從 A 接到另一個 A，繼續下一步。」</td>
+</tr>
+<tr>
+<td>分隔成橫列或直欄的泳道</td>
+<td>按角色或單位分區，框放進負責那一步的泳道。</td>
+<td>「箭頭從提單人跨到管理者，工作在這裡交手。」</td>
+</tr>
+</tbody></table></div>
+<p><img src="%E5%9C%96%E7%89%87/%E6%B5%81%E7%A8%8B%E5%9C%96_%E5%9F%BA%E6%9C%AC%E7%AC%A6%E8%99%9F.svg" alt="流程圖符號總覽，包含五個基本元素及四種補充畫法"></p>
+<p><a href="%E5%9C%96%E7%89%87/%E6%B5%81%E7%A8%8B%E5%9C%96_%E5%9F%BA%E6%9C%AC%E7%AC%A6%E8%99%9F.svg">開啟放大版符號總覽</a>　<a href="https://support.microsoft.com/en-us/visio/create-a-basic-flowchart-in-visio" target="_blank" rel="noopener noreferrer">Microsoft 的基本流程圖圖形說明</a></p>
+</details>
+
+<h4 id="flow-diamond">先畫一個菱形：資料漏填，往哪裡走？</h4>
+
+<p>根據設備報修的 F01、F02，地點、設備、問題描述都要填。把「系統：檢查報修單」改成一句有答案的問題，框裡寫「三項必填都填了嗎？」。<strong>是</strong>的箭頭接到成立報修單**；否**的箭頭接到提示缺項、保留資料，再回到提單人補填的那一步。</p>
+<figure class="flow-example">
+
+<p><img src="%E5%9C%96%E7%89%87/%E8%8F%B1%E5%BD%A2_%E5%BF%85%E5%A1%AB%E6%AA%A2%E6%9F%A5.svg" alt="判斷三項必填欄位。是則成立報修單；否則提示缺項、保留資料，回到提單人補填後再送出。"></p>
+<figcaption>用手指走一次：如果「問題描述」空白，何時才會成立報修單？沿著「否」回到送出，再走一次判斷。</figcaption>
+
+<p><a href="%E5%9C%96%E7%89%87/%E8%8F%B1%E5%BD%A2_%E5%BF%85%E5%A1%AB%E6%AA%A2%E6%9F%A5.svg">放大必填檢查圖</a></p>
+</figure>
+
+<h4 id="flow-multiple">超過兩條路：先看是不是同一個問題</h4>
+
+<p><strong>同一題有三個可能答案，就畫一個菱形、三條出口</strong>。以一張尚未結束的報修單為例，想知道它現在在等誰，只要讀「目前狀態」。單據在同一時間只會有一個狀態。三條箭頭各自標明狀態，沿著線就能讀出下一步。</p>
+<ul>
+<li><strong>待指派</strong> → 等管理者指定承辦。</li>
+<li><strong>處理中</strong> → 等承辦處理並送出結果。</li>
+<li><strong>待確認</strong> → 等提單人確認處理結果。</li>
+</ul>
+<figure class="flow-example">
+
+<p><img src="%E5%9C%96%E7%89%87/%E8%8F%B1%E5%BD%A2_%E4%B8%80%E9%A1%8C%E4%B8%89%E6%A2%9D%E8%B7%AF.svg" alt="一個菱形問目前是哪個狀態。待指派通往等管理者指派，處理中通往等承辦處理，待確認通往等提單人確認。"></p>
+<figcaption>這張小圖只回答「未結束的單現在在等誰」。走到任一個結果，這次查閱就完成了。若要查所有報修單，還要把「已結案」與「已取消」涵蓋進來。</figcaption>
+
+<p><a href="%E5%9C%96%E7%89%87/%E8%8F%B1%E5%BD%A2_%E4%B8%80%E9%A1%8C%E4%B8%89%E6%A2%9D%E8%B7%AF.svg">放大三條出口圖</a></p>
+</figure>
+
+<p><strong>碰到兩個不同的問題，各畫一個菱形</strong>。一張報修單可以同時「必填已齊」又「有附照片」。先判斷必填資料，漏填就補；填齊再問「有附照片嗎？」。依這個案例的 F01，照片選填，有照片和沒有照片都能成立報修單。</p>
+<figure class="flow-example">
+
+<p><img src="%E5%9C%96%E7%89%87/%E8%8F%B1%E5%BD%A2_%E5%88%86%E9%96%8B%E5%95%8F%E5%85%A9%E4%BB%B6%E4%BA%8B.svg" alt="兩個菱形依序判斷。先檢查必填，缺項回到補填；填齊再看是否附照片，有無照片都可完成送件。"></p>
+<figcaption>試走「必填已齊、沒有照片」這一筆。如果你的箭頭帶它去補照片，畫出的流程就和選填規則不同。</figcaption>
+
+<p><a href="%E5%9C%96%E7%89%87/%E8%8F%B1%E5%BD%A2_%E5%88%86%E9%96%8B%E5%95%8F%E5%85%A9%E4%BB%B6%E4%BA%8B.svg">放大連續判斷圖</a></p>
+</figure>
+
+<p>畫自己的圖時，逐條念「如果是＿＿，接著由＿＿做＿＿」。同一個判斷的答案要能分清楚，也要涵蓋這張圖會遇到的情況。如果條件會重疊，先確認兩件事都要做，還是哪一條優先；規則未定就把問題列入第 8 節的 Q。出口太多、線擠在一起時，可以把後續步驟分成小圖，並在每條出口寫明接到哪張圖。</p>
+<details>
+<summary>看 Mermaid 怎麼寫一個菱形的三條出口</summary>
+
+<div class="code-card"><div class="code-tools"><span>Mermaid 流程圖（含開頭與結尾，可直接貼進第 4.2 節）</span><button type="button" data-copy="copy-4" aria-label="複製Mermaid 流程圖（含開頭與結尾，可直接貼進第 4.2 節）">複製此段</button></div><pre id="copy-4" tabindex="0">```mermaid
+flowchart TD
+    Start([&quot;查一張未結束的報修單&quot;]) --&gt; State{&quot;目前是哪個狀態？&quot;}
+    State --&gt;|待指派| Manager([&quot;等管理者指派&quot;])
+    State --&gt;|處理中| Handler([&quot;等承辦處理&quot;])
+    State --&gt;|待確認| Reporter([&quot;等提單人確認&quot;])
+```</pre></div>
+<p>大括號裡寫判斷問題。三行都從同一個 <code>State</code> 出發；每行兩個直線之間是這條箭頭的條件。三張範例的完整原稿可分別開啟：<a href="%E5%9C%96%E7%89%87/%E8%8F%B1%E5%BD%A2_%E5%BF%85%E5%A1%AB%E6%AA%A2%E6%9F%A5.mmd">必填檢查</a>、<a href="%E5%9C%96%E7%89%87/%E8%8F%B1%E5%BD%A2_%E4%B8%80%E9%A1%8C%E4%B8%89%E6%A2%9D%E8%B7%AF.mmd">一題三條路</a>、<a href="%E5%9C%96%E7%89%87/%E8%8F%B1%E5%BD%A2_%E5%88%86%E9%96%8B%E5%95%8F%E5%85%A9%E4%BB%B6%E4%BA%8B.mmd">分開問兩件事</a>。</p>
+</details>
+
+<p><a id="flow-rules"></a></p>
 <h3>2 好流程圖的六個原則</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -1739,7 +1865,7 @@ R04 寫仍有問題時「由管理者重新指派」，對嗎？</p>
 </tr>
 <tr>
 <td>3 判斷寫成問句，出口都標條件</td>
-<td>每個菱形是是非題或選擇題，每條出去的線都寫條件。</td>
+<td>每個菱形只問一件事。兩路標是／否，多路標各自的實際結果；每條箭頭都找得到下一步。</td>
 <td>菱形只寫「確認」；有一條線沒有標是或否。</td>
 </tr>
 <tr>
@@ -1944,7 +2070,7 @@ R04 寫仍有問題時「由管理者重新指派」，對嗎？</p>
 </div>
 
 <p>改好的圖長這樣（正確預備圖），可以和自己 AI 畫的圖對照：</p>
-<img src="%E5%9C%96%E7%89%87/%E6%B5%81%E7%A8%8B%E5%9C%96_%E6%AD%A3%E7%A2%BA%E9%A0%90%E5%82%99%E5%9C%96.svg" alt="流程圖_正確預備圖"><div class="code-card"><div class="code-tools"><span>Mermaid 流程圖（含開頭與結尾，可直接貼進第 4.2 節）</span><button type="button" data-copy="copy-13" aria-label="複製Mermaid 流程圖（含開頭與結尾，可直接貼進第 4.2 節）">複製此段</button></div><pre id="copy-13" tabindex="0">```mermaid
+<img src="%E5%9C%96%E7%89%87/%E6%B5%81%E7%A8%8B%E5%9C%96_%E6%AD%A3%E7%A2%BA%E9%A0%90%E5%82%99%E5%9C%96.svg" alt="流程圖_正確預備圖"><div class="code-card"><div class="code-tools"><span>Mermaid 流程圖（含開頭與結尾，可直接貼進第 4.2 節）</span><button type="button" data-copy="copy-14" aria-label="複製Mermaid 流程圖（含開頭與結尾，可直接貼進第 4.2 節）">複製此段</button></div><pre id="copy-14" tabindex="0">```mermaid
 flowchart TD
     S([&quot;開始：提單人發現設備問題&quot;]) --&gt; A[&quot;提單人：填地點、設備、問題描述並送出&quot;]
     A --&gt; B{&quot;系統：三項必填都有填？&quot;}
@@ -1997,13 +2123,13 @@ flowchart TD
 <td>這一步不順利時怎麼走：回到第幾步、交給誰，或結束。狀態有變就在括號寫出來。</td>
 </tr>
 </tbody></table></div>
-<div class="excel-card"><p><a class="button-link" href="04_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_Excel%E6%B5%81%E7%A8%8B%E8%A1%A8.xlsx" download>下載 Excel 流程公版（.xlsx）</a></p><p class="excel-note">用 Excel 開啟後，在下方空白公版填寫；寫完框選四列（含左邊的列名）複製給 AI。以下是公版內容預覽。</p><h4>上方：設備報修範例</h4><div class="table-wrap"><table class="excel-table"><tr><th>順序</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><th>誰</th><td>提單人</td><td>系統</td><td>管理者</td><td>承辦</td><td>提單人</td><td>系統</td></tr><tr><th>做什麼</th><td>填地點、設備、問題描述並送出</td><td>三項必填都有填？有就成立報修單（待指派）</td><td>指定承辦（處理中）</td><td>填處理結果並送出</td><td>處理結果有填就等提單人確認（待確認）：修好了嗎？</td><td>結案（已結案）</td></tr><tr><th>例外或不是時</th><td></td><td>沒填齊：提示缺項，保留已填內容，回第 1 步</td><td>指定承辦之前，提單人可以取消：結束（已取消）</td><td>結果空白：提示補填，留在第 4 步（處理中）</td><td>仍有問題：填原因，退回第 4 步由原承辦處理（處理中）；原因空白：提示補填，留在第 5 步（待確認）</td><td></td></tr></table></div><h4>下方：空白公版</h4><div class="table-wrap"><table class="excel-table"><tr><th>順序</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr><tr><th>誰</th><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><th>做什麼</th><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><th>例外或不是時</th><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></table></div></div><div class="code-card"><div class="code-tools"><span>空白公版：沒有 Excel 時，可複製貼到 Excel 或 Google 試算表</span><button type="button" data-copy="copy-15" aria-label="複製空白公版：沒有 Excel 時，可複製貼到 Excel 或 Google 試算表">複製此段</button></div><pre id="copy-15" tabindex="0">順序	1	2	3	4	5	6	7	8
+<div class="excel-card"><p><a class="button-link" href="04_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_Excel%E6%B5%81%E7%A8%8B%E8%A1%A8.xlsx" download>下載 Excel 流程公版（.xlsx）</a></p><p class="excel-note">用 Excel 開啟後，在下方空白公版填寫；寫完框選四列（含左邊的列名）複製給 AI。以下是公版內容預覽。</p><h4>上方：設備報修範例</h4><div class="table-wrap"><table class="excel-table"><tr><th>順序</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><th>誰</th><td>提單人</td><td>系統</td><td>管理者</td><td>承辦</td><td>提單人</td><td>系統</td></tr><tr><th>做什麼</th><td>填地點、設備、問題描述並送出</td><td>三項必填都有填？有就成立報修單（待指派）</td><td>指定承辦（處理中）</td><td>填處理結果並送出</td><td>處理結果有填就等提單人確認（待確認）：修好了嗎？</td><td>結案（已結案）</td></tr><tr><th>例外或不是時</th><td></td><td>沒填齊：提示缺項，保留已填內容，回第 1 步</td><td>指定承辦之前，提單人可以取消：結束（已取消）</td><td>結果空白：提示補填，留在第 4 步（處理中）</td><td>仍有問題：填原因，退回第 4 步由原承辦處理（處理中）；原因空白：提示補填，留在第 5 步（待確認）</td><td></td></tr></table></div><h4>下方：空白公版</h4><div class="table-wrap"><table class="excel-table"><tr><th>順序</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr><tr><th>誰</th><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><th>做什麼</th><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><th>例外或不是時</th><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></table></div></div><div class="code-card"><div class="code-tools"><span>空白公版：沒有 Excel 時，可複製貼到 Excel 或 Google 試算表</span><button type="button" data-copy="copy-16" aria-label="複製空白公版：沒有 Excel 時，可複製貼到 Excel 或 Google 試算表">複製此段</button></div><pre id="copy-16" tabindex="0">順序	1	2	3	4	5	6	7	8
 誰								
 做什麼								
 例外或不是時								</pre></div>
 
 <p>範例也可以直接複製到 Excel：</p>
-<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-4" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-4" tabindex="0">順序	1	2	3	4	5	6
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-5" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-5" tabindex="0">順序	1	2	3	4	5	6
 誰	提單人	系統	管理者	承辦	提單人	系統
 做什麼	填地點、設備、問題描述並送出	三項必填都有填？有就成立報修單（待指派）	指定承辦（處理中）	填處理結果並送出	處理結果有填就等提單人確認（待確認）：修好了嗎？	結案（已結案）
 例外或不是時		沒填齊：提示缺項，保留已填內容，回第 1 步	指定承辦之前，提單人可以取消：結束（已取消）	結果空白：提示補填，留在第 4 步（處理中）	仍有問題：填原因，退回第 4 步由原承辦處理（處理中）；原因空白：提示補填，留在第 5 步（待確認）	
@@ -2013,11 +2139,11 @@ flowchart TD
 <p><a id="flow-to-mermaid"></a></p>
 <h3>5 貼給 AI 畫圖</h3>
 <p>用滑鼠框選四列（含左邊的列名），<code>Ctrl+C</code> 後貼給 AI，使用這段指令：</p>
-<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-5" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-5" tabindex="0">請把下面的 Excel 流程表畫成 Mermaid 流程圖（flowchart TD，由上到下）。
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-6" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-6" tabindex="0">請把下面的 Excel 流程表畫成 Mermaid 流程圖（flowchart TD，由上到下）。
 四列分別是：順序、誰、做什麼、例外或不是時怎麼走。
 畫法：
 1. 開始與結束用圓角框；每個動作用長方形，寫成「角色：動作」，角色照表上的名稱，不要換說法。
-2. 判斷用菱形、寫成問句，每條出去的線都標條件（是／否或選項）；提示、退回這類處理動作另畫成一步，不要寫在線上。
+2. 判斷用菱形，每個菱形只問一件事。同一題有三種以上互斥結果時，從同一個菱形畫多條出口，各標實際條件；不同問題分開判斷。每條線接到下一步。提示、退回等處理動作各畫成一步。
 3. 每條例外都要畫出去處（回到第幾步或結束），不能有斷掉的線。
 4. 括號裡的狀態名稱照抄，標在狀態真正改變的那一步；每個節點文字用雙引號包起來。
 5. 等待中可能發生兩件事時（例如管理者指定承辦，或提單人先取消），畫一個判斷「誰先操作？」，每個出口標條件，取消也畫成一步再接到結束。
@@ -2051,7 +2177,7 @@ flowchart TD
 <p><a id="flow-repair"></a></p>
 <h3>7 不對就用一句話請 AI 改</h3>
 <p>指出哪一步錯、應該怎麼走，並要求其他部分不變：</p>
-<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-6" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-6" tabindex="0">「[哪一步]」如果[條件]，應該[正確的走法]，不能[目前圖上的走法]。
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-7" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-7" tabindex="0">「[哪一步]」如果[條件]，應該[正確的走法]，不能[目前圖上的走法]。
 請只修正這條路徑，其他已確認的內容不要改，給我完整的新版 mermaid 區塊。
 [貼上目前的 Mermaid 原文]
 </pre></div>
@@ -2060,7 +2186,7 @@ flowchart TD
 <p><a id="flow-reference"></a></p>
 <h3>範例圖：設備報修的正確流程圖</h3>
 <p>這是用上方 Excel 範例畫出的流程圖，可以和自己的圖對照。用設備報修範例的人，來不及畫時可以貼進第 4.2 節，並標記為「課前預備」；用自己系統的人，來不及就先寫「流程圖待補」。</p>
-<img src="%E5%9C%96%E7%89%87/%E6%B5%81%E7%A8%8B%E5%9C%96_%E6%AD%A3%E7%A2%BA%E9%A0%90%E5%82%99%E5%9C%96.svg" alt="流程圖_正確預備圖"><div class="code-card"><div class="code-tools"><span>Mermaid 流程圖（含開頭與結尾，可直接貼進第 4.2 節）</span><button type="button" data-copy="copy-14" aria-label="複製Mermaid 流程圖（含開頭與結尾，可直接貼進第 4.2 節）">複製此段</button></div><pre id="copy-14" tabindex="0">```mermaid
+<img src="%E5%9C%96%E7%89%87/%E6%B5%81%E7%A8%8B%E5%9C%96_%E6%AD%A3%E7%A2%BA%E9%A0%90%E5%82%99%E5%9C%96.svg" alt="流程圖_正確預備圖"><div class="code-card"><div class="code-tools"><span>Mermaid 流程圖（含開頭與結尾，可直接貼進第 4.2 節）</span><button type="button" data-copy="copy-15" aria-label="複製Mermaid 流程圖（含開頭與結尾，可直接貼進第 4.2 節）">複製此段</button></div><pre id="copy-15" tabindex="0">```mermaid
 flowchart TD
     S([&quot;開始：提單人發現設備問題&quot;]) --&gt; A[&quot;提單人：填地點、設備、問題描述並送出&quot;]
     A --&gt; B{&quot;系統：三項必填都有填？&quot;}
@@ -2098,7 +2224,7 @@ flowchart TD
 <p><strong><a href="#u6-accept">① 動手：補驗收</a>　<a href="#u6-pair">② 動手：兩人一組提問</a>　<a href="#u6-handoff">③ 交給 AI 開發工具</a>　<a href="#u6-practice">④ 勾選：這份驗收能用嗎</a>　<a href="#u6-answers">⑤ 對答案</a></strong></p>
 <p><a id="u6-accept"></a></p>
 <h3>請 AI 補驗收與待確認</h3>
-<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-7" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-7" tabindex="0">請依目前的規格與流程圖，完成第 7 節。
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-8" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-8" tabindex="0">請依目前的規格與流程圖，完成第 7 節。
 1. 寫三個驗收案例：正常完成、例外（退回或缺資料）、權限邊界各一個，編號用 AC01～AC03。照範本第 7 節的表格，一列一個案例，三段式：前提、操作、看得到的結果，並寫對應的 R 編號。人用代號（例如 A 申請人、B 沒有權限的同仁），資料用虛構的例子。
 2. 在驗收表下方列「規則與驗收對照」表，沒有案例的規則寫「尚無案例，待補」。
 3. 寫案例時發現規格不清楚的地方，列成新的 Q（問題、問誰、影響哪裡），「未回答前怎麼做」寫「先不做」；不要直接改規則。
@@ -2107,7 +2233,7 @@ flowchart TD
 規格：[從檔案貼上目前的規格全文，包含第 4.2 節的流程圖]
 </pre></div>
 <p>用設備報修範例的人，可以用 S04 的角色代號與練習資料：</p>
-<details class="source-card"><summary>展開：S04 練習資料與角色代號（單元六貼給 AI）</summary><div class="code-card"><div class="code-tools"><span>S04 練習資料與角色代號</span><button type="button" data-copy="copy-12" aria-label="複製S04 練習資料與角色代號">複製此段</button></div><pre id="copy-12" tabindex="0">## S04 練習資料與模擬現象
+<details class="source-card"><summary>展開：S04 練習資料與角色代號（單元六貼給 AI）</summary><div class="code-card"><div class="code-tools"><span>S04 練習資料與角色代號</span><button type="button" data-copy="copy-13" aria-label="複製S04 練習資料與角色代號">複製此段</button></div><pre id="copy-13" tabindex="0">## S04 練習資料與模擬現象
 
 以下都可用文字走讀，不需要實際報修系統。代號 A、B、H、M 是教學角色，沒有帳號或真實身分。
 
@@ -2149,7 +2275,7 @@ T09 沒有提供伺服器、資料庫或網路證據。可以記錄現象與轉�
 <p><a id="u6-handoff"></a></p>
 <h4>4 交給 AI 開發工具：用開場指令交代規則</h4>
 <p>把規格檔放進開發專案的資料夾，開新對話，先貼這段開場指令：</p>
-<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-8" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-8" tabindex="0">你是這個專案的開發者。請先完整閱讀「[規格檔名].md」，它是這次唯一的需求來源。
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-9" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-9" tabindex="0">你是這個專案的開發者。請先完整閱讀「[規格檔名].md」，它是這次唯一的需求來源。
 
 開始寫程式之前：
 1. 用條列整理你理解的角色、狀態與主要規則，列出規格中不清楚、互相矛盾或缺少的地方。
@@ -2459,7 +2585,7 @@ Q09 哪裡有問題？</p>
 <li>貼下面的指令給 AI，請它依「問誰」分組。</li>
 <li>確認 AI 沒有替你回答、沒有多加問題，再把清單貼進課堂紀錄的「單元七」。</li>
 </ol>
-<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-9" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-9" tabindex="0">請依我規格第 8 節的待確認，整理成「回單位要問的清單」：
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-10" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-10" tabindex="0">請依我規格第 8 節的待確認，整理成「回單位要問的清單」：
 1. 依「問誰」分組，一個人一組。
 2. 每題改寫成對方看得懂、可以直接回答的問題，後面附一句為什麼要問（影響哪裡）。
 3. 標出最優先的三題：不回答就不能開始做的。

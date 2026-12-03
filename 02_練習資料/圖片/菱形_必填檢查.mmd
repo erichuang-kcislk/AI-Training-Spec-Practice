@@ -1,0 +1,9 @@
+flowchart TD
+    accTitle: 送出設備報修前的必填檢查
+    accDescr: 填齊地點、設備與問題描述才成立報修單。漏填時系統保留資料，提單人補填後重新送出。
+    Start(["發現設備故障"]) --> Submit["提單人：填寫或補齊<br/>報修資料後送出"]
+    Submit --> Check{"系統：三項必填<br/>都填了嗎？"}
+    Check -->|是| Create["系統：成立報修單"]
+    Create --> Done(["送件完成，狀態為待指派"])
+    Check -->|否| Missing["系統：提示缺項<br/>保留已填內容"]
+    Missing --> Submit
