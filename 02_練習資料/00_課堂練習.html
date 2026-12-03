@@ -93,25 +93,29 @@ html:has(.tabbar){scroll-padding-top:136px}.layout.single{grid-template-columns:
 html:has(#u3:not([hidden])) { scroll-padding-top: var(--grill-head-offset, 136px); }
 .grill-fields, .grill-output { min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: clamp(16px, 2vw, 26px); }
 .grill-builder fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
-.grill-builder legend, .grill-field { color: var(--navy); font-weight: 700; }
+.grill-builder legend, .grill-startbar strong, .grill-field { color: var(--navy); font-weight: 700; }
 .grill-builder legend { margin: 0 0 6px; padding: 0; }
+.grill-startbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 6px; }
 .grill-modes label, .grill-lenses label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; margin: 2px 3px 4px 0; padding: 4px 9px; border: 1px solid var(--line); border-radius: 7px; font-size: 15px; }
 .grill-builder input[type=radio] { accent-color: var(--accent); }
 .grill-builder label:has(input[type=radio]:checked) { border-color: var(--accent); color: var(--navy); background: var(--soft); }
 .grill-discover { padding: 12px 14px; margin: 10px 0; background: var(--wash); border-radius: 8px; }
-.grill-discover p, .grill-output p, .grill-draft p { margin: 6px 0; font-size: 15px; }
+.grill-discover p, .grill-output p, .grill-examples > p { margin: 6px 0; font-size: 15px; }
 .grill-builder details { margin: 12px 0; padding: 8px 12px; background: white; }
 .grill-builder summary { font-size: 16px; }
-.grill-example-actions, .grill-counts, .grill-output-actions, .grill-draft { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.grill-example-actions, .grill-counts { padding: 8px 0 2px; }
-.grill-example-actions button, .grill-draft button { background: white; color: var(--accent); padding: 4px 10px; min-height: 34px; font-size: 14px; }
+.grill-example-group { display: grid; grid-template-columns: 6.5em minmax(0,1fr); align-items: start; gap: 4px 8px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.grill-example-group strong { padding-top: 3px; color: var(--navy); }
+.grill-example-actions, .grill-counts, .grill-output-actions, .grill-draft-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.grill-counts { padding: 8px 0 2px; }
+.grill-example-actions button, .grill-draft-actions button { background: white; color: var(--accent); border: 1px solid var(--line); padding: 4px 10px; min-height: 34px; font-size: 14px; }
+.grill-draft-actions [data-fill="clear"] { border-color: var(--accent); }
+.grill-example-actions button:hover, .grill-draft-actions button:hover { background: var(--soft); }
 .grill-field { display: grid; gap: 5px; margin: 14px 0; font-size: 17px; }
 .grill-field :is(input,textarea), .grill-counts input { width: 100%; min-width: 0; padding: 8px 10px; font-family: inherit; font-weight: 400; font-size: 16px; line-height: 1.55; color: var(--ink); border: 1px solid #bcb4ce; border-radius: 7px; background: white; }
 .grill-field textarea { resize: vertical; }
 .grill-field :is(input,textarea):focus-visible { outline: 3px solid #f1ac38; outline-offset: 2px; }
 .grill-counts input { width: 4em; }
-.grill-draft { margin-top: 16px; }
-.grill-draft p { flex: 1 1 200px; color: var(--muted); }
+.grill-draft-note { margin: 16px 0 0; font-size: 15px; color: var(--muted); }
 .grill-feedback { margin: 0; font-size: 15px; color: var(--accent); }
 .grill-feedback:empty { display: none; }
 .grill-output { position: sticky; top: var(--grill-head-offset, 136px); background: #fbfafd; border-color: #cdc5e6; }
@@ -125,11 +129,14 @@ html:has(#u3:not([hidden])) { scroll-padding-top: var(--grill-head-offset, 136px
   .grill-output { position: static; }
   .grill-output pre { max-height: 320px; }
 }
+@media(max-width:560px) {
+  .grill-example-group { grid-template-columns: 1fr; }
+}
 @media print {
   .grill-builder { display: block; }
   .grill-output { position: static; }
   .grill-output pre { overflow: visible; max-height: none; }
-  .grill-builder button, .grill-preview-jump { display: none; }
+  .grill-builder button, .grill-preview-jump, .grill-examples, .grill-feedback { display: none; }
 }
 </style></head><body class="tabs-page"><div class="sticky-head"><header class="topbar"><div class="brand">林口康橋國際學校｜規格文件班</div><div class="top-links"><a href="../01_%E5%AD%B8%E5%93%A1%E8%AC%9B%E7%BE%A9%E8%88%87%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97.html">學員講義</a><a href="01_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_%E5%8E%9F%E5%A7%8B%E8%B3%87%E6%96%99.html">原始資料</a><a href="04_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_Excel%E6%B5%81%E7%A8%8B%E8%A1%A8.xlsx" download>下載 Excel 公版</a><a href="../03_%E6%88%91%E7%9A%84%E8%AA%B2%E5%A0%82%E7%B4%80%E9%8C%84.txt" download>下載課堂紀錄</a><button type="button" id="print-guide">列印／存成 PDF</button></div></header><nav class="tabbar" aria-label="單元"><a href="#u1" data-tab="u1">單元一　5W1H</a><a href="#u2" data-tab="u2">單元二　寫作六招</a><a href="#u3" data-tab="u3">單元三　GrillMe 追問</a><a href="#u4" data-tab="u4">單元四　生成與檢查</a><a href="#u5" data-tab="u5">單元五　流程圖</a><a href="#u6" data-tab="u6">單元六　驗收與交付</a><a href="#u7" data-tab="u7">單元七　帶回單位</a></nav></div><div class="layout single"><main id="main"><div class="page-note">講師講到哪個單元，就點上方的分頁。每個分頁照順序做：先動手，再勾選，最後對答案。勾選不會存檔，答案請寫在課堂紀錄。</div><h1>規格文件班課堂練習：七個單元，一頁做完</h1>
 <section class="tab-panel" id="u1" aria-label="單元一　5W1H">
@@ -1072,11 +1079,31 @@ html:has(#u3:not([hidden])) { scroll-padding-top: var(--grill-head-offset, 136px
 <div class="grill-builder" id="u3-form">
 <div class="grill-fields">
 <a class="grill-preview-jump" href="#u3-preview">跳到指令預覽與複製</a>
-<fieldset class="grill-modes"><legend>你目前想到哪裡？</legend>
+<div class="grill-startbar">
+<strong id="b-mode-label">你目前想到哪裡？</strong>
+<div class="grill-draft-actions"><button type="button" data-fill="clear">一鍵清空</button><button type="button" id="b-restore" hidden>還原草稿</button></div>
+</div>
+<fieldset class="grill-modes" aria-labelledby="b-mode-label">
 <label><input type="radio" name="b-mode" value="idea" checked> 還在找題目</label>
 <label><input type="radio" name="b-mode" value="now"> 改善現有做法</label>
 <label><input type="radio" name="b-mode" value="new"> 從頭開始</label>
 </fieldset>
+<details class="grill-examples" open><summary>用校園範例試填</summary>
+<p>點一個案例，就會切到對應的起點並帶入素材。你可以接著改成自己的經驗。</p>
+<div class="grill-example-group" role="group" aria-labelledby="b-cases-idea"><strong id="b-cases-idea">還在找題目</strong><div class="grill-example-actions">
+<button type="button" data-fill="roster">範例：社團名單抄兩遍</button>
+<button type="button" data-fill="student-card">範例：一直被問補卡進度</button>
+</div></div>
+<div class="grill-example-group" role="group" aria-labelledby="b-cases-now"><strong id="b-cases-now">改善現有做法</strong><div class="grill-example-actions">
+<button type="button" data-fill="car">範例：公務車借用</button>
+<button type="button" data-fill="repair">範例：設備報修</button>
+</div></div>
+<div class="grill-example-group" role="group" aria-labelledby="b-cases-new"><strong id="b-cases-new">從頭開始</strong><div class="grill-example-actions">
+<button type="button" data-fill="parent">範例：家長說明會報名</button>
+<button type="button" data-fill="book-swap">範例：首屆二手書交換</button>
+</div></div>
+</details>
+<p class="grill-feedback" role="status" id="b-feedback"></p>
 <div data-when="idea" class="grill-discover">
 <fieldset><legend>從哪種工作片段想起？</legend>
 <div class="grill-lenses">
@@ -1092,16 +1119,10 @@ html:has(#u3:not([hidden])) { scroll-padding-top: var(--grill-head-offset, 136px
 <p><strong>我選的題目</strong>是「讓活動承辦查各班回覆進度」。第一版從導師送出名單開始，到承辦看見已交和未交班級為止。活動簽到留到以後。</p>
 </details>
 </div>
-<details class="grill-examples"><summary>用校園範例試填</summary>
-<div class="grill-example-actions">
-<button type="button" data-fill="car">範例：公務車借用</button>
-<button type="button" data-fill="parent">範例：家長說明會報名</button>
-<button type="button" data-fill="repair">範例：設備報修</button>
-</div></details>
 <label class="grill-field"><span id="b-name-label">最近哪件事卡住了？</span><textarea id="b-name" data-material rows="2" placeholder="例：收活動名單時，我得逐班打開回覆，再把名字抄進同一張表。"></textarea></label>
 <label class="grill-field" data-when="now" hidden>上次是怎麼做的？卡在哪一步？<textarea id="b-now" data-material rows="2" placeholder="例：同仁先傳訊息問有沒有車，承辦再查紙本；兩邊的時段有時對不上。"></textarea></label>
 <label class="grill-field" data-when="new" hidden>為什麼現在需要？目前暫時怎麼處理？<textarea id="b-why" data-material rows="2" placeholder="例：今年第一次分場次辦說明會，目前由導師各自詢問，承辦還看不到各場人數。"></textarea></label>
-<label class="grill-field">如果改善了，誰會看見什麼改變？<textarea id="b-goal" data-material rows="2" placeholder="例：承辦打開名單，就看得到哪些班已回覆、哪些還要聯絡。"></textarea></label>
+<label class="grill-field"><span id="b-goal-label">下次再遇到這件事，希望哪一步輕鬆一點？（選填）</span><textarea id="b-goal" data-material rows="2" placeholder="例：我希望交出總表前，不必再把各班的名字重抄一次。"></textarea></label>
 <details class="grill-extra"><summary>補充範圍、角色和例外（選填）</summary>
 <div class="grill-extra-fields">
 <label class="grill-field">第一版從哪裡開始，到哪裡就算完成？<input id="b-scope" data-material type="text" placeholder="例：從同仁送出借用申請，到收到核准結果；還車留到以後。"></label>
@@ -1113,8 +1134,7 @@ html:has(#u3:not([hidden])) { scroll-padding-top: var(--grill-head-offset, 136px
 <details class="grill-settings"><summary>調整追問題數（每輪 <span id="b-round-label">5</span> 題，總共 <span id="b-total-label">20</span> 題）</summary>
 <div class="grill-counts"><label>每輪最多 <input id="b-round" type="number" min="1" max="10" value="5"> 題</label><label>整段最多 <input id="b-total" type="number" min="5" max="50" value="20"> 題</label></div>
 </details>
-<div class="grill-draft"><p>草稿保存在這個瀏覽器。請用虛構或去識別的內容。</p><button type="button" data-fill="clear">清空</button><button type="button" id="b-restore" hidden>還原草稿</button></div>
-<p class="grill-feedback" role="status" id="b-feedback"></p>
+<p class="grill-draft-note">草稿保存在這個瀏覽器。請用虛構或去識別的內容。</p>
 </div>
 <aside class="grill-output" aria-labelledby="u3-preview">
 <h4 id="u3-preview">你的追問指令</h4>
@@ -2591,21 +2611,35 @@ let opened=[];window.addEventListener('beforeprint',()=>{opened=[...document.que
     idea: {
       title: '還在找題目', label: '最近哪件事卡住了？',
       hint: '例：收活動名單時，我得逐班打開回覆，再把名字抄進同一張表。',
+      goalLabel: '下次再遇到這件事，希望哪一步輕鬆一點？（選填）',
+      goalHint: '例：我希望交出總表前，不必再把各班的名字重抄一次。',
       start: '先根據我的工作片段問一個和上次經驗有關的問題；如果還沒寫片段，就先問我最近一次遇到什麼事。等我回答後，根據我的經驗提兩個範圍夠小的題目，各寫誰開始、到哪裡結束，標為 AI 建議。等我選定，再分辨是改善現有做法或從頭開始，進入需求追問。'
     },
     now: {
       title: '改善現有做法', label: '這次想改善哪件事？',
       hint: '例：同仁想借公務車，得先打電話問承辦有沒有空車。',
+      goalLabel: '如果改善了，誰會看見什麼改變？',
+      goalHint: '例：借車的同仁自己就查得到空檔，承辦也看得到同一天的申請。',
       start: '先沿著上一次實際發生的流程釐清交接與卡點，再問希望改變哪一步、第一版做到哪裡。分開記錄現況與希望，別把期待當成既有制度。'
     },
     new: {
       title: '從頭開始', label: '哪項新工作需要一套做法？',
       hint: '例：今年要分場次辦新生家長說明會，希望家長能自己選場次。',
+      goalLabel: '第一版做好時，誰要能完成什麼事？',
+      goalHint: '例：家長能選一個說明會場次，並查到自己報了哪一場。',
       start: '先問為什麼現在需要、誰會先用，以及第一版從哪件事開始、做到哪裡結束。區分已存在的暫行做法與想建立的流程，沒有依據的現況留待追問。'
     }
   };
 
   const examples = {
+    roster: {
+      mode: 'idea', lens: 'repeat',
+      'b-name': '上週五收社團名單時，有的班傳試算表，有的班傳照片。我把名字逐筆抄到總表，交出去才發現少了一班。'
+    },
+    'student-card': {
+      mode: 'idea', lens: 'progress',
+      'b-name': '週一有兩位導師來問學生證補發好了沒。我翻過申請表，又打電話問同仁，才知道其中一張已經可以領了。'
+    },
     car: {
       mode: 'now', 'b-name': '公務車借用：同仁查空檔、申請，由總務組核准。',
       'b-now': '同仁洽公前先用紙本登記，有時到領車時才發現兩人登記了同一時段。',
@@ -2618,12 +2652,21 @@ let opened=[];window.addEventListener('beforeprint',()=>{opened=[...document.que
     },
     parent: {
       mode: 'new', 'b-name': '新生家長說明會首次分場次辦理，想讓家長自己選場次。',
-      'b-why': '目前由導師各自詢問，再交承辦彙整。承辦在彙整前看不到各場人數。',
+      'b-why': '往年只有一場，今年第一次讓家長選場次。導師只能先口頭記下意願，教務處還沒有分場報名的流程。',
       'b-goal': '家長能確認自己報了哪一場；承辦隨時查得到各場人數。',
       'b-scope': '先做選場次、報名與取消；現場簽到暫不納入。',
       'b-who': '家長報名、教務處承辦安排場次；名額由誰核定仍待確認。',
       'b-data': '說明會的場次清單、各場報名紀錄。',
       'b-unknown': '額滿時要停止報名還是開放候補？先問活動承辦。'
+    },
+    'book-swap': {
+      mode: 'new', 'b-name': '圖書館下學期想辦第一屆二手書交換，先讓各班登記願意帶來的書。',
+      'b-why': '活動剛提出，還沒有收書流程或舊表單。圖書館得先知道有哪些書，才能安排交換日。',
+      'b-goal': '導師能登記班上要帶的書，圖書館承辦能按班級核對收書清單。',
+      'b-scope': '從導師登記書名，到承辦確認收書清單。現場如何換書留到下一階段。',
+      'b-who': '導師代班級登記，圖書館承辦核對清單並確認活動規則。',
+      'b-data': '提供書籍的班級、書名、冊數。',
+      'b-unknown': '哪些書況可以收？登記後還能更換書目嗎？這兩件事要問圖書館承辦。'
     },
     repair: {
       mode: 'now', 'b-name': '教室設備報修：同仁提出報修後能查到誰接手、處理到哪裡。',
@@ -2659,7 +2702,9 @@ let opened=[];window.addEventListener('beforeprint',()=>{opened=[...document.que
     return Number.isFinite(number) ? Math.min(+input.max, Math.max(+input.min, Math.trunc(number))) : fallback;
   }
   let backup = null;
+  let clearedDraft = null;
   const restore = find('b-restore');
+  const feedback = find('b-feedback');
 
   function refresh({save = true, normalize = false} = {}) {
     const mode = valueOf('b-mode');
@@ -2668,6 +2713,8 @@ let opened=[];window.addEventListener('beforeprint',()=>{opened=[...document.que
     form.querySelectorAll('[data-when]').forEach(node => { node.hidden = node.dataset.when !== mode; });
     find('b-name-label').textContent = settings.label;
     find('b-name').placeholder = mode === 'idea' && lens ? lens[2] : settings.hint;
+    find('b-goal-label').textContent = settings.goalLabel;
+    find('b-goal').placeholder = settings.goalHint;
     find('b-lens-tip').textContent = lens ? lens[1] : '想想上一次你得翻訊息、重抄資料，或找人確認的時候。當時在做什麼？';
     const maxTotal = bounded(total,20);
     const perRound = Math.min(bounded(round,5),maxTotal);
@@ -2682,7 +2729,7 @@ let opened=[];window.addEventListener('beforeprint',()=>{opened=[...document.que
     const labels = [
       ['b-name', mode === 'idea' ? '我的工作片段' : '這次想做的事'],
       ...(mode === 'now' ? [['b-now', '目前做法與卡點']] : mode === 'new' ? [['b-why', '需要的原因與暫行做法']] : []),
-      ['b-goal', '想看到的改變'], ['b-scope', '第一版的起點與終點'],
+      ['b-goal', mode === 'new' ? '第一版想達成的結果' : '想看到的改變'], ['b-scope', '第一版的起點與終點'],
       ['b-who', '使用者與規則確認人'], ['b-data', '會用到的資料'],
       ['b-rules', '我提供的規則或限制'], ['b-unknown', '待確認或想先問的事']
     ];
@@ -2694,27 +2741,47 @@ let opened=[];window.addEventListener('beforeprint',()=>{opened=[...document.que
     output.textContent = [introduction,'【我的素材】\n' + rows.join('\n'),
       '【怎麼開始】\n' + settings.start + '\n每輪最多 ' + perRound + ' 題，整段對話最多 ' + maxTotal + ' 題，發想時也計入題數。',
       agreement].join('\n\n');
-    restore.hidden = !backup;
+    restore.hidden = !backup && !clearedDraft;
+    restore.textContent = clearedDraft ? '復原清空' : '還原草稿';
     if (save) {
       try { localStorage.setItem(key,JSON.stringify({...snapshot(), backup})); } catch {}
     }
   }
-  form.addEventListener('input', () => refresh());
+  form.addEventListener('input', () => {
+    clearedDraft = null;
+    feedback.textContent = '';
+    refresh();
+  });
   form.addEventListener('change', e => refresh({normalize:e.target === round || e.target === total}));
   form.addEventListener('click', e => {
     const btn = e.target.closest('button');
     if (!btn) return;
-    if (btn === restore && backup) {
-      fill(backup);
+    if (btn.dataset.fill === 'clear') {
+      const hasDraft = backup || valueOf('b-mode') !== 'idea' || valueOf('b-lens') ||
+        materialFields.some(field => field.value !== '') || round.value !== round.defaultValue || total.value !== total.defaultValue;
+      if (hasDraft) clearedDraft = {...snapshot(), backup};
       backup = null;
-      find('b-feedback').textContent = '已還原草稿。';
-    } else if (btn.hasAttribute('data-fill')) {
+      fill({});
+      // 清除已儲存的素材。復原清空只在目前頁面有效。
+      try { localStorage.removeItem(key); } catch {}
+      refresh({save:false, normalize:true});
+      output.scrollTop = 0;
+      feedback.textContent = '已清空素材，題數已回到每輪 5 題、總共 20 題。';
+      return;
+    }
+    if (btn === restore && (clearedDraft || backup)) {
+      fill(clearedDraft || backup);
+      backup = clearedDraft?.backup ?? null;
+      clearedDraft = null;
+      feedback.textContent = '已還原草稿。';
+    } else if (Object.hasOwn(examples, btn.dataset.fill)) {
+      clearedDraft = null;
       backup ??= snapshot();
-      const sample = examples[btn.dataset.fill];
-      fill(sample || {});
-      find('b-feedback').textContent = sample ? '已帶入' + btn.textContent.replace('範例：','') + '，可以直接修改。' : '已清空，可以重新發想。';
+      fill(examples[btn.dataset.fill]);
+      feedback.textContent = '已帶入「' + btn.textContent.replace('範例：','') + '」，可以直接修改。';
     } else return;
     refresh({normalize:true});
+    output.scrollTop = 0;
   });
   try {
     const saved = JSON.parse(localStorage.getItem(key));
