@@ -2862,6 +2862,12 @@ let opened=[];window.addEventListener('beforeprint',()=>{opened=[...document.que
     const target = document.getElementById(location.hash.slice(1));
     const extension = target?.closest('details#u4-check');
     if (extension) extension.open = true;
+    // 從長表單切換時，直接對齊單元四，讓手機第一個畫面也能看見學員自己的指令。
+    if (target?.id === 'u4' || target?.id === 'u4-generate') {
+      requestAnimationFrame(() => {
+        if (location.hash === '#' + target.id) document.getElementById('u4').scrollIntoView({block:'start', behavior:'instant'});
+      });
+    }
     const tab = document.querySelector('.tabbar a[aria-current="true"]');
     if (!tab || !['u3', 'u4'].includes(tab.dataset.tab)) return;
     const nav = tab.parentElement;
