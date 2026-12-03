@@ -941,7 +941,7 @@ html:has(#u3:not([hidden])) { scroll-padding-top: var(--grill-head-offset, 136px
 <p>看不到「外掛程式」或不能安裝也沒關係：直接貼同一段指令，方法相同，記得在課堂紀錄註明。外掛由第三方提供，真實業務資料仍依校方規範，只放虛構或去識別的內容。</p>
 <p><a id="own-material"></a></p>
 <h3>準備素材：你想做的系統</h3>
-<p>如果還說不出想做什麼系統，先回想一件最近重複登記、一直被問進度，或臨時協調撞期的事。到<a href="00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html#u3-builder">追問表單</a>選「還在找題目」，寫一句當時發生了什麼，就能開始。已經有題目的人，先分清楚它屬於哪一種起點。</p>
+<p>如果還說不出想做什麼系統，先回想最近一次工作安排臨時有變。像是校外教學分車後才接到家長的請假訊息，或上課前才發現原本想找的代課老師今天帶隊出校。到<a href="00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html#u3-builder">追問表單</a>選「還在找題目」，寫下當時要處理什麼、還得跟誰確認。已經有題目的人，先分清楚它屬於哪一種起點。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -1075,7 +1075,7 @@ html:has(#u3:not([hidden])) { scroll-padding-top: var(--grill-head-offset, 136px
 <p>開啟<a href="00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html#u3-builder">組出追問指令</a>。還沒有題目就選「還在找題目」，從一次工作經驗出發；已經知道要做什麼，可直接填現況或新業務。</p>
 <p><a id="u3-builder"></a></p>
 <h3>組出追問指令</h3>
-<p>回想最近一件讓你多花時間的事。像是「週五下午，兩位同仁同時來領同一台公務車」。先說發生了什麼，系統名稱可以晚一點再想。</p>
+<p>先寫一件你經手過的小事。當時誰來找你？你手上有什麼資料？做到哪一步，還得找另一個人確認？</p>
 <div class="grill-builder" id="u3-form">
 <div class="grill-fields">
 <a class="grill-preview-jump" href="#u3-preview">跳到指令預覽與複製</a>
@@ -1091,8 +1091,8 @@ html:has(#u3:not([hidden])) { scroll-padding-top: var(--grill-head-offset, 136px
 <details class="grill-examples" open><summary>用校園範例試填</summary>
 <p>點一個案例，就會切到對應的起點並帶入素材。你可以接著改成自己的經驗。</p>
 <div class="grill-example-group" role="group" aria-labelledby="b-cases-idea"><strong id="b-cases-idea">還在找題目</strong><div class="grill-example-actions">
-<button type="button" data-fill="roster">範例：社團名單抄兩遍</button>
-<button type="button" data-fill="student-card">範例：一直被問補卡進度</button>
+<button type="button" data-fill="field-trip">範例：校外教學前學生臨時請假</button>
+<button type="button" data-fill="class-cover">範例：第二節要找代課老師</button>
 </div></div>
 <div class="grill-example-group" role="group" aria-labelledby="b-cases-now"><strong id="b-cases-now">改善現有做法</strong><div class="grill-example-actions">
 <button type="button" data-fill="car">範例：公務車借用</button>
@@ -1108,21 +1108,22 @@ html:has(#u3:not([hidden])) { scroll-padding-top: var(--grill-head-offset, 136px
 <fieldset><legend>從哪種工作片段想起？</legend>
 <div class="grill-lenses">
 <label><input type="radio" name="b-lens" value="repeat"> 重複登記</label>
-<label><input type="radio" name="b-lens" value="progress"> 一直被問進度</label>
-<label><input type="radio" name="b-lens" value="conflict"> 時間或資源撞期</label>
+<label><input type="radio" name="b-lens" value="progress"> 等回覆、查進度</label>
+<label><input type="radio" name="b-lens" value="conflict"> 協調人力、場地或時段</label>
 <label><input type="radio" name="b-lens" value="first"> 第一次辦活動</label>
 </div></fieldset>
-<p id="b-lens-tip">想想上一次你得翻訊息、重抄資料，或找人確認的時候。當時在做什麼？</p>
-<details><summary>看一個例子：怎麼把抱怨變成題目？</summary>
-<p><strong>我只想到</strong>「每次辦活動，收名單都很累。」</p>
-<p><strong>AI 追問</strong>「上次收名單時，你花最多時間在哪一步？」我答：「週五截止後，我逐班翻群組，才知道還缺哪三班。」</p>
-<p><strong>我選的題目</strong>是「讓活動承辦查各班回覆進度」。第一版從導師送出名單開始，到承辦看見已交和未交班級為止。活動簽到留到以後。</p>
+<p id="b-lens-tip">想想最近一次臨時換人、改時間，或等別人回覆才能往下做的情況。</p>
+<details><summary>看導師怎麼從一次校外教學找到題目</summary>
+<p><strong>導師</strong>「分車表早上就發了，下午才收到家長的請假訊息。」</p>
+<p><strong>AI 問</strong>「明早是誰拿這張表點名？」導師回答：「每台車的帶隊老師。我改了班上的名單，還要跟負責那台車的老師確認。」</p>
+<p><strong>AI 再問</strong>「你想先處理各班回報參加人數，還是分車後有人臨時請假？」</p>
+<p><strong>導師選定題目</strong>「先處理分車後的異動。我登記哪位學生請假，直到那台車的帶隊老師確認收到，就算這次交接完成。」</p>
 </details>
 </div>
-<label class="grill-field"><span id="b-name-label">最近哪件事卡住了？</span><textarea id="b-name" data-material rows="2" placeholder="例：收活動名單時，我得逐班打開回覆，再把名字抄進同一張表。"></textarea></label>
+<label class="grill-field"><span id="b-name-label">最近哪件事卡住了？</span><textarea id="b-name" data-material rows="2" placeholder="例：明天校外教學，下午才收到家長的請假訊息，各車的點名表早上已經發了。"></textarea></label>
 <label class="grill-field" data-when="now" hidden>上次是怎麼做的？卡在哪一步？<textarea id="b-now" data-material rows="2" placeholder="例：同仁先傳訊息問有沒有車，承辦再查紙本；兩邊的時段有時對不上。"></textarea></label>
-<label class="grill-field" data-when="new" hidden>為什麼現在需要？目前暫時怎麼處理？<textarea id="b-why" data-material rows="2" placeholder="例：今年第一次分場次辦說明會，目前由導師各自詢問，承辦還看不到各場人數。"></textarea></label>
-<label class="grill-field"><span id="b-goal-label">下次再遇到這件事，希望哪一步輕鬆一點？（選填）</span><textarea id="b-goal" data-material rows="2" placeholder="例：我希望交出總表前，不必再把各班的名字重抄一次。"></textarea></label>
+<label class="grill-field" data-when="new" hidden>為什麼現在需要？目前暫時怎麼處理？<textarea id="b-why" data-material rows="2" placeholder="例：說明會今年第一次分上、下午場。承辦接到家長來電，只能先記下他們方便的時段。"></textarea></label>
+<label class="grill-field"><span id="b-goal-label">下次再遇到這件事，希望哪一步輕鬆一點？（選填）</span><textarea id="b-goal" data-material rows="2" placeholder="例：交接後，我希望知道對方有沒有收到最新的安排。"></textarea></label>
 <details class="grill-extra"><summary>補充範圍、角色和例外（選填）</summary>
 <div class="grill-extra-fields">
 <label class="grill-field">第一版從哪裡開始，到哪裡就算完成？<input id="b-scope" data-material type="text" placeholder="例：從同仁送出借用申請，到收到核准結果；還車留到以後。"></label>
@@ -2602,17 +2603,17 @@ let opened=[];window.addEventListener('beforeprint',()=>{opened=[...document.que
     if (window.ResizeObserver) new ResizeObserver(measureHeader).observe(header);
   }
   const lenses = {
-    repeat: ['重複登記', '最近哪一份資料被抄進兩張表？誰先填，下一位拿它做什麼？', '例：週五收社團名單時，我又把各班回覆的名字抄進總表。'],
-    progress: ['一直被問進度', '最近一次有人問「好了嗎」是在等哪件事？你得找誰才能回答？', '例：週一老師問投影機修好了嗎，我翻了群組訊息，還得打給維修同仁。'],
-    conflict: ['時間或資源撞期', '上次是哪兩筆預約撞在一起？什麼時候才發現，最後由誰協調？', '例：週五下午兩個處室同時來領同一台公務車，總務組才發現登記重疊。'],
+    repeat: ['重複登記', '你在哪兩個地方填過同一項資料？兩邊各是誰在用？', '例：我剛填完研習報名表，回到校內申請公假時，又要填一次研習日期和地點。'],
+    progress: ['等回覆、查進度', '這件事要由誰確認？你上次怎麼知道消息已經傳到對方手上？', '例：我已經通知學務處有學生請假，明天在車門口點名的老師收到新版分車表了嗎？'],
+    conflict: ['協調人力、場地或時段', '原本哪個安排臨時行不通？你先找誰確認，還要通知誰？', '例：第二節要找代課老師。我查到一位老師那節沒排課，問了才知道他今天要帶隊比賽。'],
     first: ['第一次辦活動', '如果明天就要辦，新流程會先收到誰的要求？誰需要知道最後的結果？', '例：下學期第一次分場次辦說明會，家長已經開始問怎麼選時段。']
   };
   const modes = {
     idea: {
       title: '還在找題目', label: '最近哪件事卡住了？',
-      hint: '例：收活動名單時，我得逐班打開回覆，再把名字抄進同一張表。',
+      hint: '例：明天校外教學，下午才收到家長的請假訊息，各車的點名表早上已經發了。',
       goalLabel: '下次再遇到這件事，希望哪一步輕鬆一點？（選填）',
-      goalHint: '例：我希望交出總表前，不必再把各班的名字重抄一次。',
+      goalHint: '例：交接後，我希望知道對方有沒有收到最新的安排。',
       start: '先根據我的工作片段問一個和上次經驗有關的問題；如果還沒寫片段，就先問我最近一次遇到什麼事。等我回答後，根據我的經驗提兩個範圍夠小的題目，各寫誰開始、到哪裡結束，標為 AI 建議。等我選定，再分辨是改善現有做法或從頭開始，進入需求追問。'
     },
     now: {
@@ -2632,17 +2633,17 @@ let opened=[];window.addEventListener('beforeprint',()=>{opened=[...document.que
   };
 
   const examples = {
-    roster: {
-      mode: 'idea', lens: 'repeat',
-      'b-name': '上週五收社團名單時，有的班傳試算表，有的班傳照片。我把名字逐筆抄到總表，交出去才發現少了一班。'
-    },
-    'student-card': {
+    'field-trip': {
       mode: 'idea', lens: 'progress',
-      'b-name': '週一有兩位導師來問學生證補發好了沒。我翻過申請表，又打電話問同仁，才知道其中一張已經可以領了。'
+      'b-name': '我是導師。明天校外教學，學務處早上已經發了分車表。下午一位家長來電說孩子不能去。我改了班上的名單，還得確認明早在車門口點名的老師拿到的是哪一版。'
+    },
+    'class-cover': {
+      mode: 'idea', lens: 'conflict',
+      'b-name': '早上有位數學老師臨時請假，我在教務處幫忙找人代第二節。課表上有位同科老師那節沒排課，問了才知道他今天帶隊出去比賽。第一節快下課了，第二節由誰來上還沒定。'
     },
     car: {
       mode: 'now', 'b-name': '公務車借用：同仁查空檔、申請，由總務組核准。',
-      'b-now': '同仁洽公前先用紙本登記，有時到領車時才發現兩人登記了同一時段。',
+      'b-now': '同仁打電話來借週五下午的車。我翻開借車登記簿，上一筆只寫「下午還車」，得先問清楚幾點還，才知道下一位能不能借。',
       'b-goal': '借車前查得到空檔；承辦看得到同一台車當天的借用情形。',
       'b-scope': '從查空檔到申請核准。這次先不做取車和還車登記。',
       'b-who': '同仁申請、總務組承辦核准；規則由誰定案，還要向總務組確認。',
@@ -2652,7 +2653,7 @@ let opened=[];window.addEventListener('beforeprint',()=>{opened=[...document.que
     },
     parent: {
       mode: 'new', 'b-name': '新生家長說明會首次分場次辦理，想讓家長自己選場次。',
-      'b-why': '往年只有一場，今年第一次讓家長選場次。導師只能先口頭記下意願，教務處還沒有分場報名的流程。',
+      'b-why': '往年只有一場，今年分上、下午場。家長打電話來問能不能選下午，承辦只能先記下意願，安排教室時還不知道兩場各有多少人。',
       'b-goal': '家長能確認自己報了哪一場；承辦隨時查得到各場人數。',
       'b-scope': '先做選場次、報名與取消；現場簽到暫不納入。',
       'b-who': '家長報名、教務處承辦安排場次；名額由誰核定仍待確認。',
@@ -2661,12 +2662,12 @@ let opened=[];window.addEventListener('beforeprint',()=>{opened=[...document.que
     },
     'book-swap': {
       mode: 'new', 'b-name': '圖書館下學期想辦第一屆二手書交換，先讓各班登記願意帶來的書。',
-      'b-why': '活動剛提出，還沒有收書流程或舊表單。圖書館得先知道有哪些書，才能安排交換日。',
+      'b-why': '活動還在籌備。承辦要先估該擺幾張桌子，導師也來問一套書要算一套還是分冊登記。這是第一次辦，收書方式還沒定。',
       'b-goal': '導師能登記班上要帶的書，圖書館承辦能按班級核對收書清單。',
       'b-scope': '從導師登記書名，到承辦確認收書清單。現場如何換書留到下一階段。',
       'b-who': '導師代班級登記，圖書館承辦核對清單並確認活動規則。',
       'b-data': '提供書籍的班級、書名、冊數。',
-      'b-unknown': '哪些書況可以收？登記後還能更換書目嗎？這兩件事要問圖書館承辦。'
+      'b-unknown': '一套書要逐冊登記嗎？書裡有畫記還能收嗎？這兩件事要問圖書館承辦。'
     },
     repair: {
       mode: 'now', 'b-name': '教室設備報修：同仁提出報修後能查到誰接手、處理到哪裡。',
@@ -2701,6 +2702,18 @@ let opened=[];window.addEventListener('beforeprint',()=>{opened=[...document.que
     const number = input.valueAsNumber;
     return Number.isFinite(number) ? Math.min(+input.max, Math.max(+input.min, Math.trunc(number))) : fallback;
   }
+  function updatedExampleFor(saved) {
+    // 舊版沒有記錄案例代號。只有試填後未編輯的原文能對應新版案例。
+    if (!saved.backup || saved.mode !== 'idea' || saved['b-round'] !== '5' || saved['b-total'] !== '20') return;
+    if (materialFields.some(field => field.id !== 'b-name' && saved[field.id])) return;
+    const previous = [
+      {lens: 'repeat', current: 'field-trip',
+        text: '上週五收社團名單時，有的班傳試算表，有的班傳照片。我把名字逐筆抄到總表，交出去才發現少了一班。'},
+      {lens: 'progress', current: 'class-cover',
+        text: '週一有兩位導師來問學生證補發好了沒。我翻過申請表，又打電話問同仁，才知道其中一張已經可以領了。'}
+    ].find(example => saved.lens === example.lens && saved['b-name'] === example.text);
+    if (previous) return examples[previous.current];
+  }
   let backup = null;
   let clearedDraft = null;
   const restore = find('b-restore');
@@ -2715,7 +2728,7 @@ let opened=[];window.addEventListener('beforeprint',()=>{opened=[...document.que
     find('b-name').placeholder = mode === 'idea' && lens ? lens[2] : settings.hint;
     find('b-goal-label').textContent = settings.goalLabel;
     find('b-goal').placeholder = settings.goalHint;
-    find('b-lens-tip').textContent = lens ? lens[1] : '想想上一次你得翻訊息、重抄資料，或找人確認的時候。當時在做什麼？';
+    find('b-lens-tip').textContent = lens ? lens[1] : '想想最近一次臨時換人、改時間，或等別人回覆才能往下做的情況。';
     const maxTotal = bounded(total,20);
     const perRound = Math.min(bounded(round,5),maxTotal);
     if (normalize) {
@@ -2786,8 +2799,11 @@ let opened=[];window.addEventListener('beforeprint',()=>{opened=[...document.que
   try {
     const saved = JSON.parse(localStorage.getItem(key));
     if (saved && typeof saved === 'object') {
+      const replacement = updatedExampleFor(saved);
+      if (replacement) Object.assign(saved, replacement);
       fill(saved);
       backup = saved.backup && typeof saved.backup === 'object' ? saved.backup : null;
+      if (replacement) localStorage.setItem(key, JSON.stringify(saved));
     }
   } catch {}
   refresh({save:false, normalize:true});
