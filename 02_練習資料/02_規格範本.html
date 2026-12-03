@@ -222,7 +222,7 @@ html:has(.tabbar){scroll-padding-top:136px}.layout.single{grid-template-columns:
 </tbody></table></div>
 <p>沒有人操作時：[停在原狀態，或其他有依據的處理。]</p>
 <h3>4.2 流程圖</h3>
-<p>[把 AI 畫好的完整 mermaid 區塊貼在這裡，用 MarkText 預覽、保存並重開。]</p>
+<p>[單元四暫寫「流程圖待補」。單元五取得 Mermaid 原稿。單元六將完整 mermaid 區塊貼在這裡，在 MarkText 預覽、保存並重開。]</p>
 <p>圖旁共通規則：[權限、處理紀錄等每一步都適用的規則，寫「見 R 編號」。]</p>
 <h2 id="section-5">5 業務規則與例外</h2>
 <div class="table-wrap"><table>
@@ -401,7 +401,7 @@ function announce(m){clearTimeout(statusTimer);statusBox.textContent=m;statusTim
 document.addEventListener('click',async(e)=>{const b=e.target.closest('button[data-copy]');if(!b)return;const code=document.getElementById(b.dataset.copy);const text=code.textContent.replace(/\n$/,'');let ok=false;
 if(navigator.clipboard&&navigator.clipboard.writeText){try{await navigator.clipboard.writeText(text);ok=true;}catch{}}
 if(!ok){const a=document.createElement('textarea');a.value=text;a.setAttribute('readonly','');a.style.position='fixed';a.style.left='-9999px';document.body.append(a);a.select();try{ok=document.execCommand('copy');}catch{}a.remove();}
-if(ok){announce('已複製。切到 AI 或 MarkText，按 Ctrl+V 貼上，確認內容後再送出。');}else{const r=document.createRange();r.selectNodeContents(code);const s=window.getSelection();s.removeAllRanges();s.addRange(r);announce('瀏覽器無法自動複製，已選取全文。請按 Ctrl+C，再貼上。');}});
+if(ok){announce(b.dataset.copied || '已複製。切到 AI 或 MarkText，按 Ctrl+V 貼上，確認內容後再送出。');}else{if(code.hidden)code.hidden=false;const r=document.createRange();r.selectNodeContents(code);const s=window.getSelection();s.removeAllRanges();s.addRange(r);announce('瀏覽器無法自動複製，已選取全文。請按 Ctrl+C，再貼上。');}});
 const panels=[...document.querySelectorAll('.tab-panel')],tabLinks=[...document.querySelectorAll('.tabbar a')];
 function showTab(){if(!panels.length)return;const h=decodeURIComponent(location.hash.slice(1));const t=h?document.getElementById(h):null;const p=(t&&t.closest('.tab-panel'))||panels[0];panels.forEach(x=>{x.hidden=x!==p;});tabLinks.forEach(a=>{a.setAttribute('aria-current',a.dataset.tab===p.id?'true':'false');});if(t&&t!==p){requestAnimationFrame(()=>t.scrollIntoView());}else{window.scrollTo(0,0);}}
 window.addEventListener('hashchange',showTab);showTab();window.addEventListener('load',()=>{if(location.hash)showTab();});

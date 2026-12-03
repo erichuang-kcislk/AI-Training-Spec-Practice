@@ -209,10 +209,86 @@ html:has(#u4:not([hidden])) { scroll-behavior: auto; scroll-padding-top: var(--g
   .flow-example { break-inside: avoid; }
   .flow-example img { max-height: 140mm; }
 }
-</style></head><body class="tabs-page"><div class="sticky-head"><header class="topbar"><div class="brand">林口康橋國際學校｜規格文件班</div><div class="top-links"><a href="../01_%E5%AD%B8%E5%93%A1%E8%AC%9B%E7%BE%A9%E8%88%87%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97.html">學員講義</a><a href="01_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_%E5%8E%9F%E5%A7%8B%E8%B3%87%E6%96%99.html">原始資料</a><a href="04_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_Excel%E6%B5%81%E7%A8%8B%E8%A1%A8.xlsx" download>下載 Excel 公版</a><a href="../03_%E6%88%91%E7%9A%84%E8%AA%B2%E5%A0%82%E7%B4%80%E9%8C%84.txt" download>下載課堂紀錄</a><button type="button" id="print-guide">列印／存成 PDF</button></div></header><nav class="tabbar" aria-label="單元"><a href="#u1" data-tab="u1">單元一　5W1H</a><a href="#u2" data-tab="u2">單元二　寫作六招</a><a href="#u3" data-tab="u3">單元三　GrillMe 追問</a><a href="#u4" data-tab="u4">單元四　Markdown</a><a href="#u5" data-tab="u5">單元五　流程圖</a><a href="#u6" data-tab="u6">單元六　驗收與交付</a><a href="#u7" data-tab="u7">單元七　帶回單位</a></nav></div><div class="layout single"><main id="main"><div class="page-note">講師講到哪個單元，就點上方的分頁。每個分頁照順序做：先動手，再勾選，最後對答案。勾選不會存檔，答案請寫在課堂紀錄。</div><h1>規格文件班課堂練習：七個單元，一頁做完</h1>
+.flow-editor {
+  --fe-ink: #302b4d; --fe-line: #d9d4e6; --fe-purple: #584693; --fe-light: #f2eef8;
+  margin: 16px 0 28px; border: 1px solid var(--fe-line); border-radius: 12px;
+  background: #fff; color: var(--fe-ink); overflow: hidden;
+}
+.flow-editor [hidden] { display:none; }
+.flow-editor button { font: inherit; font-size: 15px; line-height: 1.35; min-height: 38px; padding: 7px 11px; border: 1px solid #cbc4db; border-radius: 7px; background: #fff; color: var(--fe-ink); cursor: pointer; }
+.flow-editor button:hover:not(:disabled) { border-color: var(--fe-purple); background: var(--fe-light); }
+.flow-editor button:disabled { opacity: .48; cursor: default; }
+.flow-editor :is(button, input, textarea, [tabindex]):focus-visible { outline: 3px solid #e19d31; outline-offset: 2px; }
+.fe-header, .fe-toolbar, .fe-controls, .fe-modes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 9px; }
+.fe-header { justify-content: space-between; padding: 12px 16px; background: #f7f5fb; border-bottom: 1px solid var(--fe-line); }
+.fe-header label { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-weight: 700; }
+.flow-editor :is(input,textarea) { min-width: 0; border: 1px solid #b9b2c9; border-radius: 6px; background: white; color: var(--fe-ink); padding: 7px 9px; font: inherit; font-size: 16px; line-height: 1.4; }
+.fe-header input { width: min(250px, 100%); font-weight: 400; }
+.fe-workspace { display: grid; grid-template-columns: 185px minmax(0,1fr); grid-template-rows: auto 1fr; grid-template-areas: "palette canvas" "inspector canvas"; }
+.fe-palette, .fe-inspector { padding: 14px; background: #faf9fc; border-right: 1px solid var(--fe-line); }
+.fe-palette { grid-area: palette; }
+.fe-palette strong, .fe-inspector label { font-size: 16px; font-weight: 700; }
+.flow-editor p { line-height: 1.5; }
+.fe-palette p, .fe-inspector p, .fe-export p { margin: 4px 0 10px; color: #635c72; font-size: 14px; }
+.fe-pieces { display: grid; gap: 6px; }
+.fe-pieces button { display: flex; align-items: center; gap: 10px; text-align: left; touch-action: none; user-select: none; cursor: grab; }
+.fe-icon { display: inline-block; width: 25px; height: 15px; margin: 1px 3px; border: 2px solid var(--fe-purple); background: #e9e4f5; flex: none; box-sizing: border-box; }
+.fe-terminal { border-radius: 14px; background: #e4f2ee; border-color: #38736c; }
+.fe-decision { width: 15px; height: 15px; margin-left: 8px; margin-right: 8px; transform: rotate(45deg); border-color: #915918; background: #fff1d6; }
+.fe-data { transform: skewX(-16deg); background: #e7eef9; border-color: #486985; }
+.fe-inspector { grid-area: inspector; border-top: 1px solid var(--fe-line); }
+.fe-inspector textarea { display:block; width:100%; box-sizing:border-box; resize:vertical; margin:5px 0 8px; }
+.fe-inspector p { margin:8px 0 0; }
+.fe-canvas { grid-area: canvas; min-width:0; }
+.fe-toolbar { padding: 8px 12px; min-height:52px; border-bottom: 1px solid var(--fe-line); }
+.fe-toolbar span { color:#5d566b; font-size:14px; }
+.fe-modes button[aria-pressed="true"], .fe-export button[data-fe-action="png"] { color:#fff; border-color:var(--fe-purple); background:var(--fe-purple); }
+.fe-modes button[aria-pressed="true"]:hover:not(:disabled), .fe-export button[data-fe-action="png"]:hover:not(:disabled) { background:#473478; }
+.fe-paper { position:relative; }
+.fe-scroll { width:100%; height:clamp(390px, 60vh, 620px); overflow:auto; overscroll-behavior:contain; background-color:#fdfcfe; background-image:radial-gradient(#d7d2df 1px,transparent 1px); background-size:12px 12px; }
+.fe-scroll svg { display:block; max-width:none; user-select:none; touch-action:none; }
+.fe-scroll [data-node] { cursor:grab; touch-action:none; }
+.fe-scroll [data-edge], .fe-scroll [data-label-for] { cursor:pointer; touch-action:none; }
+.fe-scroll.is-connecting [data-node] { cursor:crosshair; }
+.fe-scroll.is-dropping { box-shadow:inset 0 0 0 3px var(--fe-purple); }
+.fe-scroll [data-node]:focus-visible, .fe-scroll [data-edge]:focus-visible { outline:2px dashed #bc7920; }
+.fe-empty { position:absolute; top:46%; left:50%; transform:translate(-50%,-50%); width:80%; text-align:center; pointer-events:none; margin:0; font-weight:700; color:#655b7c; }
+.fe-empty small { font-weight:400; font-size:14px; }
+.fe-export { padding:12px 16px 0; border-top:1px solid var(--fe-line); }
+.fe-export p { margin:7px 0; }
+#fe-status { margin:6px 16px; color:var(--fe-purple); font-size:14px; }
+.fe-source { margin:8px 16px 14px; padding:7px 10px; }
+.fe-source summary { font-size:15px; }
+.fe-source pre { max-height:260px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; font:14px/1.6 Consolas,monospace; }
+.fe-drag-ghost { position:fixed; z-index:1000; pointer-events:none; padding:6px 12px; color:#fff; background:#584693; border-radius:6px; font:15px "Microsoft JhengHei",sans-serif; }
+@media(max-width:760px) {
+  .fe-workspace { grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto; grid-template-areas:"palette" "canvas" "inspector"; }
+  .fe-palette,.fe-inspector { border-right:0; padding:10px 12px; }
+  .fe-palette { border-bottom:1px solid var(--fe-line); }
+  .fe-pieces { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .fe-header { padding:10px 12px; }
+  .fe-toolbar { align-items:flex-start; }
+  .fe-scroll { height:380px; }
+  .fe-inspector textarea { max-width:480px; }
+  .fe-empty small { font-size:13px; }
+}
+@media print {
+  .fe-header,.fe-palette,.fe-toolbar,.fe-inspector,.fe-export,.fe-source,#fe-status { display:none; }
+  .fe-workspace { display:block; }
+  .fe-scroll { height:auto; overflow:visible; background:white; }
+  .fe-scroll svg { max-width:100%; height:auto; }
+}
+.course-form{border:1px solid #d5d1e7;border-radius:12px;background:#faf9fd;padding:clamp(14px,2.2vw,30px);margin:20px 0;color:#221b3e}.course-form h3{margin:0 0 .6em}.course-form label{display:grid;gap:.3rem}.course-form input:not([type=radio]),.course-form select,.course-form textarea{box-sizing:border-box;max-width:100%;width:100%;border:1px solid #89839f;border-radius:6px;background:white;color:#211b3d;padding:.55rem .65rem;font:inherit;line-height:1.4}.course-form textarea{resize:vertical}.course-form fieldset{min-width:0;border:1px solid #d5d1e7;border-radius:7px;padding:.65rem .85rem;margin:0 0 .75rem}.course-form legend{font-weight:700;padding:0 .25rem}.course-form [data-check]{display:grid;grid-template-columns:minmax(8em,1fr) 3fr;gap:.75rem}.course-form [type=radio]{accent-color:#614dab}.course-form .task-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,38px)}.task-fields{display:grid;align-content:start;gap:1rem}.task-fields p{font-size:.93em;margin:0}.task-fields fieldset label{display:inline-flex;align-items:center;margin-right:1rem}.task-preview{min-width:0}.task-preview pre:not([hidden]){white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font:inherit;font-size:.94em;background:white;color:#221b3e;padding:1rem;border:1px solid #d5d1e7;border-radius:7px}.course-form button{margin:.2rem .3rem .2rem 0}.course-form button:disabled{opacity:.55;cursor:not-allowed}.course-form [hidden]{display:none!important}html:has(#u5:not([hidden])),html:has(#u6:not([hidden])),html:has(#u7:not([hidden])){scroll-behavior:auto;scroll-padding-top:var(--grill-head-offset,136px)}@media(max-width:760px){.course-form .task-grid,.course-form [data-check]{grid-template-columns:1fr}.course-form{padding:13px}.course-form [data-check]{gap:.45rem}}
+
+/* 手機上的兩欄練習依序堆疊，後續的流程圖與自評從練習結尾繼續排列。 */
+@media (max-width:980px) {
+  .tabs-page .tab-panel .split:not(.rewrite-practice) {height:auto;min-height:0;}
+}
+</style></head><body class="tabs-page"><div class="sticky-head"><header class="topbar"><div class="brand">林口康橋國際學校｜規格文件班</div><div class="top-links"><a href="../01_%E5%AD%B8%E5%93%A1%E8%AC%9B%E7%BE%A9%E8%88%87%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97.html">學員講義</a><a href="01_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_%E5%8E%9F%E5%A7%8B%E8%B3%87%E6%96%99.html">原始資料</a><a href="04_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_Excel%E6%B5%81%E7%A8%8B%E8%A1%A8.xlsx" download>下載 Excel 公版</a><a href="../03_%E6%88%91%E7%9A%84%E8%AA%B2%E5%A0%82%E7%B4%80%E9%8C%84.txt" download>下載課堂紀錄</a><button type="button" id="print-guide">列印／存成 PDF</button></div></header><nav class="tabbar" aria-label="單元"><a href="#u1" data-tab="u1">單元一　5W1H</a><a href="#u2" data-tab="u2">單元二　規格與六招</a><a href="#u3" data-tab="u3">單元三　GrillMe 追問</a><a href="#u4" data-tab="u4">單元四　Markdown</a><a href="#u5" data-tab="u5">單元五　流程圖</a><a href="#u6" data-tab="u6">單元六　整合與自評</a><a href="#u7" data-tab="u7">單元七　開發任務</a><a href="#qa" data-tab="qa">Q&amp;A</a></nav></div><div class="layout single"><main id="main"><div class="page-note">請依序切換單元。單元三開始使用自己的題目，單元六整理成一份規格書，單元七附檔交付。課堂紀錄可下載保存。</div><h1>規格文件班課堂練習：七個單元，一頁做完</h1>
 <section class="tab-panel" id="u1" aria-label="單元一　5W1H">
 
 <h2 id="section-1">單元一：用 5W1H 檢查一份規格</h2>
+<p><a href="https://erichuang-kcislk.github.io/AI-Training-Spec-Practice/%E8%A6%8F%E6%A0%BC%E6%96%87%E4%BB%B6%E7%8F%AD_%E5%AD%B8%E5%93%A1%E5%AF%A6%E4%BD%9C%E5%8C%85.zip" target="_blank" rel="noopener noreferrer">下載學員實作包（ZIP）</a>　內含離線講義、Excel 公版、Markdown 範本與課堂紀錄。</p>
 <p>有位同仁只對 AI 說了一句話：</p>
 <blockquote>
 <p>幫我寫一份設備報修系統的需求規格。</p>
@@ -559,9 +635,64 @@ html:has(#u4:not([hidden])) { scroll-behavior: auto; scroll-padding-top: var(--g
 </details>
 
 
-<p class="tab-next"><a href="#u2">下一個：單元二 寫作六招 →</a></p></section><section class="tab-panel" id="u2" aria-label="單元二　寫作六招">
+<p class="tab-next"><a href="#u2">下一個：單元二 規格與六招 →</a></p></section><section class="tab-panel" id="u2" aria-label="單元二　規格與六招">
 
-<h2 id="section-5">單元二：用寫作六招改好一份草稿</h2>
+<h2 id="section-5">單元二：完整規格與寫作六招</h2>
+<p><a href="#u2-outline">先看完整規格的八節</a>　<a href="#u2-practice">動手改寫草稿</a></p>
+<p><a id="u2-outline"></a></p>
+<h3>一份完整的規格要寫哪些內容</h3>
+<p>拿到一份「做個設備報修系統」的需求，如果只能問一件事，你會先問什麼？把你的問題放進下面的對照表。文件開頭另寫一段摘要，標上版本或日期、文件狀態、業務確認角色與資料來源。接手者才知道這是哪一版、哪些話已經有人確認。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>規格章節</th>
+<th>接手的人要知道什麼</th>
+<th>設備報修寫法舉例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 背景、目的與範圍</td>
+<td>誰遇到什麼問題？從哪件事開始，做到哪裡？角色與狀態統一怎麼稱呼？</td>
+<td>從提單人回報教室設備故障，到確認修復或依規則取消。</td>
+</tr>
+<tr>
+<td>2 角色與權限</td>
+<td>誰看得到哪些資料？在哪個狀態能做什麼？遭拒後怎樣？</td>
+<td>提單人能查自己的單。查他人的單時，不顯示內容。</td>
+</tr>
+<tr>
+<td>3 資料欄位與輸出</td>
+<td>誰填、哪些必填、要查到什麼？漏填會怎樣？</td>
+<td>記錄地點、設備與問題描述。地點空白時提示補填並保留已填內容。</td>
+</tr>
+<tr>
+<td>4 流程與狀態</td>
+<td>每一步誰接手、狀態如何改變、分支到哪裡？</td>
+<td>4.1 列「待指派」由誰接手。4.2 用圖畫出缺件回填與成功成單兩條路。</td>
+</tr>
+<tr>
+<td>5 業務規則與例外</td>
+<td>在什麼條件下，誰做了什麼，系統產生哪個結果？</td>
+<td>R01：三項必填都有值才成立報修單，初始狀態為「待指派」。</td>
+</tr>
+<tr>
+<td>6 依賴與使用限制</td>
+<td>需要哪些外部資料、帳號或設備？尚未決定什麼？</td>
+<td>帳號從哪裡來？若未取得確認，記下問題與對第一版的影響。</td>
+</tr>
+<tr>
+<td>7 驗收條件與案例</td>
+<td>用哪一筆資料、做什麼、看到什麼才算符合？</td>
+<td>AC01：提單人以虛構地點、設備、問題送件後，在自己的清單看到一筆「待指派」。對應 R01。</td>
+</tr>
+<tr>
+<td>8 待確認與版本</td>
+<td>不知道什麼、問誰、影響哪裡、答案回來前怎麼處理？修訂了什麼？</td>
+<td>Q02：照片格式、大小與張數請設備業務和工程師確認。確認前先不做照片上傳。</td>
+</tr>
+</tbody></table></div>
+<p><strong>動手定位</strong>　「只有原提單人能確認修好了」先寫進第 2、5 節；接著在第 4 節畫出確認後的去向，最後在第 7 節試一個其他人嘗試確認的案例。一個決定可能要出現在好幾節，各處的角色與結果要一致。</p>
+<p>單元三拿這八節當訪談提綱。單元四把有依據的回答寫成 <code>.md</code>，第 4.2 節預留給流程圖。單元五畫圖，單元六把圖文合起來，找人只讀文件試一次。<a href="02_%E8%A6%8F%E6%A0%BC%E7%AF%84%E6%9C%AC.html">開啟八節範本</a></p>
 <p>一位同仁用六句話寫了設備報修的第一版需求。先從頭讀一次：如果只拿到這張草稿，你會怎麼做這套系統？</p>
 <ol>
 <li>左側是規格書，右側是依相同順序排列的六道題。手機上方讀規格，下方作答。</li>
@@ -1077,7 +1208,7 @@ html:has(#u4:not([hidden])) { scroll-behavior: auto; scroll-padding-top: var(--g
 </tbody></table></div>
 <p>答不出來的沒關係，那正是等一下讓 AI 追問、或回單位問人的地方。挑一段<strong>起點和結果都說得出來的小流程</strong>，例如一種申請、預約或登記；太大的系統先切一段。</p>
 <p>想跟著教材一起做的人，可以用設備報修範例：起點是「改善現有做法」，素材是<a href="01_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_%E5%8E%9F%E5%A7%8B%E8%B3%87%E6%96%99.html">原始資料</a>的 S01、S02；AI 追問時，到 S03 找答案，附 C 編號回答。</p>
-<details class="source-card"><summary>展開：S01 現況與 S02 希望改善的流程（單元三貼給 AI）</summary><div class="code-card"><div class="code-tools"><span>S01 現況與 S02 希望改善的流程</span><button type="button" data-copy="copy-11" aria-label="複製S01 現況與 S02 希望改善的流程">複製此段</button></div><pre id="copy-11" tabindex="0">## S01 現況與問題
+<details class="source-card"><summary>展開：S01 現況與 S02 希望改善的流程（單元三貼給 AI）</summary><div class="code-card"><div class="code-tools"><span>S01 現況與 S02 希望改善的流程</span><button type="button" data-copy="copy-9" aria-label="複製S01 現況與 S02 希望改善的流程">複製此段</button></div><pre id="copy-9" tabindex="0">## S01 現況與問題
 
 同仁發現教室設備有問題時，用訊息找人協助。處理結果可能散在不同對話，提單人不易知道是否有人接手、現在進度及是否需要補充資料。
 
@@ -1124,7 +1255,7 @@ html:has(#u4:not([hidden])) { scroll-behavior: auto; scroll-padding-top: var(--g
 
 不要讓 AI 直接補上期限、附件大小、真實管理者或自動結案規則。</pre></div></details>
 
-<details class="source-card"><summary>展開：S03 設備報修的補充回答（用這個案例時，依題目查找來源）</summary><div class="code-card"><div class="code-tools"><span>S03 設備報修的補充回答</span><button type="button" data-copy="copy-12" aria-label="複製S03 設備報修的補充回答">複製此段</button></div><pre id="copy-12" tabindex="0">## S03 AI 追問後的補充訪談
+<details class="source-card"><summary>展開：S03 設備報修的補充回答（用這個案例時，依題目查找來源）</summary><div class="code-card"><div class="code-tools"><span>S03 設備報修的補充回答</span><button type="button" data-copy="copy-10" aria-label="複製S03 設備報修的補充回答">複製此段</button></div><pre id="copy-10" tabindex="0">## S03 AI 追問後的補充訪談
 
 **閱讀時點：AI 開始追問後，再依問題來這裡找答案。** 這些是虛構業務代表的回答（第一題由講師在台上示範）。這些是本教材新增的教學條件，在本案例中可引用；真實業務須重新確認，不能直接套用。
 
@@ -1230,7 +1361,7 @@ html:has(#u4:not([hidden])) { scroll-behavior: auto; scroll-padding-top: var(--g
 每輪最多 5 題，整段對話最多 20 題，發想時也計入題數。
 
 【訪談約定】
-1. 題目確認後，以 5W1H 整理已知與未知。優先問會改變範圍、流程或權責的事；素材裡已有答案就沿用。
+1. 題目確認後，依規格八節找缺口：背景與範圍、角色權限、資料、流程狀態、規則例外、外部依賴、驗收、待確認。用 5W1H 問具體情境，優先問會改變範圍或權責的事，已回答的部分沿用。
 2. 題目依序編號，每題只問一件事，簡短寫出它影響什麼、可以問誰。問完一輪就等我回答。
 3. 我回答後，先用一兩句讀回你的理解。部分回答只記已回答的部分；「不知道」或還沒回答的列為待確認 Q，寫問題、問誰、影響哪裡，未回答前先不做。
 4. 把我的回答和「AI 建議，待確認」分開。只有我明確採用的建議才能列為決定。不要自行補期限、數量、名單、通知或自動處理，也先不要編業務規則編號。
@@ -1244,6 +1375,7 @@ html:has(#u4:not([hidden])) { scroll-behavior: auto; scroll-padding-top: var(--g
 
 <p><a id="grill-run"></a></p>
 <h3>用 GrillMe 追問</h3>
+<p>把單元二的八節範本放在旁邊。第一輪先說誰、為什麼要做、做到哪裡。再請 AI 問必填資料、狀態、規則、失敗時的去處和外部依賴。最後請它問「怎樣才算完成」與「這件事要問誰才知道」。自己的回答、AI 建議與尚待確認的事分開記。把整理表留在對話裡或複製存下，下一單元要從這份紀錄出稿。</p>
 <ol>
 <li>開新對話，輸入 <code>@Grill</code> 選取 <strong>GrillMe</strong>，貼上組好的指令後送出。</li>
 <li>AI 每輪會問幾題。照題號逐題回答；知道的具體回答，不知道就說「不知道」，可以只先回答其中幾題。用設備報修範例的人，到 S03 找答案，附 C 編號。</li>
@@ -1743,9 +1875,9 @@ R04 寫仍有問題時「由管理者重新指派」，對嗎？</p>
 <p class="tab-next"><a href="#u5">下一個：單元五 流程圖 →</a></p></section><section class="tab-panel" id="u5" aria-label="單元五　流程圖">
 
 <h2 id="section-13">單元五：畫出好的流程圖</h2>
-<p>先看五個基本圖形，再用設備報修試走菱形的兩條路、三條路。接著用六個原則找錯、用 Excel 排出自己的流程，最後把圖放回規格第 4.2 節。</p>
+<p>先看五個基本圖形，再用設備報修試走菱形的兩條路、三條路。接著用六個原則找錯，在 Excel 畫簡圖，請 AI 轉成 Mermaid。你也能在拼圖區拖放、連線與匯出。這份原稿會在單元六合進規格第 4.2 節。</p>
 <p><a href="#flow-symbols">基本圖形</a>　<a href="#flow-diamond">菱形怎麼畫</a>　<a href="#flow-multiple">超過兩條路怎麼畫</a>　<a href="#flow-rules">六個原則</a></p>
-<p><a href="#u5-practice">找錯題</a>　<a href="#u5-answers">對答案</a>　<a href="#flow-excel">Excel 排流程</a>　<a href="#flow-to-mermaid">請 AI 畫圖</a>　<a href="#flow-preview">貼回文件走讀</a>　<a href="#flow-reference">範例圖</a></p>
+<p><a href="#u5-practice">找錯題</a>　<a href="#u5-answers">對答案</a>　<a href="#flow-excel">Excel 畫簡圖</a>　<a href="#flow-builder">拖曳拼圖</a>　<a href="#flow-to-mermaid">請 AI 畫圖</a>　<a href="#flow-preview">貼回文件走讀</a>　<a href="#flow-reference">範例圖</a></p>
 <p><a id="flow-symbols"></a></p>
 <h3>1 認識流程圖的基本圖形</h3>
 <p>拿設備報修來看。導師發現投影機故障，送出報修單。哪一格表示事情開始？哪一格要做事？從哪一格起，填齊和漏填的人會走不同的路？</p>
@@ -2070,7 +2202,7 @@ flowchart TD
 </div>
 
 <p>改好的圖長這樣（正確預備圖），可以和自己 AI 畫的圖對照：</p>
-<img src="%E5%9C%96%E7%89%87/%E6%B5%81%E7%A8%8B%E5%9C%96_%E6%AD%A3%E7%A2%BA%E9%A0%90%E5%82%99%E5%9C%96.svg" alt="流程圖_正確預備圖"><div class="code-card"><div class="code-tools"><span>Mermaid 流程圖（含開頭與結尾，可直接貼進第 4.2 節）</span><button type="button" data-copy="copy-14" aria-label="複製Mermaid 流程圖（含開頭與結尾，可直接貼進第 4.2 節）">複製此段</button></div><pre id="copy-14" tabindex="0">```mermaid
+<img src="%E5%9C%96%E7%89%87/%E6%B5%81%E7%A8%8B%E5%9C%96_%E6%AD%A3%E7%A2%BA%E9%A0%90%E5%82%99%E5%9C%96.svg" alt="流程圖_正確預備圖"><div class="code-card"><div class="code-tools"><span>Mermaid 流程圖（含開頭與結尾，可直接貼進第 4.2 節）</span><button type="button" data-copy="copy-12" aria-label="複製Mermaid 流程圖（含開頭與結尾，可直接貼進第 4.2 節）">複製此段</button></div><pre id="copy-12" tabindex="0">```mermaid
 flowchart TD
     S([&quot;開始：提單人發現設備問題&quot;]) --&gt; A[&quot;提單人：填地點、設備、問題描述並送出&quot;]
     A --&gt; B{&quot;系統：三項必填都有填？&quot;}
@@ -2095,6 +2227,66 @@ flowchart TD
 ```</pre></div>
 
 </details>
+
+<p><a id="flow-builder"></a></p>
+<h3>拼出自己的流程圖</h3>
+<p>先拖一個起點、一個動作和一個判斷到畫布，或直接點圖形加入。按「連線」後依序點兩個圖形，再點箭頭填條件。同一個菱形可以接三條以上的路。試著移動菱形，檢查每條箭頭的去處。草稿會留在這個瀏覽器；交作業時請下載檔案。</p>
+<section id="flow-editor" class="flow-editor" aria-label="流程圖編輯區">
+  <div class="fe-header">
+    <label for="fe-title">流程名稱 <input id="fe-title" autocomplete="off" placeholder="我的流程圖"></label>
+    <div class="fe-controls">
+      <button type="button" data-fe-action="example">試用報修範例</button>
+      <button type="button" data-fe-action="undo" disabled>復原</button>
+      <button type="button" data-fe-action="redo" disabled>重做</button>
+      <button type="button" data-fe-action="clear" disabled>清空畫布</button>
+    </div>
+  </div>
+  <div class="fe-workspace">
+    <div class="fe-palette" role="group" aria-label="可拖入畫布的圖形">
+      <strong>圖形積木</strong>
+      <p>拖進畫布，或點一下加入。</p>
+      <div class="fe-pieces">
+        <button type="button" data-piece="terminal" draggable="true"><span class="fe-icon fe-terminal" aria-hidden="true"></span>起點／終點</button>
+        <button type="button" data-piece="action" draggable="true"><span class="fe-icon fe-action" aria-hidden="true"></span>動作</button>
+        <button type="button" data-piece="decision" draggable="true"><span class="fe-icon fe-decision" aria-hidden="true"></span>判斷</button>
+        <button type="button" data-piece="data" draggable="true"><span class="fe-icon fe-data" aria-hidden="true"></span>輸入／輸出</button>
+      </div>
+    </div>
+    <div class="fe-canvas">
+      <div class="fe-toolbar">
+        <div class="fe-modes" role="group" aria-label="畫布操作">
+          <button type="button" data-fe-action="move" aria-pressed="true">移動</button>
+          <button type="button" data-fe-action="connect" aria-pressed="false">連線</button>
+        </div>
+        <span id="fe-mode-hint" aria-live="polite">拖動圖形調整位置，點選圖形可改文字。</span>
+      </div>
+      <div class="fe-paper">
+        <div id="fe-scroll" class="fe-scroll">
+          <svg id="fe-board" tabindex="0" role="group" aria-label="流程圖畫布" aria-describedby="fe-mode-hint"></svg>
+        </div>
+        <p id="fe-empty" class="fe-empty">把第一個圖形拖到這裡<br><small>也可以先試用報修範例</small></p>
+      </div>
+    </div>
+    <div class="fe-inspector">
+      <label for="fe-label" id="fe-label-caption">圖形或箭頭文字</label>
+      <textarea id="fe-label" rows="3" placeholder="先選取畫布上的圖形或箭頭" disabled></textarea>
+      <button type="button" data-fe-action="remove" disabled>刪除選取項目</button>
+      <p id="fe-selection-hint">選取圖形後，可用方向鍵移動。</p>
+    </div>
+  </div>
+  <div class="fe-export" id="flow-export">
+    <div class="fe-controls">
+      <button type="button" data-fe-action="png" disabled>下載 PNG 圖片</button>
+      <button type="button" data-fe-action="mmd" disabled>下載 Mermaid 原稿</button>
+      <button type="button" data-copy="fe-mermaid" disabled>複製到 MarkText</button>
+    </div>
+    <p>PNG 保留畫布上的位置。Mermaid 保留圖形、文字與連線，開啟時會自動排版。</p>
+  </div>
+  <p id="fe-status" role="status"></p>
+  <details class="fe-source"><summary>查看 Mermaid 語法</summary><pre id="fe-mermaid" tabindex="0"></pre></details>
+  <noscript>請啟用 JavaScript 來拖放圖形及匯出檔案。</noscript>
+</section>
+
 
 <p><a id="flow-excel"></a></p>
 <h3>4 Excel：四列排出你的流程</h3>
@@ -2123,7 +2315,7 @@ flowchart TD
 <td>這一步不順利時怎麼走：回到第幾步、交給誰，或結束。狀態有變就在括號寫出來。</td>
 </tr>
 </tbody></table></div>
-<div class="excel-card"><p><a class="button-link" href="04_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_Excel%E6%B5%81%E7%A8%8B%E8%A1%A8.xlsx" download>下載 Excel 流程公版（.xlsx）</a></p><p class="excel-note">用 Excel 開啟後，在下方空白公版填寫；寫完框選四列（含左邊的列名）複製給 AI。以下是公版內容預覽。</p><h4>上方：設備報修範例</h4><div class="table-wrap"><table class="excel-table"><tr><th>順序</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><th>誰</th><td>提單人</td><td>系統</td><td>管理者</td><td>承辦</td><td>提單人</td><td>系統</td></tr><tr><th>做什麼</th><td>填地點、設備、問題描述並送出</td><td>三項必填都有填？有就成立報修單（待指派）</td><td>指定承辦（處理中）</td><td>填處理結果並送出</td><td>處理結果有填就等提單人確認（待確認）：修好了嗎？</td><td>結案（已結案）</td></tr><tr><th>例外或不是時</th><td></td><td>沒填齊：提示缺項，保留已填內容，回第 1 步</td><td>指定承辦之前，提單人可以取消：結束（已取消）</td><td>結果空白：提示補填，留在第 4 步（處理中）</td><td>仍有問題：填原因，退回第 4 步由原承辦處理（處理中）；原因空白：提示補填，留在第 5 步（待確認）</td><td></td></tr></table></div><h4>下方：空白公版</h4><div class="table-wrap"><table class="excel-table"><tr><th>順序</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr><tr><th>誰</th><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><th>做什麼</th><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><th>例外或不是時</th><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></table></div></div><div class="code-card"><div class="code-tools"><span>空白公版：沒有 Excel 時，可複製貼到 Excel 或 Google 試算表</span><button type="button" data-copy="copy-16" aria-label="複製空白公版：沒有 Excel 時，可複製貼到 Excel 或 Google 試算表">複製此段</button></div><pre id="copy-16" tabindex="0">順序	1	2	3	4	5	6	7	8
+<div class="excel-card"><p><a class="button-link" href="04_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_Excel%E6%B5%81%E7%A8%8B%E8%A1%A8.xlsx" download>下載 Excel 流程公版（.xlsx）</a></p><p class="excel-note">用 Excel 開啟後，在下方空白公版填寫；寫完框選四列（含左邊的列名）複製給 AI。以下是公版內容預覽。</p><h4>上方：設備報修範例</h4><div class="table-wrap"><table class="excel-table"><tr><th>順序</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><th>誰</th><td>提單人</td><td>系統</td><td>管理者</td><td>承辦</td><td>提單人</td><td>系統</td></tr><tr><th>做什麼</th><td>填地點、設備、問題描述並送出</td><td>三項必填都有填？有就成立報修單（待指派）</td><td>指定承辦（處理中）</td><td>填處理結果並送出</td><td>處理結果有填就等提單人確認（待確認）：修好了嗎？</td><td>結案（已結案）</td></tr><tr><th>例外或不是時</th><td></td><td>沒填齊：提示缺項，保留已填內容，回第 1 步</td><td>指定承辦之前，提單人可以取消：結束（已取消）</td><td>結果空白：提示補填，留在第 4 步（處理中）</td><td>仍有問題：填原因，退回第 4 步由原承辦處理（處理中）；原因空白：提示補填，留在第 5 步（待確認）</td><td></td></tr></table></div><h4>下方：空白公版</h4><div class="table-wrap"><table class="excel-table"><tr><th>順序</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr><tr><th>誰</th><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><th>做什麼</th><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><th>例外或不是時</th><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></table></div></div><div class="code-card"><div class="code-tools"><span>空白公版：沒有 Excel 時，可複製貼到 Excel 或 Google 試算表</span><button type="button" data-copy="copy-14" aria-label="複製空白公版：沒有 Excel 時，可複製貼到 Excel 或 Google 試算表">複製此段</button></div><pre id="copy-14" tabindex="0">順序	1	2	3	4	5	6	7	8
 誰								
 做什麼								
 例外或不是時								</pre></div>
@@ -2135,7 +2327,16 @@ flowchart TD
 例外或不是時		沒填齊：提示缺項，保留已填內容，回第 1 步	指定承辦之前，提單人可以取消：結束（已取消）	結果空白：提示補填，留在第 4 步（處理中）	仍有問題：填原因，退回第 4 步由原承辦處理（處理中）；原因空白：提示補填，留在第 5 步（待確認）	
 </pre></div>
 <p><strong>課堂做法</strong>：依自己規格的第 4.1、5 節，在下方空白公版寫；寫完再對照上方範例，看有沒有漏掉缺資料、退回或取消的路。來不及時，先寫主線（從開始到完成），例外課後再補。</p>
+<p><strong>在 Excel 畫簡圖</strong>　切到公版的「圖形練習」。先沿示範走一次，再在右側空白區做自己的圖。</p>
+<ol>
+<li>在 Excel 的「插入 → 圖案」選流程圖的起訖符號、矩形與菱形。點一下圖形就能輸入文字。先放「發現故障」「提單人填單」與「三項必填都有填？」。</li>
+<li>選「插入 → 圖案 → 線條」裡的箭頭連接線，從前一個圖形的連接點拖到下一個圖形。移動菱形，確認線還連著。</li>
+<li>從菱形拉兩條箭頭。以文字方塊在箭頭旁寫「齊全」與「缺件」。齊全接到「成立報修單」，缺件接到「提示補填」再回填單。用自己的規則替換範例。</li>
+<li>同一個問題若有三種互斥結果，從同一個菱形畫三條有條件名稱的箭頭。若下一個答案要看另一個條件，沿那條路再放一個菱形。</li>
+<li>回「流程表」用四列寫出同一條路徑，連列名一起複製給 AI。若給 AI 圖片，也附上四列文字，方便核對每個箭頭的條件與去處。</li>
+</ol>
 <p>Excel 只寫主要流程。權限、處理紀錄等每一步都適用的規則，留在規格文字，不用塞進每一格。</p>
+<p>也可以到<a href="00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html#flow-builder">流程圖拼圖</a>排同一張圖。將圖形拖到畫布，按「連線」依序點起點與終點，再選箭頭填上分支條件。可匯出 PNG 圖片、Mermaid 原稿，或直接複製到 MarkText。</p>
 <p><a id="flow-to-mermaid"></a></p>
 <h3>5 貼給 AI 畫圖</h3>
 <p>用滑鼠框選四列（含左邊的列名），<code>Ctrl+C</code> 後貼給 AI，使用這段指令：</p>
@@ -2186,7 +2387,7 @@ flowchart TD
 <p><a id="flow-reference"></a></p>
 <h3>範例圖：設備報修的正確流程圖</h3>
 <p>這是用上方 Excel 範例畫出的流程圖，可以和自己的圖對照。用設備報修範例的人，來不及畫時可以貼進第 4.2 節，並標記為「課前預備」；用自己系統的人，來不及就先寫「流程圖待補」。</p>
-<img src="%E5%9C%96%E7%89%87/%E6%B5%81%E7%A8%8B%E5%9C%96_%E6%AD%A3%E7%A2%BA%E9%A0%90%E5%82%99%E5%9C%96.svg" alt="流程圖_正確預備圖"><div class="code-card"><div class="code-tools"><span>Mermaid 流程圖（含開頭與結尾，可直接貼進第 4.2 節）</span><button type="button" data-copy="copy-15" aria-label="複製Mermaid 流程圖（含開頭與結尾，可直接貼進第 4.2 節）">複製此段</button></div><pre id="copy-15" tabindex="0">```mermaid
+<img src="%E5%9C%96%E7%89%87/%E6%B5%81%E7%A8%8B%E5%9C%96_%E6%AD%A3%E7%A2%BA%E9%A0%90%E5%82%99%E5%9C%96.svg" alt="流程圖_正確預備圖"><div class="code-card"><div class="code-tools"><span>Mermaid 流程圖（含開頭與結尾，可直接貼進第 4.2 節）</span><button type="button" data-copy="copy-13" aria-label="複製Mermaid 流程圖（含開頭與結尾，可直接貼進第 4.2 節）">複製此段</button></div><pre id="copy-13" tabindex="0">```mermaid
 flowchart TD
     S([&quot;開始：提單人發現設備問題&quot;]) --&gt; A[&quot;提單人：填地點、設備、問題描述並送出&quot;]
     A --&gt; B{&quot;系統：三項必填都有填？&quot;}
@@ -2217,15 +2418,22 @@ flowchart TD
 <li>仍不行，開 <a href="https://mermaid.live/" target="_blank" rel="noopener noreferrer">Mermaid Live Editor</a>，只貼 <code>flowchart</code> 開始的圖正文，不貼外層反引號。再不行就先用講師的預備圖，並在文件記「流程圖待補」。</li>
 </ol>
 <p><strong>完成點</strong>：第 4.2 節有自己排定的流程圖，符合六原則；正常、缺資料、退回三條路和文字一致；檔案重開後仍看得到圖。</p>
-<p class="tab-next"><a href="#u6">下一個：單元六 驗收與交付 →</a></p></section><section class="tab-panel" id="u6" aria-label="單元六　驗收與交付">
+<p class="tab-next"><a href="#u6">下一個：單元六 整合與自評 →</a></p></section><section class="tab-panel" id="u6" aria-label="單元六　整合與自評">
 
-<h2 id="section-16">單元六：驗收、待確認與交付</h2>
-<p><strong>這一段要做</strong>：請 AI 替自己的規格補第 7 節驗收與新的待確認，兩人一組只看文件提問，再看怎麼交給 AI 開發工具。最後用勾選題檢查一份驗收草稿。</p>
-<p><strong><a href="#u6-accept">① 動手：補驗收</a>　<a href="#u6-pair">② 動手：兩人一組提問</a>　<a href="#u6-handoff">③ 交給 AI 開發工具</a>　<a href="#u6-practice">④ 勾選：這份驗收能用嗎</a>　<a href="#u6-answers">⑤ 對答案</a></strong></p>
+<h2 id="section-16">單元六：整合成完整規格，檢查交給別人能不能做</h2>
+<p><a href="#u6-merge">整合文字與圖</a>　<a href="#u6-accept">補驗收案例</a>　<a href="#u6-pair">兩人互看</a>　<a href="#u6-review">評估我的規格</a>　<a href="#u6-practice">驗收練習</a></p>
+<p><a id="u6-merge"></a></p>
+<h3>合併單元四的規格與單元五的圖</h3>
+<ol>
+<li>在 MarkText 開啟 <code>我的規格草稿.md</code>，用「另存新檔」命名為 <code>我的需求規格.md</code>。接下來都改這個檔案，首頁寫上這次的日期與確認狀態。</li>
+<li>保留單元四寫出的摘要、來源和第 1～8 節。在 4.2 以單元五走讀過的 Mermaid 取代「流程圖待補」。若已貼過，檢查是不是最後修正的版本。拼圖的「複製到 MarkText」會帶入程式碼區塊；使用 <code>.mmd</code> 原稿時，在上下加上 Mermaid 程式碼圍欄。</li>
+<li>找一條真實會走的路。從 4.2 圖上的箭頭，指到 4.1 的狀態與第 5 節的 R 編號，再到第 7 節對應的 AC。例如 R01 的「缺地點」應在圖上回填，驗收則寫「提示補填、保留其他欄位，沒有新增報修單」。</li>
+<li>重新打開 <code>.md</code>，確認目錄八節、表格、圖和中文可讀。若文件包含外連圖片，連圖檔一起交，或把圖保留為檔案內的 Mermaid。</li>
+</ol>
 <p><a id="u6-accept"></a></p>
 <h3>請 AI 補驗收與待確認</h3>
 <div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-8" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-8" tabindex="0">請依目前的規格與流程圖，完成第 7 節。
-1. 寫三個驗收案例：正常完成、例外（退回或缺資料）、權限邊界各一個，編號用 AC01～AC03。照範本第 7 節的表格，一列一個案例，三段式：前提、操作、看得到的結果，並寫對應的 R 編號。人用代號（例如 A 申請人、B 沒有權限的同仁），資料用虛構的例子。
+1. 寫三個驗收案例：正常完成、例外（退回或缺資料）、權限邊界各一個，空白驗收表可從 AC01～AC03 起編；已有案例保留原編號，新案例接續編號。照範本第 7 節的表格，一列一個案例，三段式：前提、操作、看得到的結果，並寫對應的 R 編號。人用代號（例如 A 申請人、B 沒有權限的同仁），資料用虛構的例子。
 2. 在驗收表下方列「規則與驗收對照」表，沒有案例的規則寫「尚無案例，待補」。
 3. 寫案例時發現規格不清楚的地方，列成新的 Q（問題、問誰、影響哪裡），「未回答前怎麼做」寫「先不做」；不要直接改規則。
 這是文件走讀，不能寫成系統已測試通過。
@@ -2233,7 +2441,7 @@ flowchart TD
 規格：[從檔案貼上目前的規格全文，包含第 4.2 節的流程圖]
 </pre></div>
 <p>用設備報修範例的人，可以用 S04 的角色代號與練習資料：</p>
-<details class="source-card"><summary>展開：S04 練習資料與角色代號（單元六貼給 AI）</summary><div class="code-card"><div class="code-tools"><span>S04 練習資料與角色代號</span><button type="button" data-copy="copy-13" aria-label="複製S04 練習資料與角色代號">複製此段</button></div><pre id="copy-13" tabindex="0">## S04 練習資料與模擬現象
+<details class="source-card"><summary>展開：S04 練習資料與角色代號（單元六貼給 AI）</summary><div class="code-card"><div class="code-tools"><span>S04 練習資料與角色代號</span><button type="button" data-copy="copy-11" aria-label="複製S04 練習資料與角色代號">複製此段</button></div><pre id="copy-11" tabindex="0">## S04 練習資料與模擬現象
 
 以下都可用文字走讀，不需要實際報修系統。代號 A、B、H、M 是教學角色，沒有帳號或真實身分。
 
@@ -2259,7 +2467,7 @@ flowchart TD
 T09 沒有提供伺服器、資料庫或網路證據。可以記錄現象與轉交資料，不能寫成「已證實資料庫故障」。本案例不操作正式系統，也不測試真實權限。</pre></div></details>
 
 <p>即使在同一段對話，也要從檔案重新貼上規格全文。對話很長時，AI 會記不清前面的規則編號，驗收對照表就會對錯號。貼上的內容很長時，ChatGPT 會把它收成輸入框上方的附件標籤，直接按送出即可。出現「長對話中準確度會降低」的提示時，開新對話，貼上同一段指令與規格全文。</p>
-<p>把驗收表與對照表貼回第 7 節，新的 Q 接在第 8 節最後。完整的工程師視角檢查留到課後，用<span title="課後案例包，課堂結束時另外提供">課後 Prompt 套件的指令 6</span>在新對話裡做。若 AI 重貼整份文件，先比對原本已確認的第 1～6 節，不接受沒說明的規則變更。更新日期後保存並重開。</p>
+<p>把驗收表與對照表貼回第 7 節，新的 Q 接在第 8 節最後。想再從工程師角度完整檢查，課後打開另發的「01_規格生成Prompt套件」，用指令 6 在新對話裡做。若 AI 重貼整份文件，先比對原本已確認的第 1～6 節，不接受沒說明的規則變更。更新日期後保存並重開。</p>
 <p><a id="u6-pair"></a></p>
 <h3>兩人一組：一人扮工程師，只看文件提問</h3>
 <p>扮工程師的人只看對方的文件，不聽口頭解釋，用這張提問卡提問。六題正好對到單元一的 5W1H：</p>
@@ -2272,51 +2480,41 @@ T09 沒有提供伺服器、資料庫或網路證據。可以記錄現象與轉�
 <li>（全篇）如果交給 AI 開發工具，哪一句它最可能猜錯？</li>
 </ol>
 <p>需要口頭解釋才講得清楚的地方，就是文件的缺口，補回文件或列成 Q。接著交換角色。</p>
-<p><a id="u6-handoff"></a></p>
-<h4>4 交給 AI 開發工具：用開場指令交代規則</h4>
-<p>把規格檔放進開發專案的資料夾，開新對話，先貼這段開場指令：</p>
-<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-9" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-9" tabindex="0">你是這個專案的開發者。請先完整閱讀「[規格檔名].md」，它是這次唯一的需求來源。
-
-開始寫程式之前：
-1. 用條列整理你理解的角色、狀態與主要規則，列出規格中不清楚、互相矛盾或缺少的地方。
-2. 第 8 節的待確認（Q）不要自己決定答案，照「未回答前怎麼做」那一欄處理：寫「先不做」的就不做，寫「暫定」的照暫定做法做，並在回報中註明。
-3. 提出實作步驟與打算使用的技術，等我確認後再開始。
-
-實作時：
-- 角色、狀態、欄位名稱照規格的用詞，不要另取名字。
-- 不做規格「本次不包含」的功能，也不要自己加通知、期限或自動處理。
-- 章節之間互相矛盾時，以第 5 節的規則為準，並在回報中指出矛盾的位置。
-- 發現規格有錯或做不到時，停下來回報，不要自己改規格，也不要自己換一種做法。
-- 第 7 節每個驗收案例都要能實際操作或寫成測試；完成後逐條回報：通過、不通過，或尚未驗證。
-- 只用虛構測試資料，不放真實個資、帳號或密碼。
-</pre></div>
-<p>AI 第一輪列出的「不清楚的地方」，就是規格的缺口，處理方式見下方「收到補問或回報之後」。</p>
-<p>三段式驗收和測試的對應：</p>
+<p><a id="u6-handoff"></a>
+<a id="u6-review"></a></p>
+<h3>評估自己的規格</h3>
+<p>請同桌挑一項規則，只看你的文件說出「誰能做、何時可以、失敗會停在哪裡、如何驗收」。你先聽，不替文件補話。獨自練習時，開新對話，只交這份檔案請 AI 做同樣的走讀。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>規格第 7 節</th>
-<th>測試常用說法</th>
-<th>設備報修的例子（AC02 退回）</th>
+<th>要檢查的事</th>
+<th>報修範例：拿什麼當證據</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>前提</td>
-<td>Given</td>
-<td>A 的報修單在「待確認」。</td>
+<td>八節找得到答案或具體 Q</td>
+<td>摘要說明讀者與範圍。1.4 的「提單人」在圖、規則與驗收都用同一名稱。</td>
 </tr>
 <tr>
-<td>操作</td>
-<td>When</td>
-<td>A 選「仍有問題」並填原因。</td>
+<td>角色與資料邊界明確</td>
+<td>第 2、3 節能回答誰看自己的單、三項必填漏一項怎麼辦。</td>
 </tr>
 <tr>
-<td>看得到的結果</td>
-<td>Then</td>
-<td>狀態回到「處理中」，承辦仍是 H，上一次結果保留。</td>
+<td>圖與規則互相支持</td>
+<td>指出 4.2 的缺件回填箭頭、4.1 的成單狀態與 R01，三處的結果一致。</td>
+</tr>
+<tr>
+<td>可以親自驗收</td>
+<td>第 7 節有正常、例外、權限各一案。每案能指出 R 編號、操作與可見結果。</td>
+</tr>
+<tr>
+<td>未知有去處</td>
+<td>第 8 節每個 Q 都有問誰、影響、回答前怎麼做，AI 的建議保留為待確認。</td>
 </tr>
 </tbody></table></div>
-<p><strong>界線</strong>：用 AI 開發工具自己做出原型很方便，但要給全校使用、會碰到個資或校內帳號的系統，仍要依數發中心的流程提出，由資訊單位評估資安、帳號與資料保存後才能上線。</p>
+<p>在<a href="00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html#u6-review">單元六的規格自評</a>逐項記錄頁節或原句。缺一項就記「待補」並寫出怎麼改。若缺口會改變這次功能的權限或規則，先補文件；其他已釐清的部分可圈為本次試做範圍。</p>
+<section id="spec-review" class="course-form" aria-label="我的規格自評"><h3>我的規格自評</h3><p>一項一項打開自己的文件查。選「找到證據」時，請寫下章節或原句；要補寫時，記下打算改哪裡。</p><fieldset data-check="coverage"><legend>八節與來源完整</legend><label>我的判斷<select><option value="">請選擇</option><option value="ready">找到證據</option><option value="fix">需要補寫</option></select></label><label>章節、原句或要修的地方<input placeholder="例如：摘要、1.3 範圍、S01 訪談"></label></fieldset><fieldset data-check="access"><legend>角色與資料邊界明確</legend><label>我的判斷<select><option value="">請選擇</option><option value="ready">找到證據</option><option value="fix">需要補寫</option></select></label><label>章節、原句或要修的地方<input placeholder="例如：第 2、3 節，查他人的案件看不到內容"></label></fieldset><fieldset data-check="flow"><legend>圖、狀態與規則一致</legend><label>我的判斷<select><option value="">請選擇</option><option value="ready">找到證據</option><option value="fix">需要補寫</option></select></label><label>章節、原句或要修的地方<input placeholder="例如：4.2 缺件回填箭頭 → 第 5 節 R01"></label></fieldset><fieldset data-check="accept"><legend>驗收可以實際操作</legend><label>我的判斷<select><option value="">請選擇</option><option value="ready">找到證據</option><option value="fix">需要補寫</option></select></label><label>章節、原句或要修的地方<input placeholder="例如：AC04，問題描述空白時沒有新增案件"></label></fieldset><fieldset data-check="unknown"><legend>待確認寫明處理方式</legend><label>我的判斷<select><option value="">請選擇</option><option value="ready">找到證據</option><option value="fix">需要補寫</option></select></label><label>章節、原句或要修的地方<input placeholder="例如：Q02，照片格式未定，這次先不做上傳"></label></fieldset><p id="review-result" role="status"></p><button type="button" data-copy="review-text" data-copied="已複製自評，可貼到課堂紀錄。">複製自評紀錄</button><pre id="review-text" hidden></pre></section>
+
 <h3>勾選：這份驗收能用嗎</h3>
 <p>左邊是 AI 補的第 7 節與新的 Q，有對也有錯。每題選答案；第 1 題可以複選。</p>
 <div class="split" id="u6-practice">
@@ -2576,41 +2774,66 @@ Q09 哪裡有問題？</p>
 
 </details>
 
-<p class="tab-next"><a href="#u7">下一個：單元七 帶回單位 →</a></p></section><section class="tab-panel" id="u7" aria-label="單元七　帶回單位">
+<p class="tab-next"><a href="#u7">下一個：單元七 開發任務 →</a></p></section><section class="tab-panel" id="u7" aria-label="單元七　開發任務">
 
-<h2 id="section-19">單元七：帶回單位：整理待確認與下一步</h2>
-<p>今天寫出的是草稿，第 8 節的 Q 要回單位問人才有答案。最後一步，把 Q 整理成「回單位要問的清單」，知道先找誰、先問哪幾題。</p>
+<h2 id="section-19">單元七：填寫開發任務，附規格交給 AI 或工程師</h2>
+<p><a id="u7-task"></a></p>
+<section id="dev-task" class="course-form" aria-label="開發任務表單">
+<div class="task-grid"><div class="task-fields">
+<label for="task-demand"><strong>這次想請對方開發什麼？</strong><textarea id="task-demand" rows="4" placeholder="例如：做一個教室設備報修網頁。提單人送出後，可以看到自己這一筆的狀態。"></textarea></label>
+<label for="task-scope">第一版先做的範圍（選填）<input id="task-scope" placeholder="例如：先做提單和本人清單，派工留到下一次。"></label>
+<label for="task-ac">這次要試的驗收案例（選填）<input id="task-ac" placeholder="填自己規格裡的 AC 編號，或寫出預期結果。"></label>
+<label for="task-file"><strong>附上單元六完成的規格檔</strong><input id="task-file" type="file" accept=".md,.markdown,text/markdown"></label>
+<p id="task-file-state" role="status">請選取單元六完成的 .md 檔；檔案只在你的瀏覽器讀取。</p>
+<fieldset><legend>這次交給誰？</legend><label><input type="radio" name="task-audience" value="ai" checked> 交給 AI 開發</label><label><input type="radio" name="task-audience" value="engineer"> 交給工程師</label></fieldset>
+</div><div class="task-preview">
+<h3>交付內容預覽</h3><pre id="task-output" tabindex="0"></pre><p id="task-instruction"></p>
+<button type="button" id="task-copy" data-copy="task-output" data-copied="任務已複製，請與同一份規格檔一起交付。" disabled>複製 AI 開發指令</button>
+<button type="button" id="task-all-copy" data-copy="task-full" data-copied="任務與規格全文已複製，可以直接貼給接手的人。" disabled>複製任務與規格全文</button>
+<pre id="task-full" hidden></pre>
+</div></div><noscript>請啟用 JavaScript 使用表單。也可自行寫下本次任務、範圍與驗收案例，連同規格原檔交給接手的人。</noscript>
+</section>
+
+<h3>交給 AI 開發</h3>
 <ol>
-<li>打開自己的規格，複製第 8 節待確認。</li>
-<li>貼下面的指令給 AI，請它依「問誰」分組。</li>
-<li>確認 AI 沒有替你回答、沒有多加問題，再把清單貼進課堂紀錄的「單元七」。</li>
+<li>在表單選「交給 AI 開發」，複製開發指令。開啟新的 AI 對話或開發工具，把<strong>同一份規格原檔加入附件</strong>，再貼指令。不能附檔時，在 MarkText 原始碼模式複製規格全文，一起貼上。</li>
+<li>先看 AI 讀回哪幾條規則、哪些 Q 影響本次任務。若讀錯，指出原文章節；若已一致，請它依據規格開始實作。課堂可指定產出一個可在瀏覽器開啟的 <code>index.html</code>，使用虛構資料。</li>
+<li>收到結果後實際開啟，用第 7 節自己測。記下期望、實際看到的結果及 AC 編號。若失敗，連同對應 R 編號請 AI 只修該項，再跑一次。只拿到程式或計畫時，課堂紀錄勾「待實測」。</li>
 </ol>
-<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-10" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-10" tabindex="0">請依我規格第 8 節的待確認，整理成「回單位要問的清單」：
-1. 依「問誰」分組，一個人一組。
-2. 每題改寫成對方看得懂、可以直接回答的問題，後面附一句為什麼要問（影響哪裡）。
-3. 標出最優先的三題：不回答就不能開始做的。
-不要替我回答，也不要新增第 8 節以外的問題。
+<h3>交給工程師開發</h3>
+<p>在同一個表單選「交給工程師」，複製任務說明，連同規格原檔交給接手的人。請他從 4.2 走一條正常路和一條例外路，確認首批開發範圍、驗收方式及會卡住的 Q。需要業務決定的問題，記下負責人；答案回來後更新同一份文件與日期，再交該版本。</p>
+<p class="tab-next"><a href="#qa">下一個：Q&amp;A →</a></p></section><section class="tab-panel" id="qa" aria-label="Q&amp;A">
 
-第 8 節：
-[貼上第 8 節待確認]
-</pre></div>
-<p>拿到答案後，回到同一份規格更新：補進對應章節，同步檢查流程圖、狀態表與驗收，在修訂紀錄寫一筆。之後可以用 GrillMe 的 Grill with Docs，請 AI 依文件繼續追問；課後用<span title="課後案例包，課堂結束時另外提供">規格生成 Prompt 套件</span>接續。</p>
-<p><strong>完成點</strong>：課堂紀錄有回單位要問的清單，知道最先找誰、問哪三題。</p>
-<h3>收尾自我檢查</h3>
-<ul>
-<li><input type="checkbox"> 清單依「問誰」分組，每個人一組。</li>
-<li><input type="checkbox"> 每題對方看得懂、可以直接回答。</li>
-<li><input type="checkbox"> 標出了最優先的三題。</li>
-<li><input type="checkbox"> AI 沒有替你回答，也沒有多加第 8 節以外的問題。</li>
-<li><input type="checkbox"> 規格已按 Ctrl+S 存檔，關閉重開後內容、表格與流程圖都正常。</li>
-</ul>
+<h2 id="section-20">最後 Q&amp;A</h2>
+<p>帶來一個問題，附上單元、規格章節或驗收編號，並說明你原本期待什麼、實際發生什麼。講師和全班一起判斷要改哪裡。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>現場常見問題</th>
+<th>可以當場示範的判斷</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>畫布上是三個出口，貼進 MarkText 位置變了，算錯嗎？</td>
+<td>看每條線的來源、條件與去處。Mermaid 會自動排列；出口接錯才需要修原稿。</td>
+</tr>
+<tr>
+<td>AI 把「處理完成」當成可以直接結案，改圖還是改程式？</td>
+<td>先找第 5 節。若規則已寫「提單人確認」，再看 4.2 和驗收。只修與規則不一致的地方並重測。</td>
+</tr>
+<tr>
+<td>還有 Q，可以交給工程師嗎？</td>
+<td>可以請工程師評估。圈出已確認可做的功能，把受 Q 影響的部分、要問誰、回答前如何處理寫進任務說明。</td>
+</tr>
+</tbody></table></div>
+<p>離場前保存 <code>我的需求規格.md</code> 與任務說明。原型有實際測過才記結果，尚未測或尚待回覆的事項照實記在課堂紀錄。</p>
 </section><div class="footer">本網頁由 Markdown 原稿產生，無需安裝工具即可閱讀。案例與練習資料全為虛構；AI 協助整理，業務規則由人確認。</div></main></div><div id="copy-status" role="status" aria-live="polite"></div><script>
 const statusBox=document.getElementById('copy-status');let statusTimer;
 function announce(m){clearTimeout(statusTimer);statusBox.textContent=m;statusTimer=setTimeout(()=>{statusBox.textContent='';},6500);}
 document.addEventListener('click',async(e)=>{const b=e.target.closest('button[data-copy]');if(!b)return;const code=document.getElementById(b.dataset.copy);const text=code.textContent.replace(/\n$/,'');let ok=false;
 if(navigator.clipboard&&navigator.clipboard.writeText){try{await navigator.clipboard.writeText(text);ok=true;}catch{}}
 if(!ok){const a=document.createElement('textarea');a.value=text;a.setAttribute('readonly','');a.style.position='fixed';a.style.left='-9999px';document.body.append(a);a.select();try{ok=document.execCommand('copy');}catch{}a.remove();}
-if(ok){announce('已複製。切到 AI 或 MarkText，按 Ctrl+V 貼上，確認內容後再送出。');}else{const r=document.createRange();r.selectNodeContents(code);const s=window.getSelection();s.removeAllRanges();s.addRange(r);announce('瀏覽器無法自動複製，已選取全文。請按 Ctrl+C，再貼上。');}});
+if(ok){announce(b.dataset.copied || '已複製。切到 AI 或 MarkText，按 Ctrl+V 貼上，確認內容後再送出。');}else{if(code.hidden)code.hidden=false;const r=document.createRange();r.selectNodeContents(code);const s=window.getSelection();s.removeAllRanges();s.addRange(r);announce('瀏覽器無法自動複製，已選取全文。請按 Ctrl+C，再貼上。');}});
 const panels=[...document.querySelectorAll('.tab-panel')],tabLinks=[...document.querySelectorAll('.tabbar a')];
 function showTab(){if(!panels.length)return;const h=decodeURIComponent(location.hash.slice(1));const t=h?document.getElementById(h):null;const p=(t&&t.closest('.tab-panel'))||panels[0];panels.forEach(x=>{x.hidden=x!==p;});tabLinks.forEach(a=>{a.setAttribute('aria-current',a.dataset.tab===p.id?'true':'false');});if(t&&t!==p){requestAnimationFrame(()=>t.scrollIntoView());}else{window.scrollTo(0,0);}}
 window.addEventListener('hashchange',showTab);showTab();window.addEventListener('load',()=>{if(location.hash)showTab();});
@@ -2995,7 +3218,7 @@ let opened=[];window.addEventListener('beforeprint',()=>{opened=[...document.que
       });
     }
     const tab = document.querySelector('.tabbar a[aria-current="true"]');
-    if (!tab || !['u3', 'u4'].includes(tab.dataset.tab)) return;
+    if (!tab) return;
     const nav = tab.parentElement;
     const active = tab.getBoundingClientRect(), visible = nav.getBoundingClientRect();
     if (active.left < visible.left || active.right > visible.right) {
@@ -3006,5 +3229,652 @@ let opened=[];window.addEventListener('beforeprint',()=>{opened=[...document.que
   window.addEventListener('load', positionLesson);
   positionLesson();
   refresh({save:false, normalize:true});
+})();
+
+// 教材頁在同一個作用域載入繪圖與操作程式，畫布和 PNG 共用同一套幾何資料。
+const flowDrawing = (() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const font = '"Microsoft JhengHei", Arial, sans-serif';
+  const brush = document.createElement('canvas').getContext('2d');
+  const kinds = {
+    terminal: {name:'起點／終點', fill:'#e4f2ee', border:'#39736b'},
+    action: {name:'動作', fill:'#ede8f7', border:'#625098'},
+    decision: {name:'判斷', fill:'#fff0d4', border:'#925e1f'},
+    data: {name:'輸入／輸出', fill:'#e8eff9', border:'#456981'}
+  };
+  function svg(tag, attrs = {}, content) {
+    const el = document.createElementNS(NS, tag);
+    for (const [key,value] of Object.entries(attrs)) el.setAttribute(key,String(value));
+    if (content !== undefined) el.textContent = content;
+    return el;
+  }
+  function linesOf(text, width, size) {
+    brush.font = size + 'px ' + font;
+    const result = [];
+    for (const paragraph of text.split(/\r\n?|\n/)) {
+      let line = '';
+      for (const char of paragraph) {
+        const endMark='，。！？、：；）》」』）)]'.includes(char);
+        if (line && brush.measureText(line + char).width > width + (endMark ? size/2 : 0)) { result.push(line); line = ''; }
+        line += char;
+      }
+      result.push(line);
+    }
+    return result;
+  }
+  function nodeBox(node) {
+    const label = node.text.trim() || kinds[node.kind].name;
+    const decision = node.kind === 'decision';
+    const width = decision ? 172 : 160;
+    const lines = linesOf(label, decision ? 90 : node.kind === 'data' ? 115 : 132, 16);
+    const height = decision ? Math.max(84, lines.length * 43 + 10) : Math.max(52,lines.length * 21 + 20);
+    return {...node,label,lines,width,height};
+  }
+  function anchor(node, side) {
+    const x = node.x, y = node.y, hw = node.width / 2, hh = node.height / 2;
+    const inset = node.kind === 'data' ? 9 : 0;
+    if (side === 'left') return {x:x-hw+inset,y};
+    if (side === 'right') return {x:x+hw-inset,y};
+    return {x,y:side==='top' ? y-hh : y+hh};
+  }
+  const direction = {left:[-1,0],right:[1,0],top:[0,-1],bottom:[0,1]};
+  const opposite = {left:'right',right:'left',top:'bottom',bottom:'top'};
+  const point = (x,y) => ({x,y});
+  const length = (a,b) => Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
+  function outside(p,side,distance) {
+    return point(p.x+direction[side][0]*distance,p.y+direction[side][1]*distance);
+  }
+  function compact(points) {
+    const result = [];
+    for (const p of points) {
+      const last = result.at(-1), prev = result.at(-2);
+      if (last && p.x===last.x && p.y===last.y) continue;
+      if (prev && ((prev.x===last.x && last.x===p.x) || (prev.y===last.y && last.y===p.y)) &&
+          length(prev,last)+length(last,p)===length(prev,p)) result.pop();
+      result.push(p);
+    }
+    return result;
+  }
+  function crosses(a,b,box) {
+    const left=box.x-box.width/2+2, right=box.x+box.width/2-2;
+    const top=box.y-box.height/2+2, bottom=box.y+box.height/2-2;
+    if (a.x===b.x) return a.x>left && a.x<right && Math.max(a.y,b.y)>top && Math.min(a.y,b.y)<bottom;
+    return a.y>top && a.y<bottom && Math.max(a.x,b.x)>left && Math.min(a.x,b.x)<right;
+  }
+  function route(from,to,boxes,lane,reverse) {
+    if (from.id===to.id) {
+      const gap=28+lane*18, side=from.y-from.height/2>gap+8?'top':'bottom';
+      const a=anchor(from,'right'), b=anchor(to,side), outer=outside(b,side,gap);
+      return [a,point(a.x+gap,a.y),point(a.x+gap,outer.y),outer,b];
+    }
+    const dx=to.x-from.x, dy=to.y-from.y;
+    const horizontal=Math.abs(dx)>Math.abs(dy)*1.16;
+    let side=horizontal ? (dx>=0?'right':'left') : (dy>=0?'bottom':'top');
+    let arrival=opposite[side];
+    if (reverse || lane>0) {
+      side=horizontal ? (lane%2?'bottom':'top') : (lane%2?'left':'right');
+      arrival=side;
+    }
+    const a=anchor(from,side), b=anchor(to,arrival);
+    const s=outside(a,side,18+lane*12), e=outside(b,arrival,18+lane*12);
+    const paths=[];
+    const throughX=x=>paths.push([a,s,point(x,s.y),point(x,e.y),e,b]);
+    const throughY=y=>paths.push([a,s,point(s.x,y),point(e.x,y),e,b]);
+    if (side==='left' || side==='right') throughX((s.x+e.x)/2);
+    else throughY((s.y+e.y)/2);
+    paths.push([a,s,point(e.x,s.y),e,b],[a,s,point(s.x,e.y),e,b]);
+    throughX((s.x+e.x)/2); throughY((s.y+e.y)/2);
+    // 對可能擋路的積木試走兩側，保留連線的進出方向。
+    for (const n of boxes) {
+      if (n.x+n.width/2<Math.min(a.x,b.x)-60 || n.x-n.width/2>Math.max(a.x,b.x)+60 ||
+          n.y+n.height/2<Math.min(a.y,b.y)-60 || n.y-n.height/2>Math.max(a.y,b.y)+60) continue;
+      throughX(n.x-n.width/2-20-lane*12); throughX(n.x+n.width/2+20+lane*12);
+      throughY(n.y-n.height/2-20-lane*12); throughY(n.y+n.height/2+20+lane*12);
+    }
+    let best, min=Infinity;
+    for (const path of paths) {
+      const candidate=compact(path);
+      let score=candidate.length*7;
+      for (let i=1;i<candidate.length;i++) {
+        const a=candidate[i-1],b=candidate[i];
+        score+=length(a,b);
+        for (const n of boxes) if (crosses(a,b,n)) score+=10000;
+        if (Math.min(a.x,b.x,a.y,b.y)<6) score+=1000;
+      }
+      if (score<min) {min=score;best=candidate;}
+    }
+    return best;
+  }
+  // 把條件放在它所屬的線段旁，優先避開積木、其他標籤與交叉的連線。
+  function placeLabel(edge, occupied, paths) {
+    let best=edge.points[0], lowest=Infinity;
+    for (let i=1;i<edge.points.length;i++) {
+      const a=edge.points[i-1], b=edge.points[i], vertical=a.x===b.x;
+      for (const fraction of [0.5,0.3,0.7]) {
+        const x=a.x+(b.x-a.x)*fraction, y=a.y+(b.y-a.y)*fraction;
+        for (const offset of [0,-1,1]) {
+          const pos=point(x+(vertical?offset*(edge.width/2+4):0),y+(vertical?0:offset*(edge.height/2+4)));
+          let score=4*Math.abs(offset)+8*Math.abs(0.5-fraction)+60/(1+length(a,b));
+          for (const box of occupied) {
+            const w=(edge.width+box.width)/2+4-Math.abs(pos.x-box.x);
+            const h=(edge.height+box.height)/2+4-Math.abs(pos.y-box.y);
+            if (w>0 && h>0) score+=10000+w*h;
+          }
+          const bounds={...pos,width:edge.width+4,height:edge.height+4};
+          for (const other of paths) {
+            if (other===edge) continue;
+            for (let j=1;j<other.points.length;j++) if (crosses(other.points[j-1],other.points[j],bounds)) score+=35;
+          }
+          if (pos.x-edge.width/2<3 || pos.y-edge.height/2<3) score+=8000;
+          if (score<lowest) {best=pos;lowest=score;}
+        }
+      }
+    }
+    return best;
+  }
+  function layout(graph) {
+    const nodes=graph.nodes.map(nodeBox);
+    const byId=new Map(nodes.map(n=>[n.id,n])), lanes=new Map();
+    const edges=graph.edges.map(edge=>{
+      const key=edge.from+':'+edge.to, lane=lanes.get(key)||0;
+      const reverse=lanes.has(edge.to+':'+edge.from);
+      lanes.set(key,lane+1);
+      const points=route(byId.get(edge.from),byId.get(edge.to),nodes,lane,reverse);
+
+
+      const lines=edge.text.trim() ? linesOf(edge.text.trim(),116,14) : [];
+      brush.font='14px '+font;
+      const width=lines.length ? Math.max(...lines.map(s=>brush.measureText(s).width))+12 : 0;
+      const height=lines.length ? lines.length*17+4 : 0;
+      return {...edge,points,center:points[0],lines,width,height};
+    });
+    const occupied=[...nodes];
+    for (const edge of edges) {
+      if (!edge.lines.length) continue;
+      edge.center=placeLabel(edge,occupied,edges);
+      occupied.push({...edge.center,width:edge.width,height:edge.height});
+    }
+    let left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity;
+    function include(x,y,w=0,h=0) {
+      left=Math.min(left,x-w/2);top=Math.min(top,y-h/2);right=Math.max(right,x+w/2);bottom=Math.max(bottom,y+h/2);
+    }
+    for (const n of nodes) include(n.x,n.y,n.width,n.height);
+    for (const e of edges) {
+      for (const p of e.points) include(p.x,p.y,8,8);
+      include(e.center.x,e.center.y,e.width,e.height);
+    }
+    return {nodes,edges,bounds:nodes.length ? {left,top,right,bottom} : {left:0,top:0,right:0,bottom:0}};
+  }
+  function textLines(lines,x,y,size,lineHeight,color) {
+    const el=svg('text',{'text-anchor':'middle','font-family':font,'font-size':size,fill:color,'pointer-events':'none'});
+    const first=y-(lines.length-1)*lineHeight/2+size*.35;
+    lines.forEach((line,i)=>el.append(svg('tspan',{x,y:first+i*lineHeight},line)));
+    return el;
+  }
+  function defs(prefix) {
+    const el=svg('defs');
+    for (const [suffix,color] of [['arrow','#585264'],['active','#6246a1']]) {
+      const marker=svg('marker',{id:prefix+suffix,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:9,markerHeight:9,markerUnits:'userSpaceOnUse',orient:'auto'});
+      marker.append(svg('path',{d:'M 0 0 L 10 5 L 0 10 Z',fill:color}));el.append(marker);
+    }
+    return el;
+  }
+  function drawNode(n,active,editable) {
+    const g=svg('g',{transform:'translate('+n.x+' '+n.y+')'});
+    if (editable) for (const [k,v] of Object.entries({'data-node':n.id,tabindex:0,role:'button','aria-label':kinds[n.kind].name+'，'+n.label,'aria-pressed':active})) g.setAttribute(k,v);
+    const w=n.width/2,h=n.height/2;
+    const attrs={fill:kinds[n.kind].fill,stroke:active?'#5939a1':kinds[n.kind].border,'stroke-width':active?3.5:1.8};
+    let shape;
+    if (n.kind==='decision') shape=svg('polygon',{...attrs,points:'0,'+(-h)+' '+w+',0 0,'+h+' '+(-w)+',0'});
+    else if (n.kind==='data') shape=svg('polygon',{...attrs,points:(-w+18)+','+(-h)+' '+w+','+(-h)+' '+(w-18)+','+h+' '+(-w)+','+h});
+    else shape=svg('rect',{...attrs,x:-w,y:-h,width:n.width,height:n.height,rx:n.kind==='terminal'?h:3});
+    g.append(shape,textLines(n.lines,0,0,16,21,'#202034'));return g;
+  }
+  function drawEdge(e,active,editable,prefix) {
+    const g=svg('g');
+    if (editable) for (const [k,v] of Object.entries({'data-edge':e.id,role:'button',tabindex:0,'aria-label':'箭頭 '+(e.text||'未填條件'),'aria-pressed':active})) g.setAttribute(k,v);
+    const d=e.points.map((p,i)=>(i?'L':'M')+p.x+' '+p.y).join(' ');
+    if (editable) g.append(svg('path',{d,fill:'none',stroke:'transparent','stroke-width':18,'pointer-events':'stroke'}));
+    g.append(svg('path',{d,fill:'none',stroke:active?'#6246a1':'#585264','stroke-width':active?3:2,'stroke-linejoin':'round','marker-end':'url(#'+prefix+(active?'active':'arrow')+')'}));
+    return g;
+  }
+  function drawEdgeLabel(e,active,editable) {
+    const g=svg('g',editable?{'data-label-for':e.id,'aria-hidden':'true'}:{});
+    g.append(svg('rect',{x:e.center.x-e.width/2,y:e.center.y-e.height/2,width:e.width,height:e.height,rx:4,fill:'#fff',stroke:active?'#6246a1':'#dedbe6'}));
+    g.append(textLines(e.lines,e.center.x,e.center.y,14,17,'#373146'));
+    return g;
+  }
+
+  function draw(target,scene,selection,editable,prefix) {
+    const children=[defs(prefix)];
+    for (const e of scene.edges) children.push(drawEdge(e,selection?.type==='edge' && selection.id===e.id,editable,prefix));
+    for (const n of scene.nodes) children.push(drawNode(n,selection?.type==='node' && selection.id===n.id,editable));
+    for (const e of scene.edges) {
+      if (e.lines.length) children.push(drawEdgeLabel(e,selection?.type==='edge' && selection.id===e.id,editable));
+    }
+    target.replaceChildren(...children);
+  }
+  function literal(s) {
+    return s.replace(/[&<>"|#`\\[\]{}()%]/g,c=>'#'+c.codePointAt(0)+';').replace(/\r\n?|\n/g,'<br/>');
+  }
+  function mermaid(graph) {
+    const wrappers={terminal:['(["','"])'],action:['["','"]'],decision:['{"','"}'],data:['[/"','"/]']};
+    // 分支標籤含 Mermaid 實體時，指定標籤排版以保留引號、管線與換行。
+    const needsHtmlLabels=graph.edges.some(e=>literal(e.text)!==e.text);
+    const out=needsHtmlLabels?['---','config:','  htmlLabels: true','---','flowchart TD']:['flowchart TD'];
+    for (const n of graph.nodes) {
+      const [start,end]=wrappers[n.kind];
+      out.push('    N'+n.id+start+literal(n.text.trim()||kinds[n.kind].name)+end);
+    }
+    for (const e of graph.edges) out.push('    N'+e.from+' -->'+(e.text.trim()?'|"'+literal(e.text.trim())+'"|':'')+' N'+e.to);
+    return out.join('\n');
+  }
+  return {kinds,svg,layout,nodeBox,draw,mermaid,font};
+})();
+
+(() => {
+  const editor=document.getElementById('flow-editor');
+  if (!editor) return;
+  const el=id=>editor.querySelector('#fe-'+id);
+  const action=name=>editor.querySelector('[data-fe-action="'+name+'"]');
+  const board=el('board'), scroll=el('scroll'), title=el('title'), label=el('label'), status=el('status');
+  const tools=flowDrawing, key='spec-course-flow-board-v1', grid=12;
+  const blank=()=>({title:'',nodes:[],edges:[]});
+  let graph=blank(), scene, selected=null, mode='move', source=null, gesture=null, frame=0;
+  let editing=null, storageWarning=false;
+  const undo=[],redo=[];
+  const snap=n=>Math.round(n/grid)*grid;
+  const snapshot=()=>JSON.stringify(graph);
+  function readDraft(raw) {
+    if (!raw) return blank();
+    const draft=JSON.parse(raw);
+    if (typeof draft.title!=='string' || !Array.isArray(draft.nodes) || !Array.isArray(draft.edges)) throw Error('草稿格式不符');
+    const ids=new Set(),edgeIds=new Set();
+    const validId=n=>Number.isSafeInteger(n) && n>0;
+    for (const n of draft.nodes) {
+      if (!validId(n.id)||ids.has(n.id)||!Object.hasOwn(tools.kinds,n.kind)||typeof n.text!=='string'||
+          !Number.isFinite(n.x)||!Number.isFinite(n.y)) throw Error('圖形資料不完整');
+      ids.add(n.id);
+    }
+    for (const e of draft.edges) {
+      if (!validId(e.id)||edgeIds.has(e.id)||!ids.has(e.from)||!ids.has(e.to)||typeof e.text!=='string') throw Error('連線資料不完整');
+      edgeIds.add(e.id);
+    }
+    return draft;
+  }
+  try {graph=readDraft(localStorage.getItem(key));} catch {}
+  function save() {
+    try {localStorage.setItem(key,snapshot());}
+    catch {if (!storageWarning) {status.textContent='這個瀏覽器無法保存草稿，請下載完成的圖。';storageWarning=true;}}
+  }
+  function remember(before) {
+    if (undo.at(-1)!==before) undo.push(before);
+    if (undo.length>50) undo.shift();
+    redo.length=0;
+  }
+  function item() {
+    if (!selected) return null;
+    const list=selected.type==='node'?graph.nodes:graph.edges;
+    return list.find(v=>v.id===selected.id)||null;
+  }
+  function renderBoard() {
+    scene=tools.layout(graph);
+    const width=Math.ceil(Math.max(scroll.clientWidth||640,scene.bounds.right+90));
+    const height=Math.ceil(Math.max(scroll.clientHeight||410,scene.bounds.bottom+80));
+    board.setAttribute('width',width);board.setAttribute('height',height);board.setAttribute('viewBox','0 0 '+width+' '+height);
+    tools.draw(board,scene,source===null?selected:{type:'node',id:source},true,'fe-board-');
+    el('empty').hidden=graph.nodes.length!==0;
+  }
+  function refresh() {
+    if (frame) {cancelAnimationFrame(frame);frame=0;}
+    renderBoard();
+    const current=item(), isNode=selected?.type==='node';
+    if (title.value!==graph.title) title.value=graph.title;
+    el('label-caption').textContent=current ? (isNode?'圖形文字':'箭頭條件') : '圖形或箭頭文字';
+    label.disabled=!current;
+    label.placeholder=current ? (isNode?'例如：提單人送出報修單':'例如：是、否、待指派') : '先選取畫布上的圖形或箭頭';
+    if (label.value!==(current?.text||'')) label.value=current?.text||'';
+    action('remove').disabled=!current;
+    action('remove').textContent=current ? (isNode?'刪除這個圖形':'刪除這條箭頭') : '刪除選取項目';
+    el('selection-hint').textContent=current && !isNode?'填入走這條路的條件；一般順序箭頭可以留白。':'雙擊圖形可改字，方向鍵可以微調位置。';
+    action('move').setAttribute('aria-pressed',String(mode==='move'));
+    action('connect').setAttribute('aria-pressed',String(mode==='connect'));
+    scroll.classList.toggle('is-connecting',mode==='connect');
+    el('mode-hint').textContent=mode==='move'?'拖動圖形調整位置，點選圖形或箭頭可改文字。':source===null?'先點箭頭起點，再點終點。':'現在點箭頭要指向的圖形。';
+    action('undo').disabled=!undo.length;action('redo').disabled=!redo.length;
+    action('clear').disabled=!graph.nodes.length && !graph.title;
+    for (const b of editor.querySelectorAll('.fe-export button')) b.disabled=!graph.nodes.length;
+    el('mermaid').textContent=graph.nodes.length?'```mermaid\n'+tools.mermaid(graph)+'\n```':'加入圖形後，這裡會顯示 Mermaid 語法。';
+  }
+  function commit(before,message) {
+    if (before!==snapshot()) {remember(before);save();}
+    editing=null;
+    if (message) status.textContent=message;
+    refresh();
+  }
+  function select(type,id) {
+    selected=type?{type,id}:null;editing=null;refresh();
+  }
+  function world(clientX,clientY) {
+    const r=board.getBoundingClientRect(),vb=board.viewBox.baseVal;
+    return {x:(clientX-r.left)*vb.width/r.width+vb.x,y:(clientY-r.top)*vb.height/r.height+vb.y};
+  }
+  function nextId(list) {
+    return list.reduce((max,v)=>Math.max(max,v.id),0)+1;
+  }
+  function place(n,x,y) {
+    const box=tools.nodeBox(n);
+    n.x=Math.max(box.width/2+22,snap(x));
+    n.y=Math.max(box.height/2+24,snap(y));
+  }
+  function available() {
+    const left=scroll.scrollLeft,top=scroll.scrollTop;
+    const columns=Math.max(1,Math.floor((scroll.clientWidth-16)/184));
+    for (let i=0;;i++) {
+      const x=left+110+(i%columns)*190,y=top+68+Math.floor(i/columns)*108;
+      if (!scene.nodes.some(n=>Math.abs(x-n.x)<n.width/2+83 && Math.abs(y-n.y)<n.height/2+40)) return {x,y};
+    }
+  }
+  function reveal(n) {
+    const box=tools.nodeBox(n);
+    if (n.x-box.width/2<scroll.scrollLeft || n.x+box.width/2>scroll.scrollLeft+scroll.clientWidth) scroll.scrollLeft=n.x-scroll.clientWidth/2;
+    if (n.y-box.height/2<scroll.scrollTop || n.y+box.height/2>scroll.scrollTop+scroll.clientHeight) scroll.scrollTop=n.y-scroll.clientHeight/2;
+  }
+  function add(kind,spot) {
+    if (!Object.hasOwn(tools.kinds,kind)) return;
+    const before=snapshot(), defaults={terminal:graph.nodes.some(n=>n.kind==='terminal')?'結束':'開始',action:'誰：做什麼',decision:'符合條件嗎？',data:'輸入或輸出的資料'};
+    const n={id:nextId(graph.nodes),kind,text:defaults[kind],x:0,y:0};
+    const p=spot||available();place(n,p.x,p.y);graph.nodes.push(n);
+    selected={type:'node',id:n.id};source=null;mode='move';
+    commit(before,'已加入'+tools.kinds[kind].name+'。');reveal(n);
+  }
+  function connect(id) {
+    if (source===null) {source=id;select('node',id);return;}
+    const before=snapshot();
+    const edge={id:nextId(graph.edges),from:source,to:id,text:''};
+    graph.edges.push(edge);source=null;selected={type:'edge',id:edge.id};
+    commit(before,'已連線。可以填入箭頭條件，或繼續點另外兩個圖形。');
+  }
+  function removeSelected() {
+    if (!item()) return;
+    const before=snapshot(),id=selected.id;
+    if (selected.type==='node') {
+      graph.nodes=graph.nodes.filter(n=>n.id!==id);
+      graph.edges=graph.edges.filter(e=>e.from!==id && e.to!==id);
+    } else graph.edges=graph.edges.filter(e=>e.id!==id);
+    source=null;selected=null;commit(before,'已刪除，可按「復原」取回。');
+  }
+  function history(back) {
+    const from=back?undo:redo,to=back?redo:undo;
+    if (!from.length) return;
+    to.push(snapshot());graph=JSON.parse(from.pop());selected=null;source=null;editing=null;
+    save();refresh();status.textContent=back?'已復原上個動作。':'已重做。';
+  }
+  function newGraph(example) {
+    if ((graph.nodes.length||graph.title) && !window.confirm(example?'用報修範例取代目前的圖？可以按「復原」取回。':'清空目前的流程圖？可以按「復原」取回。')) return;
+    const before=snapshot();graph=blank();
+    if (example) {
+      graph.title='設備報修送件';
+      graph.nodes=[
+        {id:1,kind:'terminal',text:'發現設備故障',x:150,y:55},
+        {id:2,kind:'action',text:'提單人：填寫並送出',x:150,y:156},
+        {id:3,kind:'decision',text:'三項必填都填了嗎？',x:150,y:292},
+        {id:4,kind:'terminal',text:'報修單成立，待指派',x:150,y:442},
+        {id:5,kind:'action',text:'系統：提示缺項，保留已填內容',x:435,y:292}
+      ];
+      graph.edges=[[1,2,''],[2,3,''],[3,4,'是'],[3,5,'否'],[5,2,'補填後再送']].map(([from,to,text],i)=>({id:i+1,from,to,text}));
+    }
+    source=null;selected=null;mode='move';commit(before,example?'已載入報修範例，圖形與箭頭都可以修改。':'畫布已清空。');
+    scroll.scrollTo(0,0);
+  }
+  function filename() {
+    let name=graph.title.trim().replace(/[<>:"/\\|?*\u0000-\u001f]/g,'_').slice(0,100).replace(/[. ]+$/,'')||'我的流程圖';
+    if (/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(name)) name='流程圖_'+name;
+    return name;
+  }
+  function download(blob,name) {
+    const url=URL.createObjectURL(blob),link=document.createElement('a');
+    link.href=url;link.download=name;document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+  }
+  async function png() {
+    if (!graph.nodes.length) return;
+    const name=filename()+'.png', drawing=tools.layout(graph),b=drawing.bounds,pad=24;
+    const width=Math.ceil(b.right-b.left+pad*2),height=Math.ceil(b.bottom-b.top+pad*2);
+    const scale=Math.min(2,8192/Math.max(width,height),Math.sqrt(16000000/(width*height)));
+    const target=tools.svg('svg',{width,height,viewBox:[b.left-pad,b.top-pad,width,height].join(' ')});
+    tools.draw(target,drawing,null,false,'fe-export-');
+    const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(target)],{type:'image/svg+xml;charset=utf-8'}));
+    try {
+      const img=new Image();img.src=url;await img.decode();
+      const canvas=document.createElement('canvas');
+      canvas.width=Math.max(1,Math.round(width*scale));canvas.height=Math.max(1,Math.round(height*scale));
+      const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      const file=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+      if (!file) throw Error('PNG');
+      download(file,name);status.textContent='已匯出 '+name+'。';
+    } catch {status.textContent='圖片匯出未完成，請再試一次。你的流程圖仍在畫布上。';}
+    finally {URL.revokeObjectURL(url);}
+  }
+  editor.addEventListener('click',e=>{
+    const btn=e.target.closest('button');if (!btn||btn.disabled) return;
+    if (btn.dataset.piece) {if (performance.now()>suppressTapUntil) add(btn.dataset.piece);return;}
+    switch (btn.dataset.feAction) {
+      case 'move': case 'connect': mode=btn.dataset.feAction;source=null;refresh();break;
+      case 'example': newGraph(true);break;
+      case 'clear': newGraph(false);break;
+      case 'remove': removeSelected();break;
+      case 'undo': history(true);break;
+      case 'redo': history(false);break;
+      case 'png': png();break;
+      case 'mmd': download(new Blob([tools.mermaid(graph)+'\n'],{type:'text/plain;charset=utf-8'}),filename()+'.mmd');status.textContent='已匯出 Mermaid 原稿。';break;
+    }
+  });
+  for (const field of [title,label]) {
+    field.addEventListener('blur',()=>{editing=null;});
+    field.addEventListener('input',()=>{
+      const target=field===title?graph:item();
+      if (!target) return;
+      if (editing!==field) {remember(snapshot());editing=field;}
+      if (field===title) target.title=field.value;
+      else {
+        target.text=field.value;
+        if (selected.type==='node') place(target,target.x,target.y);
+      }
+      save();refresh();
+    });
+  }
+  const mime='application/x-spec-flow-piece';
+  const palette=editor.querySelector('.fe-pieces');
+  let touchPiece=null,suppressTapUntil=-1;
+  palette.addEventListener('dragstart',e=>{
+    const b=e.target.closest('[data-piece]');if (!b) return;
+    e.dataTransfer.setData(mime,b.dataset.piece);e.dataTransfer.effectAllowed='copy';
+  });
+  scroll.addEventListener('dragover',e=>{if (Array.from(e.dataTransfer.types).includes(mime)) {e.preventDefault();e.dataTransfer.dropEffect='copy';scroll.classList.add('is-dropping');}});
+  scroll.addEventListener('dragleave',e=>{if (!scroll.contains(e.relatedTarget)) scroll.classList.remove('is-dropping');});
+  palette.addEventListener('dragend',()=>scroll.classList.remove('is-dropping'));
+  scroll.addEventListener('drop',e=>{const kind=e.dataTransfer.getData(mime);if (!Object.hasOwn(tools.kinds,kind)) return;e.preventDefault();scroll.classList.remove('is-dropping');add(kind,world(e.clientX,e.clientY));});
+  palette.addEventListener('pointerdown',e=>{
+    const b=e.target.closest('[data-piece]');if (!b||e.pointerType==='mouse'||!e.isPrimary) return;
+    b.setPointerCapture(e.pointerId);touchPiece={id:e.pointerId,btn:b,x:e.clientX,y:e.clientY,ghost:null};
+  });
+  palette.addEventListener('pointermove',e=>{
+    const t=touchPiece;if (!t||e.pointerId!==t.id) return;
+    if (!t.ghost && Math.hypot(e.clientX-t.x,e.clientY-t.y)>7) {
+      t.ghost=document.createElement('div');t.ghost.className='fe-drag-ghost';t.ghost.textContent=t.btn.textContent.trim();document.body.append(t.ghost);
+    }
+    if (t.ghost) {
+      t.ghost.style.left=e.clientX+8+'px';t.ghost.style.top=e.clientY-30+'px';
+      const r=scroll.getBoundingClientRect();
+      scroll.classList.toggle('is-dropping',e.clientX>=r.left && e.clientX<=r.right && e.clientY>=r.top && e.clientY<=r.bottom);
+    }
+  });
+  function finishPiece(e) {
+    const t=touchPiece;if (!t||e.pointerId!==t.id) return;
+    if (t.ghost) {
+      suppressTapUntil=performance.now()+400;t.ghost.remove();
+      const r=scroll.getBoundingClientRect();
+      if (e.type==='pointerup' && e.clientX>=r.left && e.clientX<=r.right && e.clientY>=r.top && e.clientY<=r.bottom) add(t.btn.dataset.piece,world(e.clientX,e.clientY));
+    }
+    scroll.classList.remove('is-dropping');touchPiece=null;
+  }
+  palette.addEventListener('pointerup',finishPiece);palette.addEventListener('pointercancel',finishPiece);
+  function hit(target) {
+    const g=target.closest('[data-node],[data-edge],[data-label-for]');
+    if (!g) return null;
+    return g.hasAttribute('data-node')?{type:'node',id:+g.dataset.node}:{type:'edge',id:Number(g.dataset.edge??g.dataset.labelFor)};
+  }
+  let touchPan=null;
+  board.addEventListener('pointerdown',e=>{
+    if (e.button!==0 || !e.isPrimary || gesture) return;
+    const h=hit(e.target);
+    if (!h) {
+      selected=null;source=null;refresh();
+      if (e.pointerType==='touch') {
+        touchPan={id:e.pointerId,x:e.clientX,y:e.clientY,left:scroll.scrollLeft,top:scroll.scrollTop};
+        board.setPointerCapture(e.pointerId);
+      }
+      return;
+    }
+    e.preventDefault();board.focus({preventScroll:true});
+    if (mode==='connect' && h.type==='node') {connect(h.id);return;}
+    if (h.type==='edge') {source=null;select('edge',h.id);return;}
+    const n=graph.nodes.find(n=>n.id===h.id), p=world(e.clientX,e.clientY);
+    gesture={id:e.pointerId,node:n,start:p,x:n.x,y:n.y,before:snapshot(),moved:false};
+    board.setPointerCapture(e.pointerId);select('node',n.id);
+  });
+  board.addEventListener('pointermove',e=>{
+    if (touchPan && touchPan.id===e.pointerId) {
+      scroll.scrollLeft=touchPan.left+touchPan.x-e.clientX;
+      scroll.scrollTop=touchPan.top+touchPan.y-e.clientY;
+      return;
+    }
+    const g=gesture;if (!g||g.id!==e.pointerId) return;
+    const p=world(e.clientX,e.clientY),dx=p.x-g.start.x,dy=p.y-g.start.y;
+    if (!g.moved && Math.hypot(dx,dy)<4) return;
+    g.moved=true;place(g.node,g.x+dx,g.y+dy);
+    if (!frame) frame=requestAnimationFrame(()=>{frame=0;renderBoard();});
+  });
+  function finishDrag(e) {
+    if (touchPan && touchPan.id===e.pointerId) {
+      touchPan=null;
+      if (board.hasPointerCapture(e.pointerId)) board.releasePointerCapture(e.pointerId);
+      return;
+    }
+    const g=gesture;if (!g||g.id!==e.pointerId) return;
+    gesture=null;
+    if (board.hasPointerCapture(e.pointerId)) board.releasePointerCapture(e.pointerId);
+    if (e.type==='pointercancel') {g.node.x=g.x;g.node.y=g.y;refresh();}
+    else if (g.moved) commit(g.before);
+  }
+  board.addEventListener('pointerup',finishDrag);board.addEventListener('pointercancel',finishDrag);
+  board.addEventListener('dblclick',()=>{if (mode==='move' && item()) {label.focus();label.select();}});
+  board.addEventListener('keydown',e=>{
+    const h=hit(e.target);
+    if (e.key==='Enter'||e.key===' ') {
+      if (!h) {if (item()) {e.preventDefault();label.focus();label.select();}return;}
+      e.preventDefault();
+      if (mode==='connect' && h.type==='node') connect(h.id); else select(h.type,h.id);
+      board.focus({preventScroll:true});return;
+    }
+    if (e.key==='Escape') {mode='move';source=null;select(null);return;}
+    if (e.key==='Delete'||e.key==='Backspace') {e.preventDefault();if (h) selected=h;removeSelected();board.focus({preventScroll:true});return;}
+    const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if (!delta || mode!=='move') return;
+    if (h) selected=h;
+    if (selected?.type!=='node') return;
+    const n=item();if (!n) return;
+    e.preventDefault();const before=snapshot(),step=e.shiftKey?grid*4:grid;
+    place(n,n.x+delta[0]*step,n.y+delta[1]*step);commit(before);reveal(n);board.focus({preventScroll:true});
+  });
+  window.addEventListener('storage',e=>{
+    if (e.key!==key || gesture) return;
+    try {graph=readDraft(e.newValue);} catch {return;}
+    undo.length=0;redo.length=0;selected=null;source=null;editing=null;refresh();
+  });
+  if (window.ResizeObserver) new ResizeObserver(()=>{if (scroll.clientWidth && !gesture) renderBoard();}).observe(scroll);
+  refresh();
+})();
+
+(() => {
+  const review = document.getElementById('spec-review');
+  const task = document.getElementById('dev-task');
+  if (!review || !task) return;
+  const readSaved = key => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } };
+  const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
+  const by = id => document.getElementById(id);
+  const rows = [...review.querySelectorAll('[data-check]')];
+  const lastReview = readSaved('spec-course-review-v1');
+  for (const row of rows) {
+    const entry = lastReview[row.dataset.check] || {};
+    row.querySelector('select').value = ['ready','fix'].includes(entry.state) ? entry.state : '';
+    row.querySelector('input').value = typeof entry.note === 'string' ? entry.note : '';
+  }
+  function showReview() {
+    const notes = [], snapshot = {};
+    let ready = 0, fix = 0;
+    for (const row of rows) {
+      const state = row.querySelector('select').value;
+      const note = row.querySelector('input').value.trim();
+      const name = row.querySelector('legend').textContent;
+      snapshot[row.dataset.check] = {state, note};
+      if (state === 'ready' && note) ready++;
+      if (state === 'fix') fix++;
+      notes.push('- ' + name + '｜' + (state === 'ready' && note ? '找到證據' : state === 'fix' ? '需要補寫' : '待核對') + (note ? '｜' + note : ''));
+    }
+    by('review-result').textContent = '已附證據 ' + ready + '／' + rows.length + ' 項。' + (fix ? '有 ' + fix + ' 項需要補寫，請記下位置與修正方法。' : ready === rows.length ? '請同桌任選一條規則，獨立走讀後再圈定本次開發範圍。' : '請逐項選擇結果，並寫下章節或原句。');
+    by('review-text').textContent = notes.join('\n');
+    save('spec-course-review-v1', snapshot);
+  }
+  review.addEventListener('input',showReview);
+  showReview();
+
+  const requirements = by('task-demand'), boundary = by('task-scope'), accept = by('task-ac');
+  const file = by('task-file'), fileState = by('task-file-state'), output = by('task-output');
+  const audience = [...task.querySelectorAll('input[name="task-audience"]')];
+  const saved = readSaved('spec-course-task-v1');
+  for (const [field,key] of [[requirements,'demand'],[boundary,'scope'],[accept,'ac']]) field.value = typeof saved[key] === 'string' ? saved[key] : '';
+  audience[saved.to === 'engineer' ? 1 : 0].checked = true;
+  let spec = null, revision = 0;
+  function showTask() {
+    const engineer = audience[1].checked;
+    const demand = requirements.value.trim(), scope = boundary.value.trim(), ac = accept.value.trim();
+    const parts = [engineer ? '# 工程開發任務說明' : '# 請依附件規格開發'];
+    parts.push('## 本次任務\n' + (demand || '（請先填寫任務需求）'));
+    if (scope) parts.push('## 本次範圍\n' + scope);
+    parts.push('## 需求依據\n' + (spec ? '規格檔：' + spec.name : '（請選取單元六完成的 Markdown 規格書）') + '。請依文件中的角色、流程、規則與待確認事項執行。');
+    parts.push('## 驗收依據\n' + (ac || '依第 7 節中屬於本次範圍的案例。') + ' 請逐案記錄預期、實際結果與尚未測到之處。');
+    parts.push(engineer ? '## 請接手工程師協助\n請回覆首批可開發項目、需業務先回答的 Q、驗收方式與下一步。確認後依規格實作，交回可試用的版本和執行方式。' : '## 請開始開發\n先讀附件，簡述你理解的目標與對應的 R、AC。需求已足夠時，直接實作本次功能，提供可執行成果與操作方式。若有會改變本次行為的矛盾或 Q，先指出章節並問我。測試使用虛構資料，依第 8 節處理未決項目。');
+    output.textContent = parts.join('\n\n');
+    by('task-instruction').textContent = engineer ? '把任務說明與同一份 .md 原檔一起交給工程師，約定要先試哪個驗收案例。' : '開啟 AI 對話，加入同一份 .md 附件，再貼上指令。不能附檔時，可複製任務與規格全文。';
+    by('task-copy').textContent = engineer ? '複製工程任務說明' : '複製 AI 開發指令';
+    const complete = Boolean(demand && spec);
+    by('task-copy').disabled = !complete;
+    by('task-all-copy').disabled = !complete;
+    by('task-full').textContent = complete ? output.textContent + '\n\n---\n\n# 附件全文\n\n' + spec.text : '';
+    save('spec-course-task-v1',{demand:requirements.value,scope:boundary.value,ac:accept.value,to:engineer?'engineer':'ai'});
+  }
+  for (const field of [requirements,boundary,accept,...audience]) field.addEventListener('input',showTask);
+  file.addEventListener('change',async () => {
+    const seq = ++revision, chosen = file.files[0]; spec = null;
+    fileState.textContent = chosen ? '正在讀取規格…' : '請選取單元六完成的 .md 檔。'; showTask();
+    if (!chosen) return;
+    try {
+      if (!/\.(md|markdown)$/i.test(chosen.name)) throw Error('請選擇副檔名為 .md 或 .markdown 的規格檔。');
+      const content = new TextDecoder('utf-8',{fatal:true}).decode(await chosen.arrayBuffer()).trim();
+      if (!content) throw Error('規格檔是空的，請先在 MarkText 存檔，再選一次。');
+      if (seq !== revision) return;
+      spec = {name:chosen.name,text:content};
+      fileState.textContent = '已在本機讀取「' + spec.name + '」。檔案尚未傳給接手的人。';
+    } catch(e) {
+      if (seq !== revision) return;
+      file.value = '';
+      fileState.textContent = e instanceof TypeError ? '請將規格另存為 UTF-8 的 Markdown 檔，再選一次。' : e.message;
+    }
+    showTask();
+  });
+  showTask();
 })();
 </script></body></html>
