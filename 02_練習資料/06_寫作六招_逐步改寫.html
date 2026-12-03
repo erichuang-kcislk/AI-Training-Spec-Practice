@@ -21,32 +21,29 @@ html:has(.tabbar){scroll-padding-top:136px}.layout.single{grid-template-columns:
   background: white;
   padding: 12px clamp(14px, 2vw, 32px) 28px;
   scrollbar-gutter: stable;
+  overflow-anchor: none;
 }
 .rewrite-practice .split-spec h2 {
   margin: 14px 0 2px;
   font-size: clamp(23px, 2vw, 30px);
   color: var(--navy);
 }
-.rewrite-practice .spec-meta {
-  margin: 0 0 18px;
-  padding-bottom: 10px;
-  border-bottom: 2px solid var(--navy);
-  font-size: .85em;
-  color: var(--muted);
-}
-.rewrite-practice .split-spec h3 {
-  margin: 26px 0 12px;
-  padding-bottom: 5px;
-  border-bottom: 1px solid var(--line);
-}
-.rewrite-practice .split-spec h4 { margin: 18px 0 6px; }
-.rewrite-practice .split-spec .table-wrap { margin: 8px 0 16px; }
+.rewrite-practice .spec-section { padding: 12px 0; border-top: 1px solid var(--line); }
+.rewrite-practice .spec-section:first-of-type { margin-top: 12px; }
+.rewrite-practice .spec-section h3 { font-size: 1.08em; margin: 0 0 4px; }
+.rewrite-practice .spec-section p { margin: 4px 0; }
+.rewrite-practice .split-spec .table-wrap { margin: 8px 0 4px; }
 .rewrite-practice .split-spec table { min-width: 0; }
+.rewrite-practice .split-spec caption { text-align: left; font-weight: 700; }
 .rewrite-practice .split-spec :is(th, td) { overflow-wrap: anywhere; }
-.rewrite-practice .split-spec th[scope=row] { width: 24%; }
-.rewrite-practice .split-spec p { margin: 8px 0 12px; }
-.rewrite-practice .split-spec .spec-flow { padding-left: 1.5em; }
-.rewrite-practice .split-spec [hidden] { display: none; }
+.rewrite-practice .spec-body dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 14px;
+  margin: 8px 0 4px;
+}
+.rewrite-practice .spec-body dt { font-weight: 700; }
+.rewrite-practice .spec-body dd { margin: 0; }
 .rewrite-step { min-width: 0; margin: 0 0 22px; padding: 0; border: 0; }
 .rewrite-step legend { padding: 0; margin-bottom: 6px; font-weight: 750; }
 .rewrite-step label {
@@ -85,122 +82,94 @@ html:has(.tabbar){scroll-padding-top:136px}.layout.single{grid-template-columns:
   .rewrite-step { break-inside: avoid; }
 }
 </style></head><body><header class="topbar"><div class="brand">林口康橋國際學校｜規格文件班</div><div class="top-links"><a href="../01_%E5%AD%B8%E5%93%A1%E8%AC%9B%E7%BE%A9%E8%88%87%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97.html">學員講義</a><a href="01_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_%E5%8E%9F%E5%A7%8B%E8%B3%87%E6%96%99.html">原始資料</a><a href="../01_%E5%AD%B8%E5%93%A1%E8%AC%9B%E7%BE%A9%E8%88%87%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97.html#checklist">檢核表</a><button type="button" id="print-guide">列印／存成 PDF</button></div></header><div class="layout"><nav class="sidebar" aria-label="章節"><strong>選一個章節閱讀</strong><label for="chapter-search">篩選章節標題</label><input id="chapter-search" type="search" placeholder="例如：流程圖、驗收" autocomplete="off"><p class="nav-help">搜尋全文請按 Ctrl+F</p><a href="#section-1" data-topic="設備報修系統需求規格書">設備報修系統需求規格書</a><a href="#section-2" data-topic="6 步改寫">6 步改寫</a><a href="#section-3" data-topic="對答案">對答案</a></nav><main id="main"><div class="page-note">練習資料。由同名 Markdown 產生；Markdown 原稿可用 MarkText 開啟，或按「複製此段」貼給 AI。</div><h1>單元二練習：用寫作六招，一步一步改好一份規格</h1>
-<p>教室設備報修要從訊息對話搬到線上。電腦畫面左側是準備交給工程師的需求規格書，右側有六處可以改寫。手機上方讀規格，下方作答。</p>
+<p>一位同仁用六句話寫了設備報修的第一版需求。先從頭讀一次：如果只拿到這張草稿，你會怎麼做這套系統？</p>
 <ol>
-<li>先讀規格書，看看接手的人能不能知道誰可以做什麼、怎樣算完成。</li>
-<li>每一步選一個寫法，規格書就會更新並捲到相關段落。試著改選，看看流程、權限或驗收條件有什麼不同。</li>
+<li>左側是規格書，右側是依相同順序排列的六道題。手機上方讀規格，下方作答。</li>
+<li>從第 1 題開始。每選一個寫法，只有同一小節會改變。可以換個寫法，看看接手的人會怎麼理解。</li>
 <li>把最後的答案寫在<a href="../03_%E6%88%91%E7%9A%84%E8%AA%B2%E5%A0%82%E7%B4%80%E9%8C%84.txt">課堂紀錄</a>，再展開<a href="#answers">對答案</a>，核對理由。</li>
 </ol>
-<p><strong><a href="#practice">開始練習：閱讀並改寫規格書</a></strong></p>
+<p><strong><a href="#practice">開始練習：逐段改寫規格書</a></strong></p>
 <div class="split rewrite-practice" id="practice">
 <article class="split-pane split-spec" aria-label="設備報修系統需求規格書">
 
 <h2 id="section-1">設備報修系統需求規格書</h2>
-<p class="spec-meta">設備業務單位　｜　需求草稿，待業務確認</p>
-
-<p><strong>摘要</strong>　將教室設備報修集中在同一張單上，記錄報修內容、處理經過與案件進度，供設備業務與資訊單位共同確認。</p>
-<h3>1　背景、目的與範圍</h3>
-<p><strong>1.1 現況</strong>　同仁用訊息回報設備故障。處理結果散在不同對話，提出報修的人很難知道案件是否有人接手。</p>
-<p><strong>1.2 目的</strong>　讓同仁查得到案件進度，也讓接手的人能查回先前的處理紀錄。</p>
-<p><strong>1.3 範圍</strong>　本次涵蓋提出報修、分派、處理與進度查詢。採購及付款另案辦理。</p>
-<h4 data-rewrite-target="1">1.4 本文件用詞</h4>
-
-<div class="table-wrap"><table><thead><tr><th>工作</th><th>角色名稱</th></tr></thead><tbody>
-<tr><td>提出報修</td><td data-field="reporter">同仁</td></tr>
-<tr><td>指派案件</td><td data-field="assigner">未載明</td></tr>
-<tr><td>處理設備問題</td><td data-field="handler">維修人員、處理人員</td></tr>
-<tr><td>接收處理結果</td><td data-field="recipient">申請人</td></tr>
+<section class="spec-section" data-step="1">
+<h3>1　角色用詞</h3>
+<div class="spec-body"><p>同仁發現設備故障時填寫報修單，由維修人員處理；處理人員完成後通知申請人。</p></div>
+<template data-choice="B">
+<p>提單人送出報修單，由管理者指定承辦。承辦送出處理結果後，由提單人確認是否修好。</p>
+<div class="table-wrap"><table><caption>本文件用詞</caption><thead><tr><th>角色</th><th>職責</th></tr></thead><tbody>
+<tr><td>提單人</td><td>提出報修、確認設備是否修好。</td></tr>
+<tr><td>管理者</td><td>為報修單指定承辦。</td></tr>
+<tr><td>承辦</td><td>處理受指派的案件，填寫並送出結果。</td></tr>
 </tbody></table></div>
+</template>
+</section>
 
-<h3>2　角色與權限</h3>
-<h4 data-rewrite-target="4">2.1 報修進度查詢</h4>
-
-<div class="table-wrap"><table><thead><tr><th>角色</th><th>查詢範圍</th><th>存取其他人的報修單</th></tr></thead><tbody>
-<tr><td data-field="viewer">同仁</td><td data-field="visibility">可以查詢報修進度。</td><td data-field="accessBoundary">未載明。</td></tr>
-<tr><td data-field="handler">維修人員、處理人員</td><td>查看指派給自己的報修單。</td><td>僅能處理指派給自己的案件。</td></tr>
-<tr><td data-field="dispatchRole">負責指派的人</td><td>查看所有報修單及指派情形。</td><td>指派權限限於「待指派」階段。</td></tr>
+<section class="spec-section" data-step="2">
+<h3>2　處理規則</h3>
+<div class="spec-body"><p>處理完就結案。</p></div>
+<template data-choice="C">
+<p><strong>R03　送出處理結果</strong></p>
+<div class="table-wrap"><table><thead><tr><th>條件</th><th>誰做什麼</th><th>結果</th></tr></thead><tbody>
+<tr><td>報修單在「處理中」，處理結果已填寫。</td><td>承辦送出處理結果。</td><td>轉為「待確認」，交由提單人確認。</td></tr>
+<tr><td>報修單在「處理中」，處理結果空白。</td><td>承辦嘗試送出。</td><td>提示補填處理結果，維持「處理中」。</td></tr>
 </tbody></table></div>
+</template>
+</section>
 
-<p>指派及處理案件的權責見第 4、5 節。</p>
-<h3>3　資料欄位與輸出</h3>
-<h4 data-rewrite-target="6">3.1 報修表單</h4>
+<section class="spec-section" data-step="3">
+<h3>3　處理時限</h3>
+<div class="spec-body"><p>相關人員應盡快處理報修，必要時通知主管。</p></div>
+<template data-choice="A">
+<p>報修單在「待指派」時，由管理者指定一位承辦。本次不串接通知。</p>
+<p><strong>Q01　指派與處理時限</strong>　由設備業務確認指派及處理期限。確認前，系統先不設定期限或逾期提醒。</p>
+</template>
+</section>
 
-<div class="table-wrap"><table><thead><tr><th>欄位</th><th>填寫要求</th></tr></thead><tbody>
-<tr><td>地點、設備、問題描述</td><td>三項必填。缺少任一項時提示補填，保留已填內容，報修單尚未成立。</td></tr>
-<tr><td>照片</td><td data-field="photo">選填。每張 10 MB 以內，最多 3 張。</td></tr>
-<tr><td>處理結果</td><td>記錄設備處理情形，由處理案件的人填寫。</td></tr>
+<section class="spec-section" data-step="4">
+<h3>4　查詢權限</h3>
+<div class="spec-body"><p>同仁可以查詢報修進度。</p></div>
+<template data-choice="B">
+<div class="table-wrap"><table><thead><tr><th>操作</th><th>系統行為</th></tr></thead><tbody>
+<tr><td>提單人查詢自己的報修單。</td><td>顯示該單明細與目前進度。</td></tr>
+<tr><td>提單人開啟其他人的報修單。</td><td>不顯示明細，也不允許變更狀態。</td></tr>
 </tbody></table></div>
+</template>
+</section>
 
-<p>進度查詢顯示報修單目前的狀態，可見範圍依第 2 節辦理。</p>
-<h3>4　流程與狀態</h3>
-<p><strong>4.1 狀態表</strong></p>
-<div class="table-wrap"><table><thead><tr><th>目前狀態</th><th>事件與後續狀態</th></tr></thead><tbody>
-<tr><td>待指派</td><td>案件交付處理後進入「處理中」。提出報修的人也可以取消自己的單，改為「已取消」並保留紀錄。</td></tr>
-<tr><td>處理中</td><td data-field="closeFlow">處理完就結案。</td></tr>
-<tr data-question="confirm" hidden><td>待確認</td><td>提單人確認修好後進入「已結案」；仍有問題則退回「處理中」。</td></tr>
-<tr><td>已結案、已取消</td><td>保留報修紀錄，依第 2 節權限查詢。</td></tr>
-</tbody></table></div>
+<section class="spec-section" data-step="5">
+<h3>5　驗收案例</h3>
+<div class="spec-body"><p>系統功能正常運作。</p></div>
+<template data-choice="A">
+<p><strong>AC02　提單人回報仍有問題</strong></p>
+<dl><dt>前提</dt><dd>提單人的報修單在「待確認」。</dd>
+<dt>操作</dt><dd>提單人選「仍有問題」並填寫原因。</dd>
+<dt>預期結果</dt><dd>報修單回到「處理中」，由原承辦繼續處理，上一次的處理結果保留。</dd></dl>
+</template>
+</section>
 
-<p><strong>4.2 作業流程</strong></p>
-<ol class="spec-flow">
-<li data-field="intake">同仁填寫報修單，由維修人員處理；處理人員完成後通知申請人。</li>
-<li data-field="closeFlow">處理完就結案。</li>
-</ol>
+<section class="spec-section" data-step="6">
+<h3>6　照片限制</h3>
+<div class="spec-body"><p>照片每張 10 MB 以內，最多 3 張。</p></div>
+<template data-choice="B">
+<p>照片選填，未附照片也可以送出報修單。</p>
+<p><strong>Q02　照片上傳限制</strong></p>
+<dl><dt>待確認事項</dt><dd>可上傳哪些格式？每張大小及每單張數上限為何？</dd>
+<dt>確認對象</dt><dd>設備業務與工程師。</dd>
+<dt>影響與暫行做法</dt><dd>影響照片欄位及驗收。確認前先不做照片上傳。</dd></dl>
+</template>
+</section>
 
-<h3>5　業務規則與例外</h3>
-<h4>R01　成立報修單</h4>
-
-<p>地點、設備與問題描述均已填寫即可送出，成立後進入「待指派」。缺少必填資料時依第 3 節處理。</p>
-<h4 data-rewrite-target="3">R02　指派與處理時限</h4>
-
-<p data-field="deadline">相關人員應盡快處理報修，必要時通知主管。</p>
-
-<h4 data-rewrite-target="2">R03　送出處理結果</h4>
-
-<div class="table-wrap"><table><thead><tr><th>條件</th><th>執行者與動作</th><th>結果</th></tr></thead><tbody>
-<tr><td data-field="closeWhen">處理完畢。</td><td data-field="closeWho">未載明由誰結案。</td><td data-field="closeResult">報修單結案。</td></tr>
-</tbody></table></div>
-<p><strong>處理結果空白時</strong>　<span data-field="closeEmpty">未載明。</span></p>
-
-<div data-question="confirm" hidden><h4>R04　確認或退回</h4><p>在「待確認」時，由提單人確認。修好則結案；仍有問題時填寫原因，退回原承辦，並保留上次的處理結果。原因空白時提示補填，維持「待確認」。</p></div>
-
-<h4>R05　取消報修</h4>
-
-<p>只有提出報修的人可以在「待指派」時取消自己的單。進入「處理中」後即不可取消，案件狀態維持不變。</p>
-<h3>6　依賴與使用限制</h3>
-<p><strong>通知</strong>　<span data-field="notice">必要時通知主管；通知條件與方式未載明。</span></p>
-<p><strong>附件</strong>　<span data-field="attachment">照片上傳依第 3 節的大小與張數限制辦理。</span></p>
-
-<h3>7　驗收條件與案例</h3>
-<p><strong>AC01　缺少必填資料</strong>　同仁填入地點「A201」與設備「投影機」，問題描述留白後送出。畫面提示補填問題描述，保留地點與設備，且不成立報修單。</p>
-<h4 data-rewrite-target="5">AC02　報修處理驗收</h4>
-
-<div class="table-wrap"><table><tbody>
-<tr><th scope="row">前提</th><td data-field="acGiven">未載明。</td></tr>
-<tr><th scope="row">操作</th><td data-field="acWhen">未載明。</td></tr>
-<tr><th scope="row">預期結果</th><td data-field="acThen">系統功能正常運作。</td></tr>
-</tbody></table></div>
-
-<p><strong>AC03　查詢他人案件</strong>　另一位同仁開啟別人的報修單。<span data-field="accessTest">預期結果未載明。</span></p>
-<p><strong>AC04　正常送修</strong>　同仁填寫地點「A201」、設備「投影機」與問題「開機後無畫面」，不附照片並送出。報修單成立，狀態為「待指派」。</p>
-<h3>8　待確認與版本</h3>
-<div class="table-wrap"><table><thead><tr><th>編號與問題</th><th>確認對象</th><th>影響與暫行處理</th></tr></thead><tbody>
-<tr data-question="deadline" hidden><td>Q01　管理者須在多久內指定承辦？案件的處理時限為何？</td><td>設備業務</td><td>影響指派、時限與驗收。確認前先不設定期限或提醒。</td></tr>
-<tr data-question="photo" hidden><td>Q02　照片接受哪些格式？每張大小及張數上限為何？</td><td>設備業務、工程師</td><td>影響照片欄位與驗收。確認前先不做照片上傳。</td></tr>
-<tr><td>Q03　報修單與處理紀錄要保存多久？</td><td>設備業務、資料管理窗口</td><td>影響歷程查詢。確認前先保留既有紀錄。</td></tr>
-</tbody></table></div>
-
-<p><strong>版本紀錄</strong>　需求草稿，供設備業務與資訊單位走讀確認。</p>
-<p><strong>參考資料</strong>　<a href="01_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_%E5%8E%9F%E5%A7%8B%E8%B3%87%E6%96%99.html">設備報修案例訪談與測試情境</a>。</p>
 </article>
 <section class="split-pane split-questions" aria-label="6 步改寫">
 
 <h2 id="section-2">6 步改寫</h2>
-<p>每一步可反覆改選。</p>
+<p>由上往下作答，每題改寫左側同名的小節。</p>
 <fieldset class="rewrite-step" data-step="1">
 <legend>第 1 步｜角色用詞：同一件事只用一個名字</legend>
 <label><input type="radio" name="rewrite-1" value="A"> A. <span>同仁發現設備故障時填寫報修單，由維修人員處理；維修人員完成後通知同仁。</span></label>
-<label><input type="radio" name="rewrite-1" value="B"> B. <span>提單人送出報修單後，管理者指定承辦；承辦送出處理結果後，由提單人確認。全篇只用「提單人、承辦、管理者」，寫進 1.4 用詞表。</span></label>
+<label><input type="radio" name="rewrite-1" value="B"> B. <span>提單人送出報修單後，管理者指定承辦；承辦送出處理結果後，由提單人確認。全篇只用「提單人、承辦、管理者」，並列入用詞表。</span></label>
 <label><input type="radio" name="rewrite-1" value="C"> C. <span>報修人填單後交給處理人員，處理人員修好後通知使用者。</span></label>
 </fieldset>
 <fieldset class="rewrite-step" data-step="2">
@@ -258,7 +227,7 @@ html:has(.tabbar){scroll-padding-top:136px}.layout.single{grid-template-columns:
 </thead>
 <tbody><tr>
 <td>正確答案</td>
-<td>B. 提單人送出報修單後，管理者指定承辦；承辦送出處理結果後，由提單人確認。全篇只用「提單人、承辦、管理者」，寫進 1.4 用詞表。</td>
+<td>B. 提單人送出報修單後，管理者指定承辦；承辦送出處理結果後，由提單人確認。全篇只用「提單人、承辦、管理者」，並列入用詞表。</td>
 </tr>
 <tr>
 <td>為什麼</td>
@@ -537,135 +506,56 @@ let opened=[];window.addEventListener('beforeprint',()=>{opened=[...document.que
   const exercise = document.querySelector('.rewrite-practice');
   if (!exercise) return;
 
-  const documentPane = exercise.querySelector('.split-spec');
-  const groups = [...exercise.querySelectorAll('.rewrite-step')];
-
-  // 各寫法只改動其負責的規格欄位。同一欄位可同時用於表格與流程。
-  const versions = {
-    1: {
-      A: {
-        reporter: '同仁', assigner: '未載明', dispatchRole: '負責指派的人', handler: '維修人員', recipient: '同仁',
-        intake: '同仁填寫報修單，由維修人員處理。維修人員完成後通知同仁。'
-      },
-      B: {
-        reporter: '提單人', assigner: '管理者', dispatchRole: '管理者', handler: '承辦', recipient: '提單人',
-        intake: '提單人送出報修單後，由管理者指定承辦。承辦送出處理結果，交由提單人確認。'
-      },
-      C: {
-        reporter: '報修人', assigner: '未載明', dispatchRole: '負責指派的人', handler: '處理人員', recipient: '使用者',
-        intake: '報修人填單後交給處理人員。處理人員修好後通知使用者。'
-      }
-    },
-    2: {
-      A: {
-        closeFlow: '設備處理完成後，系統自動將報修單改為「已結案」。',
-        closeWhen: '設備處理完成。', closeWho: '系統自動結案。', closeResult: '已結案。', closeEmpty: '未載明。'
-      },
-      B: {
-        closeFlow: '承辦處理完畢後可自行結案，並通知提單人。',
-        closeWhen: '承辦處理完畢。', closeWho: '承辦結案並通知提單人。', closeResult: '已結案。', closeEmpty: '未載明。'
-      },
-      C: {
-        closeFlow: '承辦送出處理結果後，報修單轉為「待確認」，由提單人確認是否修好。',
-        closeWhen: '報修單在「處理中」。', closeWho: '承辦填寫並送出處理結果。', closeResult: '轉為「待確認」，交由提單人確認。',
-        closeEmpty: '提示補填處理結果，維持「處理中」。'
-      }
-    },
-    3: {
-      A: {
-        deadline: '報修單在「待指派」時，由管理者指定一位承辦。指派及處理時限待設備業務確認（Q01）。',
-        notice: '本次不串接通知服務。期限確認前先不設定逾期提醒（Q01）。'
-      },
-      B: {
-        deadline: '承辦應於 3 個工作天內處理完畢，逾期通知主管。',
-        notice: '處理超過 3 個工作天須通知主管。通知管道未載明。'
-      },
-      C: {
-        deadline: '相關承辦人員應儘速處理，必要時由主管協助。',
-        notice: '必要時由主管協助；通知條件及方式未載明。'
-      }
-    },
-    4: {
-      A: {
-        viewer: '所有同仁', visibility: '全部報修單的進度。', accessBoundary: '可查詢其他人的報修進度。',
-        accessTest: '可以查看該單的進度。'
-      },
-      B: {
-        viewer: '提單人', visibility: '限自己提出的報修單。', accessBoundary: '不顯示明細，也不能變更狀態。',
-        accessTest: '不顯示該單明細；嘗試變更狀態時，原狀態維持不變。'
-      },
-      C: {
-        viewer: '同仁', visibility: '可以查詢自己的報修進度。', accessBoundary: '未載明。',
-        accessTest: '未訂出開啟其他同仁案件時的畫面或狀態。'
-      }
-    },
-    5: {
-      A: {
-        acGiven: '提單人的報修單在「待確認」。', acWhen: '提單人選「仍有問題」並填寫原因。',
-        acThen: '報修單回到「處理中」，仍由原承辦處理，上一次的處理結果保留。'
-      },
-      B: {acGiven: '未載明。', acWhen: '未載明。', acThen: '報修流程可以順利完成，且權限設定正確。'},
-      C: {acGiven: '未載明。', acWhen: '測試人員操作報修功能。', acThen: '沒有出現錯誤訊息。'}
-    },
-    6: {
-      A: {photo: '選填。每張 5 MB 以內，最多 5 張。', attachment: '照片上傳限制為每張 5 MB、每單最多 5 張。'},
-      B: {photo: '選填。格式、大小與張數上限待確認（Q02）。', attachment: 'Q02 確認前先不做照片上傳；未附照片也能送出報修單。'},
-      C: {photo: '選填。大小依系統預設值處理。', attachment: '上傳大小採系統預設值，未指定格式與張數限制。'}
-    }
-  };
-  const fields = [...documentPane.querySelectorAll('[data-field]')].map(node => ({
-    node, key: node.dataset.field, initial: node.textContent
-  }));
-
-  function render() {
-    const selected = {};
-    const values = {};
-    for (const group of groups) {
-      const step = group.dataset.step;
-      const choice = group.querySelector('input:checked');
-      if (!choice) continue;
-      selected[step] = choice.value;
-      Object.assign(values, versions[step][choice.value]);
-    }
-    for (const {node, key, initial} of fields) {
-      const value = values[key] ?? initial;
-      if (node.textContent !== value) node.textContent = value;
-    }
-    for (const detail of documentPane.querySelectorAll('[data-question="confirm"]')) {
-      detail.hidden = selected[2] !== 'C';
-    }
-    documentPane.querySelector('[data-question="deadline"]').hidden = selected[3] !== 'A';
-    documentPane.querySelector('[data-question="photo"]').hidden = selected[6] !== 'B';
-  }
-
+  const pane = exercise.querySelector('.split-spec');
   const status = document.createElement('span');
   status.className = 'rewrite-sr-status';
   status.setAttribute('role', 'status');
   exercise.append(status);
-  function revealGroup(group) {
-    const target = documentPane.querySelector('[data-rewrite-target="' + group.dataset.step + '"]');
-    // 只捲動規格書，保留作答位置與鍵盤焦點。
-    documentPane.scrollTop += target.getBoundingClientRect().top - documentPane.getBoundingClientRect().top - 12;
-    return target.textContent;
+
+  function keepInView(section) {
+    const bounds = pane.getBoundingClientRect();
+    const rect = section.getBoundingClientRect();
+    const inset = 8;
+    const top = bounds.top + inset;
+    const bottom = bounds.top + pane.clientHeight - inset;
+    // 段落已在眼前就保持不動。較長的小節先顯示標題及開頭。
+    if (rect.top < top) pane.scrollTop += rect.top - top;
+    else if (rect.bottom > bottom) pane.scrollTop += Math.min(rect.top - top, rect.bottom - bottom);
   }
-  exercise.addEventListener('change', event => {
-    const group = event.target.closest('.rewrite-step');
-    if (!group) return;
-    render();
-    status.textContent = '規格書已更新：' + revealGroup(group);
-  });
-  exercise.addEventListener('click', event => {
-    // 再點目前的寫法，也可以回到該段規格。
-    if (event.target.matches('.rewrite-step input:checked')) {
-      revealGroup(event.target.closest('.rewrite-step'));
+
+  for (const group of exercise.querySelectorAll('.rewrite-step')) {
+    const section = pane.querySelector('.spec-section[data-step="' + group.dataset.step + '"]');
+    const body = section.querySelector('.spec-body');
+    const original = body.firstElementChild.cloneNode(true);
+    let displayed = '';
+
+    function update() {
+      const radio = group.querySelector('input:checked');
+      const value = radio?.value ?? '';
+      if (value === displayed) return;
+      const template = section.querySelector('template[data-choice="' + value + '"]');
+      if (template) {
+        body.replaceChildren(template.content.cloneNode(true));
+      } else {
+        const paragraph = original.cloneNode(true);
+        if (radio) paragraph.textContent = radio.closest('label').querySelector('span').textContent;
+        body.replaceChildren(paragraph);
+      }
+      displayed = value;
     }
-  });
+
+    group.addEventListener('change', () => {
+      update();
+      keepInView(section);
+      status.textContent = '已更新' + section.querySelector('h3').textContent;
+    });
+    update();
+    window.addEventListener('pageshow', update);
+  }
 
   const header = document.querySelector('.sticky-head') || document.querySelector('.topbar');
   new ResizeObserver(() => {
     exercise.style.setProperty('--rewrite-header', header.offsetHeight + 'px');
   }).observe(header);
-  render();
-  window.addEventListener('pageshow', render);
 })();
 </script></body></html>
