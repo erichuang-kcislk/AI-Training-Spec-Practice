@@ -1,0 +1,1795 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>規格文件班學員講義：寫出工程師與 AI 都能接手的需求規格</title><style>
+:root{color-scheme:light;--ink:#242238;--muted:#5d5a72;--accent:#6250A3;--navy:#2f2a52;--line:#e0dcec;--paper:#fff;--wash:#f4f3f9;--soft:#efecf8}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--wash);color:var(--ink);font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;font-size:18px;line-height:1.85}
+.topbar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:13px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:16px;font-weight:700;letter-spacing:.03em}.topbar a{color:#fff}.topbar button{background:#fff;color:var(--navy);border:0}.top-links{display:flex;align-items:center;gap:15px;font-size:14px;flex-wrap:wrap}
+.layout{max-width:1440px;margin:30px auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;padding:0 24px}.sidebar{position:sticky;top:92px;align-self:start;max-height:calc(100vh - 112px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.sidebar strong{display:block;font-size:15px;color:var(--muted);margin:0 8px 8px}.sidebar a{display:block;padding:8px 10px;font-size:15px;line-height:1.55;text-decoration:none;border-radius:8px}.sidebar a:hover,.sidebar a:focus-visible{background:var(--soft)}.sidebar a[hidden]{display:none}.sidebar label{display:block;font-size:14px;margin:0 8px 6px}.sidebar input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;margin-bottom:10px}input:focus-visible{outline:3px solid #f1ac38;outline-offset:2px}.nav-help{font-size:13px;color:var(--muted);margin:0 8px 10px}
+main{min-width:0;background:var(--paper);padding:40px 48px;border:1px solid var(--line);border-radius:20px}h1{font-size:34px;line-height:1.4;margin:0 0 20px}h2{font-size:27px;line-height:1.5;margin:54px 0 20px;border-top:2px solid var(--line);padding-top:28px}h3{font-size:21px;line-height:1.6;margin:30px 0 12px;color:var(--navy)}h4{font-size:19px;margin:24px 0 10px}p{margin:12px 0 20px}a{color:#5140a0;overflow-wrap:anywhere;text-underline-offset:3px}strong{font-weight:750}li{margin:5px 0}ul,ol{padding-left:1.7em}blockquote{border-left:5px solid var(--accent);padding:8px 22px;margin:20px 0;background:var(--soft);border-radius:0 10px 10px 0}blockquote p{margin:8px 0}
+.table-wrap{max-width:100%;overflow:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.7}th,td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}th{background:var(--soft);font-weight:750}tbody tr:nth-child(even){background:#fbfafd}img{max-width:100%;height:auto;display:block;margin:20px auto;border-radius:12px;border:1px solid var(--line);background:#fff}code{font-family:inherit;background:#efedf6;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+.code-card{border:1px solid #cdc5e6;border-radius:12px;background:#faf9fd;margin:20px 0;overflow:hidden}.code-tools{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px;background:var(--soft);font-size:14px;font-weight:650}.code-card pre{margin:0;padding:20px 22px;overflow:auto;max-height:580px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:17px;line-height:1.9}.code-card pre code{background:transparent;padding:0;border-radius:0;font-family:inherit}
+button{font-family:inherit;font-size:15px;font-weight:700;padding:9px 16px;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;min-height:42px}button:hover{filter:brightness(.95)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f1ac38;outline-offset:3px}
+details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0;background:#fcfbfe}details summary{cursor:pointer;font-weight:700;color:var(--navy)}.source-card{border-color:#cdc5e6}.button-link{display:inline-block;background:var(--accent);color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:700}.button-link:hover{filter:brightness(.95)}.excel-card{border:1px solid #cdc5e6;border-radius:14px;padding:18px 22px;margin:20px 0;background:#fcfbfe}.excel-note{font-size:16px;color:var(--muted)}.excel-table th,.excel-table td{min-width:120px;font-size:15px}.excel-table td{height:56px}.page-note{border:1px solid #d6cfee;background:#f6f3fd;border-radius:12px;padding:15px 20px;font-size:16px}.footer{font-size:14px;color:var(--muted);margin-top:40px;border-top:1px solid var(--line);padding-top:18px}#copy-status{position:fixed;bottom:20px;right:20px;z-index:10;background:var(--navy);color:#fff;max-width:min(440px,90vw);padding:12px 18px;border-radius:10px;box-shadow:0 6px 20px #2f2a5226}#copy-status:empty{display:none}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;height:calc(100vh - 110px);min-height:480px;margin:24px 0;scroll-margin-top:90px}.split-pane{height:100%;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:14px;padding:4px 20px 18px;background:#fff}.split-spec{background:#fcfbfe}.split-pane h2{margin-top:14px;padding-top:0;border-top:0}.split-pane table{min-width:0;font-size:15px}.split-pane th,.split-pane td{padding:8px 10px}
+.answer-card{border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:12px;padding:12px 18px 4px;margin:16px 0;background:#fff;break-inside:avoid}.answer-card>p:first-child{margin:4px 0}.answer-q{margin:4px 0 10px;font-size:17px}.answer-card .table-wrap{margin:8px 0 12px}.answer-card table{min-width:0!important;font-size:16px}.answer-card thead{display:none}.answer-card td:first-child{width:7.5em;font-weight:700;color:var(--navy);white-space:nowrap;background:var(--soft)}.answer-card tbody tr:first-child td:last-child{font-weight:700;color:#1d6b46}.answer-card tbody tr:nth-child(even){background:transparent}
+.sticky-head{position:sticky;top:0;z-index:5}.sticky-head .topbar{position:static}.tabbar{display:flex;gap:8px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line);padding:9px 24px;box-shadow:0 2px 8px #2f2a5212}.tabbar a{flex:none;padding:7px 15px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:700;color:var(--navy);background:var(--soft);white-space:nowrap}.tabbar a:hover{filter:brightness(.96)}.tabbar a[aria-current="true"]{background:var(--accent);color:#fff}
+html:has(.tabbar){scroll-padding-top:136px}.layout.single{grid-template-columns:minmax(0,1fr)}.tabs-page .split{height:calc(100vh - 150px);scroll-margin-top:130px}.tab-panel>h2:first-child{margin-top:6px;border-top:0;padding-top:0}.tab-panel[hidden]{display:none}.tab-next{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);text-align:right;font-weight:700}
+@media(max-width:1180px){.layout:has(.split){grid-template-columns:minmax(0,1fr)}.layout:has(.split) .sidebar{display:none}}
+@media(max-width:980px){.split{grid-template-columns:1fr;height:auto;min-height:0}.split-pane{height:auto;overflow:visible}.layout{grid-template-columns:1fr;margin:20px auto;padding:0 14px}.sidebar{position:static;max-height:250px}.sidebar a{display:inline-block;margin:2px}main{padding:26px 22px}h1{font-size:28px}h2{font-size:24px}.topbar{padding:12px 16px;flex-wrap:wrap}.brand{font-size:14px}body{font-size:17px}table{min-width:560px}}
+@media print{@page{size:A4;margin:16mm}body{background:#fff;font-size:10.5pt;line-height:1.65}.topbar,.sidebar,.code-tools,#copy-status{display:none!important}.layout{display:block;margin:0;padding:0;max-width:none}main{padding:0;border:0;border-radius:0}h1{font-size:22pt}h2{font-size:16pt;margin-top:22pt;padding-top:12pt;break-after:avoid}h3,h4{font-size:12pt;break-after:avoid}.code-card{break-inside:avoid}.code-card pre{max-height:none;overflow:visible;font-size:10pt;line-height:1.6;padding:10pt}.table-wrap{overflow:visible}table{min-width:0;font-size:9pt;line-height:1.5}tr{break-inside:avoid}th,td{padding:6pt}a{color:inherit}img{max-height:160mm;object-fit:contain;break-inside:avoid}details{padding:8pt}.tabbar{display:none}.tab-panel[hidden]{display:block!important}.tab-panel+.tab-panel{break-before:page}.tab-next{display:none}.split{display:block;height:auto}.split-pane{height:auto;overflow:visible;border:0;padding:0}}
+</style></head><body><header class="topbar"><div class="brand">林口康橋國際學校｜規格文件班</div><div class="top-links"><a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html">課堂練習</a><a href="#unit1">單元一</a><a href="#unit3">單元三 追問</a><a href="#unit5">單元五 流程圖</a><a href="#unit6">單元六 交付</a><a href="#checklist">檢核表</a><a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/04_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_Excel%E6%B5%81%E7%A8%8B%E8%A1%A8.xlsx" download>下載 Excel 公版</a><a href="03_%E6%88%91%E7%9A%84%E8%AA%B2%E5%A0%82%E7%B4%80%E9%8C%84.txt" download>下載課堂紀錄</a><button type="button" id="print-guide">列印／存成 PDF</button></div></header><div class="layout"><nav class="sidebar" aria-label="章節"><strong>選一個章節閱讀</strong><label for="chapter-search">篩選章節標題</label><input id="chapter-search" type="search" placeholder="例如：流程圖、驗收" autocomplete="off"><p class="nav-help">搜尋全文請按 Ctrl+F</p><a href="#section-1" data-topic="上課前先準備">上課前先準備</a><a href="#section-2" data-topic="今天的課程安排">今天的課程安排</a><a href="#section-3" data-topic="開場：好規格的標準">開場：好規格的標準</a><a href="#section-4" data-topic="單元一：用 5W1H 看懂一份規格">單元一：用 5W1H 看懂一份規格</a><a href="#section-5" data-topic="單元二：把內容寫好">單元二：把內容寫好</a><a href="#section-6" data-topic="單元三：跟 AI 開需求">單元三：跟 AI 開需求</a><a href="#section-7" data-topic="單元四：照範本生成，用檢核表檢查">單元四：照範本生成，用檢核表檢查</a><a href="#section-8" data-topic="單元五：畫出好的流程圖">單元五：畫出好的流程圖</a><a href="#section-9" data-topic="單元六：驗收、待確認與交付">單元六：驗收、待確認與交付</a><a href="#section-10" data-topic="單元七：換自己的業務">單元七：換自己的業務</a><a href="#section-11" data-topic="交付前最後檢查">交付前最後檢查</a><a href="#section-12" data-topic="附錄 A：規格檢核表">附錄 A：規格檢核表</a><a href="#section-13" data-topic="附錄 B：Markdown 暖身（課前自學）">附錄 B：Markdown 暖身（課前自學）</a><a href="#section-14" data-topic="附錄 C：課後怎麼繼續">附錄 C：課後怎麼繼續</a></nav><main id="main"><div class="page-note">課堂依七個單元進行。指令與原始資料都可按「複製此段」；需要紙本時按右上角「列印／存成 PDF」，展開的內容會一起印出。</div><h1>規格文件班學員講義：寫出工程師與 AI 都能接手的需求規格</h1>
+<p>林口康橋國際學校｜教材日期 2026-11-30｜約兩小時，中間休息一次。</p>
+<p><a href="https://kcislk-digital-development-center.github.io/AI-Training-Spec-Level/" target="_blank" rel="noopener noreferrer">開啟規格文件班線上講義</a></p>
+<p>今天用一個虛構的「設備報修」案例，從頭寫一份需求規格：先用 5W1H 看懂完整規格要有什麼、學會把內容寫清楚，再讓 AI 一題一題追問、照範本生成並檢查，畫出好的流程圖，最後補驗收與待確認，準備交給工程師或 AI 開發工具。</p>
+<p>好規格只有一個標準：<strong>沒參加討論的人只看文件，就能做對、能驗收。</strong></p>
+<blockquote>
+<p>上課只需要本講義、<code>03_我的課堂紀錄.txt</code>，以及 <code>02_練習資料</code> 裡的檔案。課後用的 Prompt 套件與完整範例，另外放在課後案例包。</p>
+</blockquote>
+<p><strong>你會帶走</strong>：一份設備報修規格草稿、一張自己排定的流程圖、至少三個驗收案例、待確認清單，以及自己業務的起始內容。</p>
+<p>案例全為虛構，沒有實際系統。當堂完成的是草稿；真實需求要由業務確認規則，工程師確認可行性與開發範圍。</p>
+<p><a id="prepare"></a></p>
+<h2 id="section-1">上課前先準備</h2>
+<ol>
+<li>下載學員實作包後，先在 ZIP 檔上按右鍵選「全部解壓縮」，再從解壓縮後的資料夾開啟「01_學員講義與實作指南.html」。直接在 ZIP 裡開啟，練習資料的連結會失效。也可以直接開<a href="https://kcislk-digital-development-center.github.io/AI-Training-Spec-Level/" target="_blank" rel="noopener noreferrer">線上講義</a>閱讀與複製指令；要存檔的範本、Excel 與課堂紀錄，仍要用實作包裡的檔案。</li>
+<li>把 <a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/02_%E8%A6%8F%E6%A0%BC%E7%AF%84%E6%9C%AC.html">02_規格範本.md</a> 另存為 <code>設備報修_規格草稿.md</code>，整堂課都改這一份。在檔案總管打開「副檔名」顯示，避免存成 <code>.md.txt</code>。</li>
+<li>把 <a href="03_%E6%88%91%E7%9A%84%E8%AA%B2%E5%A0%82%E7%B4%80%E9%8C%84.txt">03_我的課堂紀錄.txt</a> 另存自己的檔案，用記事本填寫並按 <code>Ctrl+S</code>；瀏覽器裡的 TXT 預覽不能直接編輯。</li>
+<li>安裝 MarkText 0.19.1：安裝檔由講師另外提供（約 150 MB）。完整解壓到自己的資料夾，再執行 <code>marktext.exe</code>；不要從 ZIP 預覽直接執行。</li>
+<li>確認 ChatGPT 帳號能送出文字、左側看得到「外掛程式」（課堂會一起安裝 GrillMe），Excel 能開 <a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/04_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_Excel%E6%B5%81%E7%A8%8B%E8%A1%A8.xlsx">04_設備報修_Excel流程表.xlsx</a>、MarkText 能開範本。</li>
+<li>第一次用 Markdown 的人，先做<a href="#markdown-warmup">附錄 B 的暖身練習</a>。</li>
+<li>只用課堂提供的虛構資料。不要貼真實學生或家長資料、人事紀錄、密碼或機密文件。</li>
+</ol>
+<p><strong>課堂練習頁</strong>：七個單元要動手的步驟、指令、勾選題與答案，都整理在<a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html">課堂練習頁</a>，用上方的分頁切換單元。上課時先跟著講師，需要動手時再開。</p>
+<p>AI 能讀附件就附檔，不能讀就直接貼內容；本講義裡的原始資料與範本都可以展開後按「複製此段」。換新對話時，要重新提供來源與目前草稿，新對話不知道你之前做了什麼。</p>
+<h3>02_練習資料裡有什麼</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>檔案</th>
+<th>什麼時候用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html">00_課堂練習</a></td>
+<td>七個單元的練習都在這一頁，用分頁切換。</td>
+</tr>
+<tr>
+<td><a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/01_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_%E5%8E%9F%E5%A7%8B%E8%B3%87%E6%96%99.html">01_設備報修_原始資料</a></td>
+<td>單元三先讀 S01、S02；AI 追問時查 S03；單元六用 S04。本講義各單元也可直接展開複製。</td>
+</tr>
+<tr>
+<td><a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/02_%E8%A6%8F%E6%A0%BC%E7%AF%84%E6%9C%AC.html">02_規格範本.md</a></td>
+<td>另存成自己的草稿；單元四生成時貼給 AI。</td>
+</tr>
+<tr>
+<td><a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html#u1">03_一句話規格_找毛病</a></td>
+<td>單元一練習的原稿；課堂練習頁的單元一分頁是同一份。</td>
+</tr>
+<tr>
+<td><a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/04_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_Excel%E6%B5%81%E7%A8%8B%E8%A1%A8.xlsx">04_設備報修_Excel流程表.xlsx</a></td>
+<td>單元五排流程。</td>
+</tr>
+<tr>
+<td><a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/05_Markdown%E6%9A%96%E8%BA%AB_%E7%B4%94%E6%96%87%E5%AD%97%E5%8E%9F%E7%A8%BF.md">05_Markdown暖身_純文字原稿.md</a></td>
+<td>課前自學。</td>
+</tr>
+<tr>
+<td><a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html#u2">06_寫作六招_逐步改寫</a></td>
+<td>單元二練習的原稿；課堂練習頁的單元二分頁是同一份。</td>
+</tr>
+<tr>
+<td><code>圖片</code> 資料夾</td>
+<td>流程圖符號、改錯題與預備圖，講義已內嵌。</td>
+</tr>
+</tbody></table></div>
+<p><a id="course-direction"></a></p>
+<h2 id="section-2">今天的課程安排</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>單元</th>
+<th>投影片</th>
+<th>你會做什麼</th>
+<th>完成點</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>開場</td>
+<td>第 1～4 頁</td>
+<td>好規格的標準；今天要帶走什麼。</td>
+<td>說得出「只看文件就能做對、能驗收」。</td>
+</tr>
+<tr>
+<td><a href="#unit1">單元一：用 5W1H 看懂一份規格</a></td>
+<td>第 5～10 頁</td>
+<td>看完成品；讀一份 AI 寫的短規格，回答 8 題勾選。</td>
+<td>8 題都作答，說得出最缺哪個 W。</td>
+</tr>
+<tr>
+<td><a href="#unit2">單元二：把內容寫好</a></td>
+<td>第 11～15 頁</td>
+<td>學寫作六招；用六招一步一步改好一份草稿。</td>
+<td>6 步都作答，說得出每步用了哪一招。</td>
+</tr>
+<tr>
+<td><a href="#unit3">單元三：跟 AI 開需求</a></td>
+<td>第 16～21 頁</td>
+<td>安裝 GrillMe 外掛，給素材，讓 AI 一次問一題，由你回答。</td>
+<td>有來源的答案與待確認清單。</td>
+</tr>
+<tr>
+<td><a href="#unit4">單元四：生成並檢查</a></td>
+<td>第 22～24 頁</td>
+<td>照範本生成第 1～6 節，存檔，核對四點、局部修正。</td>
+<td>第 1～6 節草稿，自己修正過一處。</td>
+</tr>
+<tr>
+<td>休息</td>
+<td>第 25 頁</td>
+<td>先存檔再休息。</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#unit5">單元五：畫出好的流程圖</a></td>
+<td>第 26～32 頁</td>
+<td>六原則、改錯、Excel 排流程、AI 畫圖、走讀。</td>
+<td>第 4.2 節有流程圖，和文字一致。</td>
+</tr>
+<tr>
+<td><a href="#unit6">單元六：驗收、待確認與交付</a></td>
+<td>第 33～36 頁</td>
+<td>AI 補驗收；兩人互看；認識交付包。</td>
+<td>三個驗收案例、待確認清單。</td>
+</tr>
+<tr>
+<td><a href="#own">單元七：換自己的業務</a></td>
+<td>第 37 頁</td>
+<td>用同樣方法替自己的一件業務起稿。</td>
+<td>素材與三個待問的問題。</td>
+</tr>
+<tr>
+<td>QA</td>
+<td>第 38 頁</td>
+<td>確認檔案能重開，知道下一步找誰。</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>每個單元結束時，把完成情況記在課堂紀錄。只記自己實際做到的；看講師示範或用了課前預備稿，就照實勾選。</p>
+<p><a id="opening"></a></p>
+<h2 id="section-3">開場：好規格的標準</h2>
+<p>需求交給資訊單位後，最常發生三件事：工程師照自己的理解做，做出來不是你要的；做完才發現漏了退回或取消；驗收時雙方對「做好了」的認定不一樣。</p>
+<p>這三件事都有同一個原因：<strong>需求只在你腦中，沒有寫在文件裡</strong>。今天要寫的規格，要讓工程師、廠商或 AI 開發工具只看文件就能做對、能驗收。</p>
+<p><a id="unit1"></a></p>
+<h2 id="section-4">單元一：用 5W1H 看懂一份規格</h2>
+<h3>接手的人會問的六個問題</h3>
+<p>工程師或 AI 開發工具拿到規格，會用下面六個問題理解你要什麼。每一題都要在文件裡找得到答案；找不到，他們只能自己猜。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>問題</th>
+<th>要回答什麼</th>
+<th>設備報修怎麼答（示範規格）</th>
+<th>寫在哪一節</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>WHY</strong> 為什麼要做</td>
+<td>現在遇到什麼問題？做完希望達成什麼？</td>
+<td>現在用訊息報修，提單人不知道有沒有人接手。希望每張報修單都有人負責、進度查得到、修好由提單人確認。</td>
+<td>1.1 現況與問題、1.2 目的</td>
+</tr>
+<tr>
+<td><strong>WHAT</strong> 要做什麼</td>
+<td>系統要提供哪些功能、記錄哪些資料？這次做到哪裡？</td>
+<td>提出報修、指定承辦、回報結果、確認或退回、取消、查進度；記錄地點、設備、問題描述。採購、付款、通知不在這次範圍。</td>
+<td>1.3 範圍、第 3 節資料欄位</td>
+</tr>
+<tr>
+<td><strong>WHO</strong> 誰來用</td>
+<td>有哪些角色？各自看得到什麼、能做什麼？</td>
+<td>提單人、承辦、管理者。管理者看得到全部報修單，但不能替提單人確認修好。</td>
+<td>第 2 節角色與權限</td>
+</tr>
+<tr>
+<td><strong>WHEN</strong> 什麼時候</td>
+<td>流程從什麼事開始、到哪裡結束？每個動作在什麼狀態才能做？</td>
+<td>提單人送出報修單時開始；提單人確認修好或取消時結束。只有「待指派」時能取消。</td>
+<td>1.3 起點與終點、4.1 狀態表</td>
+</tr>
+<tr>
+<td><strong>WHERE</strong> 在哪裡</td>
+<td>帳號和名單從哪裡來？資料存在哪、存多久？要接哪些系統？</td>
+<td>管理者與承辦名單從哪裡來、資料存多久，都還沒決定，列成 Q01、Q03。本次不串接通知。</td>
+<td>第 6 節依賴與使用限制</td>
+</tr>
+<tr>
+<td><strong>HOW</strong> 怎麼運作</td>
+<td>一步一步怎麼走？不符合規則時怎麼辦？怎樣算做對？</td>
+<td>承辦送出處理結果後進「待確認」，結果空白就提示補填（R03）。驗收：提單人選「仍有問題」，報修單回到原承辦（AC02）。</td>
+<td>4.2 流程圖、第 5 節規則、第 7 節驗收</td>
+</tr>
+</tbody></table></div>
+<p>另外兩個地方貫穿全篇：</p>
+<ul>
+<li><strong>1.4 用詞表</strong>：把角色、單據、狀態的名字固定下來，六題的答案都用同一組名字。</li>
+<li><strong>第 8 節待確認</strong>：哪一題答不出來，就列成 Q，寫要問誰、未回答前怎麼做。不要空著，也不要讓 AI 替你補答案。</li>
+</ul>
+<p>一條規則其實就是縮小版的 5W1H：「<strong>條件</strong>（WHEN）→ <strong>誰</strong>（WHO）→ <strong>做什麼</strong>（WHAT）→ <strong>結果與不符合時</strong>（HOW）」。單元二會再練這個寫法。</p>
+<h3>先看完成品</h3>
+<p>講師會展示一份完成的設備報修規格。開頭先有一段話摘要與用詞表，接著是八個部分，也就是<a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/02_%E8%A6%8F%E6%A0%BC%E7%AF%84%E6%9C%AC.html">規格範本</a>的章節。不用背章節號，看的時候用上面六個問題去找答案在哪裡。今天的草稿會照這八個部分一節一節長出來。</p>
+<h3>動手：用 5W1H 檢查一份規格</h3>
+<p>有位同仁只對 AI 說了一句「幫我寫一份設備報修系統的需求規格」，AI 就交出一份看起來很完整的規格。這份規格能交給工程師開發嗎？用 8 題勾選來判斷。</p>
+<ol>
+<li>開啟<a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html#u1">單元一練習</a>，先把規格從頭讀一遍，大約一頁。</li>
+<li>回答 8 題。每題都寫了「看哪裡」，到那一節找答案再勾選。</li>
+<li>把答案寫在課堂紀錄的「單元一」。</li>
+<li>做完再打開下面的參考答案，看每一題對到 5W1H 的哪一題。</li>
+</ol>
+<p>現在還不用讀原始資料，只判斷規格「有沒有寫、有沒有來源、寫得能不能判斷」。</p>
+<p><strong>完成點</strong>：8 題都作答，說得出這份規格最缺的是哪一個 W。</p>
+<p><a id="unit1-answers"></a></p>
+<details>
+<summary>參考答案（做完再打開）</summary>
+
+<div class="answer-card">
+
+<p><strong>第 1 題｜WHY 為什麼要做</strong></p>
+<p class="answer-q">規格有沒有寫「現在遇到什麼問題」？（看第 1 節）</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>正確答案</td>
+<td>B. 沒有，只寫了想達成的目標</td>
+</tr>
+<tr>
+<td>為什麼</td>
+<td>只寫「提升報修處理效率 50%」，沒寫現在怎麼報修、卡在哪裡。工程師不知道要解決什麼問題。</td>
+</tr>
+<tr>
+<td>應該怎麼改</td>
+<td>先寫 1.1 現況與問題，例如「現在用訊息報修，提單人不知道有沒有人接手」；再寫 1.2 目的。</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<div class="answer-card">
+
+<p><strong>第 2 題｜WHAT 要做什麼</strong></p>
+<p class="answer-q">規格有沒有寫「這次不做什麼」？（看第 2 節）</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>正確答案</td>
+<td>A. 沒有，每一項都寫成要做</td>
+</tr>
+<tr>
+<td>為什麼</td>
+<td>採購、付款、LINE 與 Email 通知都寫成要做，看不出這次的範圍到哪裡，很容易越做越大。</td>
+</tr>
+<tr>
+<td>應該怎麼改</td>
+<td>在 1.3 寫出「本次包含」與「本次不包含」，不包含的附上依據；還不確定的列成 Q。</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<div class="answer-card">
+
+<p><strong>第 3 題｜WHO 誰來用</strong></p>
+<p class="answer-q">「一般教職員：查詢所有報修案件」，這樣寫有什麼問題？（看第 3 節）</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>正確答案</td>
+<td>B. 每個人都看得到別人的報修單，也沒寫沒權限的人來操作會怎樣</td>
+</tr>
+<tr>
+<td>為什麼</td>
+<td>權限給得太大，而且只寫了「能做什麼」，沒寫「不能做時會怎樣」。</td>
+</tr>
+<tr>
+<td>應該怎麼改</td>
+<td>分開寫每個角色看得到什麼、能做什麼；例如提單人只看自己的單，看別人的單時不顯示明細、不能改狀態。</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<div class="answer-card">
+
+<p><strong>第 4 題｜誰能結案（複選）</strong></p>
+<p class="answer-q">規格裡寫到哪些方式可以讓案件結案？（看第 2、3、4 節）</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>正確答案</td>
+<td>A、B、C 都有：維修人員點選「結案」、管理者代為確認結案、3 個工作天沒人提出異議自動視為確認</td>
+</tr>
+<tr>
+<td>為什麼</td>
+<td>三種結案方式互相矛盾，而且沒有一種讓提單人確認東西真的修好了。</td>
+</tr>
+<tr>
+<td>應該怎麼改</td>
+<td>決定唯一的確認者，例如「承辦送出結果後進待確認，由提單人確認修好才結案」；沒有依據的自動確認刪除。</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<div class="answer-card">
+
+<p><strong>第 5 題｜WHEN 什麼時候</strong></p>
+<p class="answer-q">「提單人可隨時取消」，這樣寫有什麼問題？（看第 2 節「取消報修」）</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>正確答案</td>
+<td>A. 沒寫在什麼時候才能取消：維修人員已經在修了，也能取消嗎？</td>
+</tr>
+<tr>
+<td>為什麼</td>
+<td>「隨時」沒有交代時機。維修人員可能已經到現場、換了零件，提單人才按取消，工作白做；取消後案件又被刪除，連做過什麼都查不到。</td>
+</tr>
+<tr>
+<td>應該怎麼改</td>
+<td>寫出流程走到哪一步才能做，例如「提單人只能在『待指派』時取消；進入『處理中』後不能取消，狀態不變」，並寫進 4.1 狀態表；取消後保留紀錄，不刪除。</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<div class="answer-card">
+
+<p><strong>第 6 題｜數字有沒有來源（複選）</strong></p>
+<p class="answer-q">下面這些數字，哪些在規格裡找不到來源？（看全篇）</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>正確答案</td>
+<td>A、B、C、D 全部找不到來源：效率提升 50%、照片 10 MB 最多 3 張、3 個工作天、500 人同時上線與資料保存 5 年</td>
+</tr>
+<tr>
+<td>為什麼</td>
+<td>這些數字沒有人說過，是 AI 為了讓規格看起來完整自己補的。工程師會照著做，做錯了也不知道。</td>
+</tr>
+<tr>
+<td>應該怎麼改</td>
+<td>刪掉沒有來源的數字，改列 Q，寫要問誰，例如「照片的格式、大小、張數上限？問設備業務與工程師」。</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<div class="answer-card">
+
+<p><strong>第 7 題｜HOW 怎麼運作</strong></p>
+<p class="answer-q">「系統功能正常運作，權限設定正確」，能拿來驗收嗎？（看第 6 節）</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>正確答案</td>
+<td>A. 不能，看不出前提、操作，也看不出做完應該看到什麼</td>
+</tr>
+<tr>
+<td>為什麼</td>
+<td>「正常」「正確」每個人認定不同，驗收時會各說各話。</td>
+</tr>
+<tr>
+<td>應該怎麼改</td>
+<td>驗收寫三段：前提、操作、看得到的結果。例如「報修單在待確認，提單人選仍有問題並填原因，報修單回到處理中、由原承辦繼續」。</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<div class="answer-card">
+
+<p><strong>第 8 題｜答不出來的事</strong></p>
+<p class="answer-q">文件寫「需求已確認，可直接開發」「已完整涵蓋所有需求」，可以相信嗎？（看文件狀態與第 7 節）</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>正確答案</td>
+<td>B. 不行，整份沒有任何待確認，照片限制、名單、保存期限都沒人確認過</td>
+</tr>
+<tr>
+<td>為什麼</td>
+<td>整份規格沒有一個待確認，等於把還沒決定的事當成已經決定。</td>
+</tr>
+<tr>
+<td>應該怎麼改</td>
+<td>文件狀態寫「草稿」；把答不出來的都列到第 8 節待確認，寫要問誰、未回答前怎麼做。</td>
+</tr>
+</tbody></table></div>
+</div>
+
+<p>這份規格的問題分兩種：<strong>內容缺了</strong>，用 5W1H 一題一題問就找得到**；寫法不清楚**，例如「維修人員」「已完成」「系統功能正常」，下一個單元學怎麼寫。</p>
+</details>
+
+<p><a id="unit2"></a></p>
+<h2 id="section-5">單元二：把內容寫好</h2>
+<p>規格寫得好不好，看一件事：<strong>沒參加討論的人只看文件，能不能做對、能不能驗收</strong>。這個人可能是數發中心的工程師、外部廠商，也可能是 AI 開發工具。工程師看不懂還會回來問你；AI 開發工具不會問，它會自己猜，然後照猜的做。</p>
+<p>下面六招都來自設備報修案例，每招附「不好」與「好」的寫法。用 AI 生成規格之後，也用這六招檢查。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>招</th>
+<th>一句話</th>
+<th>少了會怎樣</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>同一件事只用一個名字。</td>
+<td>工程師或 AI 以為是兩個角色、兩個狀態，做出兩套東西。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>規則寫成「條件 → 誰 → 做什麼 → 結果」。</td>
+<td>不知道什麼時候適用、誰做、做完變怎樣。</td>
+</tr>
+<tr>
+<td>3</td>
+<td>換掉模糊詞，數字要有來源。</td>
+<td>「盡快」「相關人員」每個人理解不同。</td>
+</tr>
+<tr>
+<td>4</td>
+<td>每個「可以」，都寫「不可以時會怎樣」。</td>
+<td>只做出順利的路，錯誤與沒權限時各自發揮。</td>
+</tr>
+<tr>
+<td>5</td>
+<td>驗收寫三段：前提、操作、看得到的結果。</td>
+<td>驗收時各說各話，「功能正常」沒辦法判斷。</td>
+</tr>
+<tr>
+<td>6</td>
+<td>不知道就寫 Q：問題、問誰、影響哪裡、未回答前怎麼做。</td>
+<td>未知被當成已決定，或被 AI 自己補一個答案。</td>
+</tr>
+</tbody></table></div>
+<h3>第 1 招：同一件事只用一個名字</h3>
+<p><strong>不好</strong>：提單人送出後，由維修人員處理；處理人員完成後通知申請人確認，案件改為已完成。</p>
+<p><strong>好</strong>：提單人送出後，管理者指定承辦；承辦送出處理結果後，報修單狀態改為「待確認」，由提單人確認。</p>
+<p>上面「不好」的一句話裡，「維修人員」「處理人員」是不是同一個人？「提單人」「申請人」呢？「已完成」和「已結案」又差在哪？</p>
+<p><strong>做法</strong>：在文件開頭放一張「本文件用詞」表，列出角色、單據與狀態的名字，全篇照用。狀態名稱尤其要固定，因為工程師會直接拿它當系統裡的狀態值。</p>
+<h3>第 2 招：規則寫成「條件 → 誰 → 做什麼 → 結果」</h3>
+<p><strong>不好</strong>：處理完就結案。</p>
+<p><strong>好</strong>：寫成規格裡規則表的一列：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>編號</th>
+<th>條件</th>
+<th>誰、做什麼</th>
+<th>結果</th>
+<th>不符合或不允許時</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R03</td>
+<td>報修單在「處理中」</td>
+<td>被指定的承辦送出處理結果</td>
+<td>狀態改為「待確認」，由提單人確認</td>
+<td>結果空白：提示補填，留在「處理中」</td>
+</tr>
+</tbody></table></div>
+<p><strong>做法</strong>：每條規則給一個編號（R01、R02……），一條只講一件事。寫完念一遍：什麼時候？誰？做什麼？結果是什麼？做不成時怎樣？五個問題都答得出來才算寫完。做不成的情況寫在同一條規則的最後一欄，不要另開一條。</p>
+<p>這也就是單元一說的「縮小版 5W1H」：條件是 WHEN，誰是 WHO，做什麼是 WHAT，結果與做不成時是 HOW。</p>
+<h3>第 3 招：換掉模糊詞，數字要有來源</h3>
+<p><strong>不好</strong>：相關人員應盡快處理報修，必要時通知主管。</p>
+<p><strong>好</strong>：管理者在「待指派」時指定一位承辦。處理時限還沒決定，列成 Q。本次不串接通知（訪談時已說明不做）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>看到這些詞</th>
+<th>改成</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>相關人員、相關單位</td>
+<td>具體角色，例如「管理者」「承辦」。</td>
+</tr>
+<tr>
+<td>盡快、及時、定期</td>
+<td>有來源的時限；沒有來源就列 Q。</td>
+</tr>
+<tr>
+<td>適當、必要時、視情況</td>
+<td>寫出判斷條件；說不出條件就列 Q。</td>
+</tr>
+<tr>
+<td>等、等等、⋯⋯</td>
+<td>列出完整清單；還沒想完就寫「其他未定，列 Q」。</td>
+</tr>
+<tr>
+<td>正常、正確、順利</td>
+<td>寫出看得到的結果，例如「狀態改為已結案」。</td>
+</tr>
+<tr>
+<td>自動</td>
+<td>誰或什麼事件觸發、什麼時候、依據是什麼；沒有來源就刪除。</td>
+</tr>
+<tr>
+<td>10 MB、3 天、5 年、99.9%</td>
+<td>每個數字都要找得到來源，找不到就改成 Q。</td>
+</tr>
+</tbody></table></div>
+<p>AI 很喜歡補上看起來很專業的數字，例如「照片上限 10 MB」「3 個工作天未回覆視為確認」。這些數字沒有人說過，就是錯的。</p>
+<h3>第 4 招：每個「可以」，都寫「不可以時會怎樣」</h3>
+<p><strong>不好</strong>：同仁可以查詢報修進度。</p>
+<p><strong>好</strong>：提單人看得到自己的報修單；打開別人的報修單時，不顯示明細，也不能改狀態。</p>
+<p><strong>不好</strong>：問題描述為必填。</p>
+<p><strong>好</strong>：問題描述由提單人填，必填。空白時提示「請填寫問題描述」，已填的地點與設備保留，不成立報修單。</p>
+<p><strong>做法</strong>：權限分兩件事寫：「看得到什麼」與「能做什麼、在什麼狀態能做」。欄位寫四件事：誰填、必不必填、格式、漏填或填錯時會怎樣。工程師最常回頭問的，就是這些「不行的時候」。規則表的「不符合或不允許時」一欄，寫的就是這件事。</p>
+<h3>第 5 招：驗收寫三段：前提、操作、看得到的結果</h3>
+<p><strong>不好</strong>：系統功能正常運作，權限設定正確。</p>
+<p><strong>好：</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>前提</th>
+<th>操作</th>
+<th>看得到的結果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>提單人的報修單在「待確認」。</td>
+<td>提單人選「仍有問題」，填「使用十分鐘後又沒有畫面」。</td>
+<td>報修單回到「處理中」，承辦仍是原承辦；上一次的處理結果和這次的原因都保留。</td>
+</tr>
+</tbody></table></div>
+<p><strong>做法</strong>：每個驗收案例都要能讓一個沒參加討論的人照著做一次，並判斷做對了沒有。至少寫三種：正常完成、例外（退回或缺件）、權限邊界（沒權限的人來操作）。三段式也是工程師與 AI 開發工具寫測試的格式：前提＝Given、操作＝When、結果＝Then。</p>
+<h3>第 6 招：不知道就寫 Q：問題、問誰、影響哪裡、未回答前怎麼做</h3>
+<p><strong>不好</strong>：照片每張 10 MB 以內，最多 3 張。（沒有人說過）</p>
+<p><strong>好：</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>編號</th>
+<th>問題</th>
+<th>問誰</th>
+<th>影響哪裡</th>
+<th>未回答前怎麼做</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Q02</td>
+<td>照片的格式、大小、張數上限？上傳失敗怎麼辦？</td>
+<td>設備業務、工程師</td>
+<td>照片欄位、錯誤提示、驗收</td>
+<td>先不做照片上傳；不附照片也能成立報修單。</td>
+</tr>
+</tbody></table></div>
+<p><strong>做法</strong>：不知道不丟臉，假裝知道才危險。Q 要寫成一個能回答的具體問題，寫出要問誰、會影響哪些規則或驗收，以及「未回答前怎麼做」：先不做、暫定的做法，或不在本次範圍。接手的工程師或 AI 開發工具會照這一欄做，不用自己猜。AI 提出的建議答案，標「AI 建議，待業務確認」，放進 Q，不要寫進規則。</p>
+<p><a id="rewrite"></a></p>
+<h3>動手：用六招一步一步改好一份規格</h3>
+<p>有位同仁寫了設備報修規格的第一版草稿，六個句子各犯了一個寫作毛病。照六招的順序，一步改一句，六步都選完，草稿就變成一份好的規格。</p>
+<ol>
+<li>開啟<a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html#u2">單元二練習</a>。左邊是只有六句的草稿，右邊是 6 步。</li>
+<li>每一步都寫了「改第幾句」和「用第幾招」，對照左邊那一句，從三個改寫裡選出最好的一個。</li>
+<li>把答案寫在課堂紀錄的「單元二」。</li>
+<li>六步都選完，打開練習頁最下面的對答案，看每一步為什麼這樣改，以及改完的規格長什麼樣子。</li>
+</ol>
+<p><strong>完成點</strong>：6 步都作答，說得出每一步用了哪一招，以及改完的六句各放進範本的哪一節。</p>
+<p><a id="unit3"></a></p>
+<h2 id="section-6">單元三：跟 AI 開需求</h2>
+<p>一句話規格會有那麼多毛病，是因為 AI 只拿到一句話，只能自己猜。這個單元反過來做：<strong>讓 AI 一題一題問你，由你回答</strong>。這個方法叫「追問」（Grill），ChatGPT 有現成的外掛程式可以用。</p>
+<blockquote>
+<p>動手時開<a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html#u3">課堂練習頁的單元三分頁</a>：步驟、指令、勾選題與答案都在那一頁。</p>
+</blockquote>
+<h3>認識 GrillMe 外掛</h3>
+<p><strong>GrillMe</strong> 是 ChatGPT 的外掛程式，內含 Grill Me、Grilling、Grill with Docs 等追問方法。選了它之後，AI 不會直接替你寫規格，而是先把會影響需求的問題一題一題拿出來問，例如「誰能確認結案？」「資料沒填齊怎麼辦？」，直到決定都清楚為止。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>四個動作</th>
+<th>你要注意的事</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AI 一次問一題</td>
+<td>每題應說明會影響什麼、要問誰；來源已有答案的不該重問。</td>
+</tr>
+<tr>
+<td>你回答</td>
+<td>依來源或自己的業務知識回答；不知道就說不知道。</td>
+</tr>
+<tr>
+<td>AI 讀回確認</td>
+<td>AI 把理解的答案說一遍，你確認沒有偏差。</td>
+</tr>
+<tr>
+<td>不知道的留 Q</td>
+<td>記成待確認，寫要問誰、影響什麼。回「好」不代表同意 AI 的建議答案。</td>
+</tr>
+</tbody></table></div>
+<p><a id="grill"></a></p>
+<h3>安裝 GrillMe（講師示範，大家一起裝）</h3>
+<ol>
+<li>登入 ChatGPT 網頁版，從左側選單打開「外掛程式」。</li>
+<li>搜尋 <code>Grill</code>，點 <strong>GrillMe</strong>；也可以直接開 <a href="https://chatgpt.com/plugins/plugins_6aa30960611c8191b70ef0323cce74a0" target="_blank" rel="noopener noreferrer">GrillMe 外掛頁面</a>。</li>
+<li>按「安裝外掛程式」，完成後回到對話頁。</li>
+<li>開新對話，在輸入框打 <code>@Grill</code>，點選跳出的 <strong>GrillMe</strong>；輸入框出現 GrillMe 標籤後，再貼指令。</li>
+</ol>
+<p>看不到「外掛程式」或不能安裝也沒關係：直接貼下面同一段指令，方法相同，記得在課堂紀錄註明。外掛由第三方提供，真實業務資料仍依校方規範，只放虛構或去識別的內容。</p>
+<h3>準備素材：不要只說「我要一個系統」</h3>
+<p>「我想要一套報修系統」只有功能名稱。改成：「同仁目前用訊息報修，進度與紀錄分散；希望填必要資料後有人接手、能查進度、處理完成由提單人確認。」</p>
+<p>整理自己的工作時，用單元一的 5W1H 準備素材，每一題先寫下你知道的部分：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>5W1H</th>
+<th>準備什麼</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>WHY</strong> 為什麼要做</td>
+<td>現在怎麼做、哪一步最常卡住？做完想達成什麼？</td>
+</tr>
+<tr>
+<td><strong>WHAT</strong> 要做什麼</td>
+<td>希望系統做哪些事、記錄哪些資料？這次先做哪一段、不做什麼？</td>
+</tr>
+<tr>
+<td><strong>WHO</strong> 誰來用</td>
+<td>誰會用？誰能看、填、改、核准或確認？</td>
+</tr>
+<tr>
+<td><strong>WHEN</strong> 什麼時候</td>
+<td>什麼事情發生時開始？做到哪裡算結束？在什麼條件下才往下一步？</td>
+</tr>
+<tr>
+<td><strong>WHERE</strong> 在哪裡</td>
+<td>名單和資料從哪裡來？要存多久？要接哪些系統？</td>
+</tr>
+<tr>
+<td><strong>HOW</strong> 怎麼運作</td>
+<td>缺資料、退回、取消時怎麼辦？怎樣算做對、誰確認？</td>
+</tr>
+</tbody></table></div>
+<p>答不出來的沒關係，那正是等一下要讓 AI 追問、或回單位問人的地方。</p>
+<p>今天的案例已經準備好素材：<a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/01_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_%E5%8E%9F%E5%A7%8B%E8%B3%87%E6%96%99.html">原始資料</a>的 S01 是現況，S02 是希望改善的流程。</p>
+<details class="source-card"><summary>展開：S01 現況與 S02 希望改善的流程（單元三貼給 AI）</summary><div class="code-card"><div class="code-tools"><span>S01 現況與 S02 希望改善的流程</span><button type="button" data-copy="copy-13" aria-label="複製S01 現況與 S02 希望改善的流程">複製此段</button></div><pre id="copy-13" tabindex="0">## S01 現況與問題
+
+同仁發現教室設備有問題時，用訊息找人協助。處理結果可能散在不同對話，提單人不易知道是否有人接手、現在進度及是否需要補充資料。
+
+目前能確認的現況只有上述描述。沒有提供現行正式報修表、已上線畫面、管理者名單或核定作業規定。下方表單及狀態都是希望改善的做法，不能寫成「目前系統就是這樣操作」。
+
+## S02 希望改善的流程
+
+### 訪談筆記
+
+&gt; 教室設備壞掉，現在用訊息找人，常常不知道進度。想讓同仁填地點、設備、問題描述，照片可以有也可以沒有。提單後先是待指派，由管理者指定承辦，然後變成處理中。承辦處理完要填處理結果，送給提單人確認，不是承辦自己結案。提單人說好了才結案，如果還沒好就回處理中。地點、設備或問題描述沒填，就不能成立單，也不要丟掉已填的內容。提單人只看自己的單，承辦只看被指派的單，管理者可以看全部並指派。只在待指派時允許提單人取消。照片大小、保存多久、誰實際當管理者、要不要串通知還沒討論。這次先不要做採購、付款，也不對接真實通知服務。
+
+### 可回查的訪談重點
+
+下列編號方便引用；它們整理自同一段 S02 訪談。
+
+| 編號 | 訪談已提供的內容 |
+|---|---|
+| F01 | 新單填地點、設備、問題描述；照片選填。 |
+| F02 | 三項必填缺一就不成立單；提示缺項並保留已填內容。 |
+| F03 | 成立後為待指派；管理者指定承辦後才進處理中。 |
+| F04 | 承辦填處理結果後送提單人確認；承辦不能自行結案。 |
+| F05 | 提單人確認正常才結案；仍有問題則回處理中。 |
+| F06 | 提單人看自己的單；承辦看被指派的單；管理者可看全部並指派。 |
+| F07 | 提單人只在自己的單為待指派時可以取消。 |
+| F08 | 採購、付款與真實通知串接不在本次範圍。 |
+| F09 | 照片限制、保存期限、實際管理者及通知方式未定。 |
+
+### 預擬表單
+
+這是將訪談轉成欄位的練習稿，尚未代表可操作的介面。需要什麼欄位先由業務確認，畫面與技術實作另行討論。
+
+| 表單用途 | 欄位 | 提供角色 | 依據或狀態 |
+|---|---|---|---|
+| 新報修 | 地點、設備、問題描述 | 提單人 | 必填，F01、F02。 |
+| 新報修 | 照片 | 提單人 | 選填；格式、大小、張數未定。 |
+| 指派 | 承辦 | 管理者 | F03；實際名單未定。 |
+| 處理回覆 | 處理結果 | 被指派承辦 | F04；空白時的處理需補問。 |
+| 確認 | 正常／仍有問題 | 原提單人 | F05；退回時補充內容需補問。 |
+| 進度查詢 | 狀態與相關回覆 | 依角色查詢 | F06；顯示細節需討論。 |
+
+### 先問業務的問題
+
+讓 AI 追問時，最多處理三個優先、會改變流程或責任的問題。可優先思考：處理結果空白能否送出、退回後誰接手、原回覆怎麼保留、無人操作時停在哪裡，以及各角色能執行什麼動作。
+
+不要讓 AI 直接補上期限、附件大小、真實管理者或自動結案規則。</pre></div></details>
+
+<h3>用 GrillMe 開需求</h3>
+<ol>
+<li>開新對話，輸入 <code>@Grill</code> 選取 <strong>GrillMe</strong>，複製下面的指令，補上 S01、S02 的內容。先不要貼 S03、S04。</li>
+<li>第一題由講師在台上扮演業務代表示範。之後每次 AI 問一題，你就到<a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/01_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_%E5%8E%9F%E5%A7%8B%E8%B3%87%E6%96%99.html">原始資料</a>的 S03（業務代表的補充回答）找對應的答案，連同 C 編號貼回；S03 找不到答案的，就回答「不知道」。看 AI 讀回是否正確。</li>
+<li>問兩三題即可。講師提示時，用「先整理」指令結束追問。完整的 S03 留到單元四生成時一起貼。</li>
+</ol>
+<p>GrillMe 預設一輪會問一組問題並附建議答案；下面的指令要求一次只問一題，課堂上最多三題。建議答案只是 AI 的建議，回「好」不代表同意。GrillMe 有時會列出 A、B、C 選項和「送出回答」按鈕，可以點選，也可以直接在輸入框打字回答。</p>
+<details class="source-card"><summary>展開：S03 業務代表的補充回答（AI 追問時才展開查；單元四整段貼給 AI）</summary><div class="code-card"><div class="code-tools"><span>S03 業務代表的補充回答</span><button type="button" data-copy="copy-14" aria-label="複製S03 業務代表的補充回答">複製此段</button></div><pre id="copy-14" tabindex="0">## S03 AI 追問後的補充訪談
+
+**閱讀時點：AI 開始追問後，再依問題來這裡找答案。** 這些是虛構業務代表的回答（第一題由講師在台上示範）。這些是本教材新增的教學條件，在本案例中可引用；真實業務須重新確認，不能直接套用。
+
+| 補充編號 | 問題與回答 |
+|---|---|
+| C01 | 處理結果空白能否送出？不能。提示補填，維持處理中。 |
+| C02 | 提單人說仍有問題，誰接手？回原承辦繼續處理。提單人須補充仍有問題的描述；沒有描述時提示補填，維持待確認。 |
+| C03 | 退回會覆蓋上次結果嗎？不會。保留各次處理結果及提單人的確認／退回回覆；紀錄操作角色、時間與前後狀態。保存年限與歷程查看細節仍未定。 |
+| C04 | 沒人指派或確認，是否自動往下走？不會。待指派、處理中、待確認都維持原狀，直到有符合權責的操作。逾期處理方式仍未定。 |
+| C05 | 權責如何分？提單人限自己的單，可以提單、在待指派時取消、在待確認時確認或退回。承辦限被指派單，可以在處理中送出結果。管理者看全部並在待指派時指定承辦，本例未授予代提單人確認結案權限。未授權操作不顯示明細、不改狀態。 |
+| C06 | 取消和結案後能重開嗎？本次不提供重開或轉派。已取消與已結案保留查詢；追加需求列待確認，不能刪掉單據當成取消。 |
+
+### 仍未回答的問題
+
+實際管理者與角色取得方式、照片限制與上傳失敗處理、保存期限與歷程可見範圍、通知、逾期處理、之後是否追加轉派或重開、正式驗收角色、優先順序與導入日期，均未定。
+
+主流程可以依上述虛構條件練習。附件與其他未定功能只能列問題及影響，不能宣稱已完成完整規格或可正式導入。</pre></div></details>
+
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-1" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-1" tabindex="0">請用 GrillMe 的追問方式幫我釐清需求：一次只問一題，等我回答再問下一題。
+我要把設備報修需求整理成工程師能接手的規格，現在先釐清，還不寫規格。
+只依下面的 S01、S02：
+1. 先分列：目前現況、希望改善的做法、已知規則、還不知道的事，各附來源編號。
+2. 接著開始追問。每題只問一個最影響流程或權責的問題，說明這題會影響什麼、應該問誰；來源已有答案的不要問。課堂上最多問三題。
+3. 我回答後，用一兩句讀回你的理解，記下答案與來源，再問下一題。
+4. 我回答「不知道」時，記成待確認（Q），寫要問誰、影響什麼，未回答前先寫「先不做」，不要替我決定。
+5. 不要自己補期限、照片限制、保存年限、名單、通知或自動處理規則；你的建議請標「AI 建議，待業務確認」。
+6. 追問階段先不要編規則編號（R01 等），等寫規格時再編。
+7. 我說「先整理」就停止追問。
+
+S01、S02：
+[貼上原始資料的 S01、S02，不要貼 S03、S04]
+</pre></div>
+<p><strong>好的追問長這樣</strong>（講師編寫的示例）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>對話</th>
+<th>內容</th>
+<th>看什麼</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AI 追問</td>
+<td>「承辦送出處理結果時，如果結果是空白，可以送出嗎？這會影響欄位檢查和狀態會不會往下走，需要設備業務確認。」</td>
+<td>一次一題，交代影響與要問誰；S01、S02 已經有答案的不問。</td>
+</tr>
+<tr>
+<td>你</td>
+<td>「S03 C01：不能。提示補填，維持處理中。」</td>
+<td>只答被問到的那一條，附 C 編號。</td>
+</tr>
+<tr>
+<td>AI 讀回</td>
+<td>「了解：處理結果空白不能送出，提示補填，報修單留在『處理中』。來源 S03 C01。」</td>
+<td>讀回正確，記下來源。</td>
+</tr>
+<tr>
+<td>AI 追問</td>
+<td>「照片有沒有格式、大小、張數的限制？」</td>
+<td></td>
+</tr>
+<tr>
+<td>你</td>
+<td>「S03 沒寫，不知道。」</td>
+<td>AI 應記成 Q，寫要問誰、未回答前先不做；不可自己填 10 MB。</td>
+</tr>
+</tbody></table></div>
+<p>結束追問時貼：</p>
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-2" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-2" tabindex="0">先整理，停止追問。請用表格列出目前的需求紀錄：
+問題／答案或待確認／來源或回答者／對應 5W1H 的哪一題。
+AI 建議不能寫成決定；沒有回答也不算同意。
+另外列出還沒問到、可能有影響的面向，不要宣稱已經沒有遺漏。
+</pre></div>
+<p>三題只是練習方法，不代表需求問完了。課後可以繼續問：誰能看與做、必填與錯誤、退回與取消、等待與逾時、重複與同時操作、處理紀錄與附件、完成條件。AI 沒問到，不等於不需要。</p>
+<p><strong>完成點</strong>：能指出一項現況、一項新需求、一項待確認及其來源；至少兩筆 Q 寫了問誰與影響。</p>
+<p><a id="unit4"></a></p>
+<h2 id="section-7">單元四：照範本生成，用檢核表檢查</h2>
+<blockquote>
+<p>動手時開<a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html#u4">課堂練習頁的單元四分頁</a>：步驟、指令、勾選題與答案都在那一頁。</p>
+</blockquote>
+<h3>照範本生成</h3>
+<p>接續同一段對話，貼上下面的指令、完整的 S03 與規格範本：</p>
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-3" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-3" tabindex="0">停止追問，開始寫規格。請用我提供的範本，完成開頭表格與第 1～6 節；第 7 節保留標題，內容寫「待補」；第 8 節列出目前所有待確認。更新日期寫 [今天日期]。
+寫法請照「寫作六招」：
+1. 用詞一致：角色只用「提單人、承辦、管理者」，單據叫「報修單」，狀態只用「待指派、處理中、待確認、已結案、已取消」，並在第 1.4 節列出用詞表。
+2. 規則用 R 編號，寫成「條件 → 誰 → 做什麼 → 結果」，一條只講一件事，附 S02 F 或 S03 C 來源。缺件、空白、退回、取消這些做不成的情況，寫在同一條規則的「不符合或不允許時」，不要另開一條規則，也不另外列例外表。
+3. 不用「相關人員、盡快、適當、必要時」這類模糊詞；沒有來源的數字、期限、名單、通知、自動處理一律不寫，改列 Q。
+4. 權限分「看得到」與「能做什麼」，並寫出沒有權限時的結果；每個欄位寫出漏填時會怎樣。
+5. 第 4.1 節寫狀態表：每個狀態在等誰、可以做的事與下一個狀態、不允許什麼。
+6. 不知道的用 Q 編號，寫問誰、影響哪裡；「未回答前怎麼做」一律寫「先不做」。
+另外：1.1 現況與 1.2 目的分開，AI 建議與待確認分開；文件狀態寫「草稿（虛構教學案例）」；第 4.2 節先不畫圖；不指定 API、資料庫或工期；直接輸出 Markdown 正文，不要用程式碼框包住整份文件。
+
+S03：[貼上補充訪談]
+範本：[附檔或貼上規格範本]
+</pre></div>
+<details class="source-card"><summary>展開：S03 業務代表的補充回答（AI 追問時才展開查；單元四整段貼給 AI）</summary><div class="code-card"><div class="code-tools"><span>S03 業務代表的補充回答</span><button type="button" data-copy="copy-15" aria-label="複製S03 業務代表的補充回答">複製此段</button></div><pre id="copy-15" tabindex="0">## S03 AI 追問後的補充訪談
+
+**閱讀時點：AI 開始追問後，再依問題來這裡找答案。** 這些是虛構業務代表的回答（第一題由講師在台上示範）。這些是本教材新增的教學條件，在本案例中可引用；真實業務須重新確認，不能直接套用。
+
+| 補充編號 | 問題與回答 |
+|---|---|
+| C01 | 處理結果空白能否送出？不能。提示補填，維持處理中。 |
+| C02 | 提單人說仍有問題，誰接手？回原承辦繼續處理。提單人須補充仍有問題的描述；沒有描述時提示補填，維持待確認。 |
+| C03 | 退回會覆蓋上次結果嗎？不會。保留各次處理結果及提單人的確認／退回回覆；紀錄操作角色、時間與前後狀態。保存年限與歷程查看細節仍未定。 |
+| C04 | 沒人指派或確認，是否自動往下走？不會。待指派、處理中、待確認都維持原狀，直到有符合權責的操作。逾期處理方式仍未定。 |
+| C05 | 權責如何分？提單人限自己的單，可以提單、在待指派時取消、在待確認時確認或退回。承辦限被指派單，可以在處理中送出結果。管理者看全部並在待指派時指定承辦，本例未授予代提單人確認結案權限。未授權操作不顯示明細、不改狀態。 |
+| C06 | 取消和結案後能重開嗎？本次不提供重開或轉派。已取消與已結案保留查詢；追加需求列待確認，不能刪掉單據當成取消。 |
+
+### 仍未回答的問題
+
+實際管理者與角色取得方式、照片限制與上傳失敗處理、保存期限與歷程可見範圍、通知、逾期處理、之後是否追加轉派或重開、正式驗收角色、優先順序與導入日期，均未定。
+
+主流程可以依上述虛構條件練習。附件與其他未定功能只能列問題及影響，不能宣稱已完成完整規格或可正式導入。</pre></div></details>
+
+<details class="source-card"><summary>展開：規格範本全文（單元四貼給 AI；自己的草稿請另存 02_規格範本.md）</summary><div class="code-card"><div class="code-tools"><span>規格範本全文</span><button type="button" data-copy="copy-16" aria-label="複製規格範本全文">複製此段</button></div><pre id="copy-16" tabindex="0"># [工作或功能名稱]需求規格
+
+&gt; 填寫說明：方括號是提示，填完就刪掉。不知道的內容寫 Q 編號，記到第 8 節。寫的時候照「寫作六招」：用詞一致、規則寫成條件 → 誰 → 做什麼 → 結果、不用模糊詞、寫出不可以時會怎樣、驗收寫三段、不知道就寫 Q。
+&gt;
+&gt; 寫完用 5W1H 檢查：WHY 為什麼要做（1.1、1.2）｜WHAT 要做什麼（1.3 範圍、第 3 節）｜WHO 誰來用（第 2 節）｜WHEN 什麼時候（1.3 起點與終點、4.1）｜WHERE 在哪裡（第 6 節）｜HOW 怎麼運作（4.2、第 5、7 節）。名字統一寫在 1.4；答不出來的寫進第 8 節。
+
+| 項目 | 內容 |
+|---|---|
+| 一段話摘要 | [要做什麼、給誰用、不做什麼。三到五句。] |
+| 文件狀態 | [草稿／業務已確認、供工程評估／開發範圍已確認；附依據] |
+| 所屬單位 | [填寫] |
+| 業務確認角色 | [誰有權確認規則；未知就寫待確認] |
+| 資訊單位窗口 | [尚未討論就寫待討論] |
+| 最需要先回答的問題 | [列出最重要的兩三個 Q 編號] |
+| 更新日期 | [YYYY-MM-DD] |
+
+| 來源編號 | 名稱與日期 | 可確認的內容 | 限制或尚未確認 |
+|---|---|---|---|
+| S01 | [訪談、表單或規定] | [填寫] | [填寫] |
+
+## 1 背景、目的與範圍
+
+### 1.1 現況與問題
+
+[現在實際怎麼做、遇到什麼問題，附來源。]
+
+### 1.2 目的
+
+[做完之後，希望達成什麼結果。寫成看得到的改變，例如「提單人查得到進度」，不要寫成功能清單；功能寫在 1.3。]
+
+### 1.3 起點、終點與範圍
+
+- **起點：**[什麼事件開始]
+- **終點：**[怎樣算完成；取消或終止也要寫]
+
+| 本次包含 | 本次不包含（依據） |
+|---|---|
+| [填寫] | [有來源或確認才列，附依據] |
+
+優先順序與預計導入時間：[只填已確認的，不自行估開發工期；未知寫 Q。]
+
+### 1.4 本文件用詞
+
+| 用詞 | 意思 | 不要混用 |
+|---|---|---|
+| [角色名稱] | [填寫] | [容易混用的說法] |
+| [單據名稱] | [填寫] | [填寫] |
+| 狀態 | [列出全部狀態名稱] | [容易混用的說法] |
+
+## 2 角色與權限
+
+| 角色 | 看得到 | 能做的事（在什麼狀態） | 不可以的事與結果 | 來源或 Q |
+|---|---|---|---|---|
+| [角色一] | [本人／被指派／全部等] | [動作與狀態] | [不顯示什麼、不改什麼] | [填寫] |
+| [角色二] | [填寫] | [填寫] | [填寫] | [填寫] |
+| [角色三] | [填寫] | [填寫] | [填寫] | [填寫] |
+
+沒有權限時：[不顯示什麼、不改什麼。]
+
+名單與帳號從哪裡來、能否代理或兼任：[已確認來源，或 Q。]
+
+## 3 資料欄位與輸出
+
+| 欄位 | 誰填 | 必填 | 格式或允許值 | 何時可改 | 漏填或不合法時 | 來源或 Q |
+|---|---|---|---|---|---|---|
+| [名稱] | [填寫] | [填寫] | [已確認的限制；未定列 Q] | [填寫] | [是否成立、保留什麼、停在哪個狀態] | [填寫] |
+| [名稱] | [填寫] | [填寫] | [填寫] | [填寫] | [填寫] | [填寫] |
+| [名稱] | [填寫] | [填寫] | [填寫] | [填寫] | [填寫] | [填寫] |
+
+查詢、輸出與附件：[需要哪些列表、明細、報表或附件，誰看得到；未定列 Q，不自訂容量。只寫需要的資訊，不設計畫面、按鈕或技術做法。]
+
+會改變狀態的操作寫在第 5 節的規則，這裡不重複。
+
+## 4 流程與狀態
+
+### 4.1 狀態表
+
+| 狀態 | 在等誰 | 可以做的事 → 下一個狀態 | 不允許 | 規則 |
+|---|---|---|---|---|
+| [狀態] | [角色] | [動作 → 狀態] | [不允許的動作] | [R 編號] |
+
+沒有人操作時：[停在原狀態，或其他有依據的處理。]
+
+### 4.2 流程圖
+
+[把 AI 畫好的完整 mermaid 區塊貼在這裡，用 MarkText 預覽、保存並重開。]
+
+圖旁共通規則：[權限、處理紀錄等每一步都適用的規則，寫「見 R 編號」。]
+
+## 5 業務規則與例外
+
+| 編號 | 條件 | 誰、做什麼 | 結果 | 不符合或不允許時 | 來源 |
+|---|---|---|---|---|---|
+| R01 | [什麼時候適用] | [誰做什麼] | [做完會怎樣、狀態改成什麼] | [缺件、沒權限或狀態不對時：是否成立、保留什麼、停在哪個狀態、下一步由誰做] | [來源；已提供或待確認] |
+| R02 | [填寫] | [填寫] | [填寫] | [填寫] | [填寫] |
+| R03 | [填寫] | [填寫] | [填寫] | [填寫] | [填寫] |
+
+一條規則只講一件事。缺件、退回、取消、失敗這些例外，都寫在對應規則的「不符合或不允許時」，不另外列表。AI 的改善建議放進第 8 節，不能當成現行制度。
+
+## 6 依賴與使用限制
+
+| 項目 | 目前知道什麼 | 還不知道什麼 | 影響 |
+|---|---|---|---|
+| 帳號、名單與既有系統 | [填寫] | [填寫或 Q] | [填寫] |
+| 通知、查詢或匯出 | [是否需要；不能直接當成有] | [填寫或 Q] | [填寫] |
+| 資料量、使用人數或時效 | [只填有依據的，不自訂效能數字] | [填寫或 Q] | [填寫] |
+| 個人或敏感資料 | [資料類型、誰看得到] | [填寫或 Q] | [填寫] |
+| 資料與附件保存 | [保存多久、誰能刪] | [填寫或 Q] | [填寫] |
+
+來源沒提到，不等於不需要；先列成問題，再決定。
+
+## 7 驗收條件與案例
+
+確認方式：[文件走讀／測試環境操作等；文件走讀不能記成系統已測試。]
+
+正式驗收角色：[已確認角色或 Q。]
+
+| 編號 | 前提 | 操作 | 看得到的結果 | 規則 |
+|---|---|---|---|---|
+| AC01 正常 | [資料、角色、目前狀態] | [誰做了什麼] | [狀態、資料與畫面上看得到的結果] | [R 編號] |
+| AC02 例外 | [缺件或退回] | [填寫] | [提示、保留的資料、停在哪個狀態] | [填寫] |
+| AC03 權限邊界 | [沒有權限的角色] | [填寫] | [不顯示什麼、什麼不變] | [填寫] |
+
+| 規則 | 對應驗收 |
+|---|---|
+| [R 編號，每條都列] | [AC 編號；沒有就寫「尚無案例，待補」] |
+
+三個案例是課堂最低量；真實交付時，每條主要規則至少對應一個案例。
+
+## 8 待確認與版本
+
+| 編號 | 問題 | 問誰 | 影響哪裡 | 未回答前怎麼做 |
+|---|---|---|---|---|
+| Q01 | [寫成能回答的具體問題] | [角色] | [規則、流程、驗收] | [先不做／暫定：寫出暫時的做法／不在本次範圍（依據）] |
+| Q02 | [填寫] | [填寫] | [填寫] | [填寫] |
+
+「未回答前怎麼做」只用三種寫法，接手的工程師或 AI 開發工具會照這一欄做。「暫定」與「不在本次範圍」由業務決定後才寫，走讀時再和工程師確認；AI 起稿時只能寫「先不做」，它的看法加註「AI 建議暫定：……」。
+
+| 日期 | 修改內容 | 依據 | 同步檢查 |
+|---|---|---|---|
+| [日期] | [填寫] | [填寫] | [文字、流程圖、狀態表、驗收、Q] |</pre></div></details>
+
+<h3>第一次存檔：MarkText 三個動作</h3>
+<ol>
+<li>用 MarkText 開啟 <code>設備報修_規格草稿.md</code>，切到原始碼模式，看得到 <code>#</code>、<code>|</code> 這些符號。</li>
+<li>用 AI 回覆<strong>下方</strong>的「複製」按鈕複製整則回覆（不要用滑鼠選取畫面上的文字，會少掉 <code>#</code>、<code>|</code>）。在原始碼模式按 <code>Ctrl+A</code> 全選範本，再貼上取代。若 AI 用一對程式碼框包住整份文件，刪掉最外層那一對。</li>
+<li>切回即時呈現，看標題與表格是否正常，按 <code>Ctrl+S</code> 保存，關閉後重新開啟確認。</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>看到的符號</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>#</code>、<code>##</code>、<code>###</code></td>
+<td>文件標題、章節、小節。</td>
+</tr>
+<tr>
+<td><code>- </code> 開頭</td>
+<td>清單項目。</td>
+</tr>
+<tr>
+<td>直線 <code>|</code> 與分隔列 <code>|---|</code></td>
+<td>表格；每列欄數要相同。</td>
+</tr>
+<tr>
+<td>三個反引號加 <code>mermaid</code></td>
+<td>流程圖原稿，開頭與結尾都要有。</td>
+</tr>
+</tbody></table></div>
+<p>「AI 已經在對話裡寫好」不等於「已經存到你的檔案」。</p>
+<h3>用檢核表檢查，只請 AI 改錯的地方</h3>
+<p>課堂上先核對這四點，其餘的 A、B、C 段課後再逐項勾：</p>
+<ol>
+<li><strong>數字有來源嗎</strong>？找找看有沒有期限、容量、名單、自動處理（檢核表 A 段第 1 項）。</li>
+<li><strong>用詞一致嗎</strong>？角色只有提單人、承辦、管理者；狀態只有五個名稱（1.4 用詞表；C 段第 1 招）。</li>
+<li><strong>結案對嗎</strong>？（HOW、WHEN）承辦送出結果後是「待確認」，提單人確認修好才「已結案」；仍有問題退回原承辦（第 4.1、5 節）。</li>
+<li><strong>寫了不可以時嗎</strong>？（WHO、HOW）權限表有「不可以的事與結果」，欄位有「漏填時」，規則有「不符合或不允許時」（C 段第 4 招）。</li>
+</ol>
+<p>找到一處錯誤、漏寫或補造的數字，用下面的指令只請 AI 改那一段，把修正後的段落貼回草稿，<code>Ctrl+S</code> 保存。有疑問就回查 S01～S03。</p>
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-4" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-4" tabindex="0">請只修正我指出的地方，其他已確認的內容不要改。
+問題位置：[章節、欄位或 R 編號]
+目前寫法：[貼上]
+依據：[S02 F 編號／S03 C 編號及原文]
+應有的寫法：[我的確認]
+請給我修正後的文字，並列出受影響的規則、流程、驗收與待確認位置。
+若來源不足，先列問題，不要替業務決定。
+</pre></div>
+<p>AI 的草稿四點都沒問題時，拿<a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html#u1">單元一練習</a>第 4 題（三種結案方式）的寫法，用上面的局部修正指令練習改成一條正確的規則，寫在練習筆記，不要混進自己的規格。</p>
+<p><strong>完成點</strong>：第 1～6 節已保存，至少三條規則寫了「不符合或不允許時」，並說得出自己修正了什麼、依據是什麼。<strong>休息前先 <code>Ctrl+S</code>。</strong></p>
+<p><a id="unit5"></a></p>
+<h2 id="section-8">單元五：畫出好的流程圖</h2>
+<p>流程圖讓人一眼看懂「誰先做什麼、遇到例外往哪走」。工程師會拿它對照規則，確認沒有漏掉的路；AI 開發工具也會照著它做出操作順序。</p>
+<p>這一單元的分工很簡單：<strong>流程怎麼走由你決定，AI 只負責畫</strong>。你在 Excel 一步一格寫出流程，AI 把它畫成圖，你再用六個原則檢查。</p>
+<blockquote>
+<p>動手時開<a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html#u5">課堂練習頁的單元五分頁</a>：步驟、指令、勾選題與答案都在那一頁。</p>
+</blockquote>
+<p><a id="flow-symbols"></a></p>
+<h3>1 先認識五個基本符號</h3>
+<p><img src="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/%E5%9C%96%E7%89%87/%E6%B5%81%E7%A8%8B%E5%9C%96_%E5%9F%BA%E6%9C%AC%E7%AC%A6%E8%99%9F.svg" alt="流程圖基本符號與意義"></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>符號</th>
+<th>意思</th>
+<th>設備報修的例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>圓角框（膠囊形）</td>
+<td>開始、結束</td>
+<td>提單人發現設備問題；已結案；已取消。</td>
+</tr>
+<tr>
+<td>長方形</td>
+<td>一個動作</td>
+<td>管理者：指定承辦。</td>
+</tr>
+<tr>
+<td>菱形</td>
+<td>判斷，出口寫條件</td>
+<td>三項必填都有填？是／否。</td>
+</tr>
+<tr>
+<td>平行四邊形</td>
+<td>輸入或輸出資料</td>
+<td>認識即可。今天的圖把填寫、提示都畫成長方形「誰：做什麼」，比較好讀。</td>
+</tr>
+<tr>
+<td>箭頭</td>
+<td>先後與方向</td>
+<td>缺件回到填寫；仍有問題退回原承辦。</td>
+</tr>
+</tbody></table></div>
+<p><a id="flow-rules"></a></p>
+<h3>2 好流程圖的六個原則</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>原則</th>
+<th>怎麼檢查</th>
+<th>常見錯誤</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 一個起點，清楚的終點</td>
+<td>找得到唯一的開始；結案、取消都畫到終點框。</td>
+<td>沒有開始；流程畫到一半就停。</td>
+</tr>
+<tr>
+<td>2 每一步寫「誰：做什麼」</td>
+<td>每個長方形都有角色與動詞，角色用文件裡的用詞。</td>
+<td>只寫「處理」「審核」，看不出誰做。</td>
+</tr>
+<tr>
+<td>3 判斷寫成問句，出口都標條件</td>
+<td>每個菱形是是非題或選擇題，每條出去的線都寫條件。</td>
+<td>菱形只寫「確認」；有一條線沒有標是或否。</td>
+</tr>
+<tr>
+<td>4 每條例外都有去處</td>
+<td>每條「否」都通到某一步或某個終點。</td>
+<td>「提示錯誤」之後就斷掉；退回不知道回到哪一步。</td>
+</tr>
+<tr>
+<td>5 先主線，再例外；一張圖講一件事</td>
+<td>先畫順利完成的路，再一條一條加例外；太大就拆成兩張。</td>
+<td>一開始就把所有例外塞進去，線條交錯看不懂。</td>
+</tr>
+<tr>
+<td>6 圖和文字對得上</td>
+<td>角色、狀態名稱、規則與文件一致；圖沒畫的共通規則，在圖旁寫「見 R06」。</td>
+<td>圖上說承辦可以結案，規則卻說要提單人確認。</td>
+</tr>
+</tbody></table></div>
+<p><a id="flow-fix-quiz"></a></p>
+<h3>3 動手：找出這張圖的毛病</h3>
+<p>下面這張圖是講師刻意畫錯的。用六個原則檢查，到<a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html#u5-practice">課堂練習頁的單元五分頁</a>回答 5 題勾選，做完再看答案卡。</p>
+<p><img src="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/%E5%9C%96%E7%89%87/%E6%B5%81%E7%A8%8B%E5%9C%96_%E6%94%B9%E9%8C%AF%E9%A1%8C.svg" alt="刻意畫錯的設備報修流程圖"></p>
+<p><a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/%E5%9C%96%E7%89%87/%E6%B5%81%E7%A8%8B%E5%9C%96_%E6%94%B9%E9%8C%AF%E9%A1%8C.mmd">改錯題 Mermaid 原稿</a></p>
+<p><a id="flow-excel"></a></p>
+<h3>4 Excel：四列排出你的流程</h3>
+<p>開 <a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/04_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_Excel%E6%B5%81%E7%A8%8B%E8%A1%A8.xlsx">Excel 公版</a>。上方是設備報修範例，下方是空白公版。每一步放一欄，由左到右往後寫：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>寫什麼</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>順序</td>
+<td>1、2、3⋯⋯</td>
+</tr>
+<tr>
+<td>誰</td>
+<td>這一步由誰做。用文件裡的角色名稱；系統自己做的寫「系統」。</td>
+</tr>
+<tr>
+<td>做什麼</td>
+<td>動詞開頭的一個動作。判斷就寫成問句，例如「修好了嗎？」。括號寫這一步做完、狀態真正改變後的狀態名稱。</td>
+</tr>
+<tr>
+<td>例外或不是時</td>
+<td>這一步不順利時怎麼走：回到第幾步、交給誰，或結束。狀態有變就在括號寫出來。</td>
+</tr>
+</tbody></table></div>
+<div class="excel-card"><p><a class="button-link" href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/04_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_Excel%E6%B5%81%E7%A8%8B%E8%A1%A8.xlsx" download>下載 Excel 流程公版（.xlsx）</a></p><p class="excel-note">用 Excel 開啟後，在下方空白公版填寫；寫完框選四列（含左邊的列名）複製給 AI。以下是公版內容預覽。</p><h4>上方：設備報修範例</h4><div class="table-wrap"><table class="excel-table"><tr><th>順序</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><th>誰</th><td>提單人</td><td>系統</td><td>管理者</td><td>承辦</td><td>提單人</td><td>系統</td></tr><tr><th>做什麼</th><td>填地點、設備、問題描述並送出</td><td>三項必填都有填？有就成立報修單（待指派）</td><td>指定承辦（處理中）</td><td>填處理結果並送出</td><td>處理結果有填就等提單人確認（待確認）：修好了嗎？</td><td>結案（已結案）</td></tr><tr><th>例外或不是時</th><td></td><td>沒填齊：提示缺項，保留已填內容，回第 1 步</td><td>指定承辦之前，提單人可以取消：結束（已取消）</td><td>結果空白：提示補填，留在第 4 步（處理中）</td><td>仍有問題：填原因，退回第 4 步由原承辦處理（處理中）；原因空白：提示補填，留在第 5 步（待確認）</td><td></td></tr></table></div><h4>下方：空白公版</h4><div class="table-wrap"><table class="excel-table"><tr><th>順序</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr><tr><th>誰</th><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><th>做什麼</th><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><th>例外或不是時</th><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></table></div></div><div class="code-card"><div class="code-tools"><span>空白公版：沒有 Excel 時，可複製貼到 Excel 或 Google 試算表</span><button type="button" data-copy="copy-19" aria-label="複製空白公版：沒有 Excel 時，可複製貼到 Excel 或 Google 試算表">複製此段</button></div><pre id="copy-19" tabindex="0">順序	1	2	3	4	5	6	7	8
+誰								
+做什麼								
+例外或不是時								</pre></div>
+
+<p>範例也可以直接複製到 Excel：</p>
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-5" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-5" tabindex="0">順序	1	2	3	4	5	6
+誰	提單人	系統	管理者	承辦	提單人	系統
+做什麼	填地點、設備、問題描述並送出	三項必填都有填？有就成立報修單（待指派）	指定承辦（處理中）	填處理結果並送出	處理結果有填就等提單人確認（待確認）：修好了嗎？	結案（已結案）
+例外或不是時		沒填齊：提示缺項，保留已填內容，回第 1 步	指定承辦之前，提單人可以取消：結束（已取消）	結果空白：提示補填，留在第 4 步（處理中）	仍有問題：填原因，退回第 4 步由原承辦處理（處理中）；原因空白：提示補填，留在第 5 步（待確認）	
+</pre></div>
+<p><strong>課堂做法</strong>：先依自己規格的第 4、5 節，在下方空白公版寫；寫完再對照上方範例，看有沒有漏掉缺件、取消或仍有問題的路。來不及時直接用上方範例。</p>
+<p>Excel 只寫主要流程。權限、處理紀錄等每一步都適用的規則，留在規格文字，不用塞進每一格。</p>
+<p><a id="flow-to-mermaid"></a></p>
+<h3>5 貼給 AI 畫圖</h3>
+<p>用滑鼠框選四列（含左邊的列名），<code>Ctrl+C</code> 後貼給 AI，使用這段指令：</p>
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-6" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-6" tabindex="0">請把下面的 Excel 流程表畫成 Mermaid 流程圖（flowchart TD，由上到下）。
+四列分別是：順序、誰、做什麼、例外或不是時怎麼走。
+畫法：
+1. 開始與結束用圓角框；每個動作用長方形，寫成「角色：動作」，角色照表上的名稱，不要換說法。
+2. 判斷用菱形、寫成問句，每條出去的線都標條件（是／否或選項）；提示、退回這類處理動作另畫成一步，不要寫在線上。
+3. 每條例外都要畫出去處（回到第幾步或結束），不能有斷掉的線。
+4. 括號裡的狀態名稱照抄，標在狀態真正改變的那一步；每個節點文字用雙引號包起來。
+5. 等待中可能發生兩件事時（例如管理者指定承辦，或提單人先取消），畫一個判斷「誰先操作？」，每個出口標條件，取消也畫成一步再接到結束。
+6. 只畫表上有的內容。不清楚先問我，不要自己增加規則、期限或通知。
+請給我一段可以貼進 Markdown 的完整 mermaid 區塊。
+
+[貼上 Excel 的四列]
+</pre></div>
+<p>AI 有時會先問一個問題再畫圖，這是指令第 6 點要它「不清楚先問」。照 Excel 與自己的規格回答即可。</p>
+<p><a id="flow-preview"></a></p>
+<h3>6 貼回文件，走讀三條路</h3>
+<ol>
+<li>用 MarkText 開自己的規格，切到原始碼模式，找到第 4.2 節。</li>
+<li>取得圖的原碼：ChatGPT 通常會直接把圖畫出來，把滑鼠移到圖上，按右上角的「⋯」→「複製為程式碼」（想先看原文就選「顯示原始碼」）。貼進第 4.2 節後，確認開頭有一行三個反引號加 <code>mermaid</code>、結尾有一行三個反引號；沒有就自己補上。</li>
+<li>切回即時呈現，看得到圖後按 <code>Ctrl+S</code>，關閉再重開一次。</li>
+<li>用手指沿著圖走三條路，同時對照第 4.1 節狀態表與第 5 節規則：<ul>
+<li><strong>正常</strong>：從開始走到「已結案」，中間的狀態依序是待指派、處理中、待確認。</li>
+<li><strong>缺件</strong>：三項必填沒填齊，回到填寫，已填內容保留。</li>
+<li><strong>仍有問題</strong>：提單人填原因後，回到原承辦處理，不是直接結案。</li>
+<li><strong>取消（時間夠再走）</strong>：只有「待指派」時能取消，結束在「已取消」。</li>
+</ul>
+</li>
+<li>再用六個原則檢查一遍。</li>
+</ol>
+<p><a id="flow-repair"></a></p>
+<h3>7 不對就用一句話請 AI 改</h3>
+<p>指出哪一步錯、應該怎麼走，並要求其他部分不變：</p>
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-7" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-7" tabindex="0">「提單人：修好了嗎？」如果仍有問題，應該填原因後回到「承辦：填處理結果並送出」，由原承辦繼續處理，不能直接結案。
+請只修正這條路徑，其他已確認的內容不要改，給我完整的新版 mermaid 區塊。
+[貼上目前的 Mermaid 原文]
+</pre></div>
+<p>拿到新圖後再走一次三條路，貼回第 4.2 節並保存。這次只修一處就好。AI 的圖已經正確時，拿上面的改錯題練習修正，放在練習副本，不要混進自己的規格。</p>
+<p><a id="flow-state"></a></p>
+<h3>8 流程圖和狀態表：給工程師的兩張圖表</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>流程圖（第 4.2 節）</th>
+<th>狀態表（第 4.1 節）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>回答什麼</td>
+<td>誰先做什麼，遇到例外往哪走。</td>
+<td>單子在某個狀態時，在等誰、誰能做什麼、做完到哪裡、什麼不允許。</td>
+</tr>
+<tr>
+<td>誰最需要</td>
+<td>業務、使用者、第一次看文件的人。</td>
+<td>工程師、AI 開發工具。</td>
+</tr>
+<tr>
+<td>怎麼檢查</td>
+<td>走讀正常、缺件、仍有問題三條路。</td>
+<td>每個狀態都有「在等誰」與「不允許」；終點不能再往下走。</td>
+</tr>
+<tr>
+<td>對應 5W1H</td>
+<td>HOW：一步一步怎麼走。</td>
+<td>WHEN：在什麼狀態才能做什麼。</td>
+</tr>
+</tbody></table></div>
+<p>兩者要對得上：流程圖出現的每個狀態，都要在狀態表裡；狀態表的每個轉換，都要在圖上找得到。狀態表通常在單元四生成第 1～6 節時就已經產生，畫完圖後拿來對照即可。</p>
+<p><a id="flow-reference"></a></p>
+<h3>正確預備圖：來不及生成時直接接著練</h3>
+<p>這是用上方 Excel 範例畫出的基本流程。講師提示切換時，把它貼進第 4.2 節，接著走讀與修改，並標記為「課前預備」。</p>
+<img src="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/%E5%9C%96%E7%89%87/%E6%B5%81%E7%A8%8B%E5%9C%96_%E6%AD%A3%E7%A2%BA%E9%A0%90%E5%82%99%E5%9C%96.svg" alt="流程圖_正確預備圖"><div class="code-card"><div class="code-tools"><span>Mermaid 流程圖（含開頭與結尾，可直接貼進第 4.2 節）</span><button type="button" data-copy="copy-18" aria-label="複製Mermaid 流程圖（含開頭與結尾，可直接貼進第 4.2 節）">複製此段</button></div><pre id="copy-18" tabindex="0">```mermaid
+flowchart TD
+    S([&quot;開始：提單人發現設備問題&quot;]) --&gt; A[&quot;提單人：填地點、設備、問題描述並送出&quot;]
+    A --&gt; B{&quot;系統：三項必填都有填？&quot;}
+    B --&gt;|&quot;否&quot;| B2[&quot;系統：提示缺項，保留已填內容&quot;]
+    B2 --&gt; A
+    B --&gt;|&quot;是&quot;| W[&quot;系統：成立報修單（待指派）&quot;]
+    W --&gt; Who{&quot;待指派時，誰先操作？&quot;}
+    Who --&gt;|&quot;提單人取消&quot;| X1[&quot;提單人：取消報修單&quot;]
+    X1 --&gt; X([&quot;已取消&quot;])
+    Who --&gt;|&quot;管理者指定承辦&quot;| C[&quot;管理者：指定承辦（處理中）&quot;]
+    C --&gt; D[&quot;承辦：填處理結果並送出&quot;]
+    D --&gt; E{&quot;系統：處理結果有填？&quot;}
+    E --&gt;|&quot;否&quot;| E2[&quot;系統：提示補填&quot;]
+    E2 --&gt; D
+    E --&gt;|&quot;是（待確認）&quot;| F{&quot;提單人：修好了嗎？&quot;}
+    F --&gt;|&quot;修好了&quot;| G([&quot;已結案&quot;])
+    F --&gt;|&quot;仍有問題&quot;| R{&quot;有填原因？&quot;}
+    R --&gt;|&quot;否&quot;| R2[&quot;系統：提示補填原因&quot;]
+    R2 --&gt; F
+    R --&gt;|&quot;是&quot;| H[&quot;系統：退回原承辦（處理中）&quot;]
+    H --&gt; D
+```</pre></div>
+
+<p><a id="flow-fallback"></a></p>
+<h3>MarkText 顯示不出圖時</h3>
+<ol>
+<li>檢查開頭是不是三個反引號加 <code>mermaid</code>，結尾有沒有三個反引號。</li>
+<li>請 AI 檢查語法：「這段 Mermaid 畫不出來，請只修正語法，不改內容。」</li>
+<li>仍不行，開 <a href="https://mermaid.live/" target="_blank" rel="noopener noreferrer">Mermaid Live Editor</a>，只貼 <code>flowchart</code> 開始的圖正文，不貼外層反引號。再不行就先用講師的預備圖，並在文件記「流程圖待補」。</li>
+</ol>
+<p><strong>完成點</strong>：第 4.2 節有自己排定的流程圖，符合六原則；正常、缺件、仍有問題三條路和文字一致；檔案重開後仍看得到圖。</p>
+<p><a id="unit6"></a></p>
+<h2 id="section-9">單元六：驗收、待確認與交付</h2>
+<blockquote>
+<p>動手時開<a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html#u6">課堂練習頁的單元六分頁</a>：步驟、指令、勾選題與答案都在那一頁。</p>
+</blockquote>
+<h3>請 AI 補驗收與待確認</h3>
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-8" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-8" tabindex="0">請依目前的規格與流程圖，完成第 7 節。
+1. 寫三個驗收案例：正常完成、例外（退回或缺件）、權限邊界各一個，編號用 AC01～AC03。照範本第 7 節的表格，一列一個案例，三段式：前提、操作、看得到的結果，並寫對應的 R 編號。可使用 S04 的角色代號 A、B、H、M 與練習資料。
+2. 在驗收表下方列「規則與驗收對照」表，沒有案例的規則寫「尚無案例，待補」。
+3. 寫案例時發現規格不清楚的地方，列成新的 Q（問題、問誰、影響哪裡），「未回答前怎麼做」寫「先不做」；不要直接改規則。
+這是文件走讀，不能寫成系統已測試通過。
+
+S04：[貼上練習資料]
+規格：[從檔案貼上目前的規格全文，包含第 4.2 節的流程圖]
+</pre></div>
+<details class="source-card"><summary>展開：S04 練習資料與角色代號（單元六貼給 AI）</summary><div class="code-card"><div class="code-tools"><span>S04 練習資料與角色代號</span><button type="button" data-copy="copy-17" aria-label="複製S04 練習資料與角色代號">複製此段</button></div><pre id="copy-17" tabindex="0">## S04 練習資料與模擬現象
+
+以下都可用文字走讀，不需要實際報修系統。代號 A、B、H、M 是教學角色，沒有帳號或真實身分。
+
+| 代號 | 角色 |
+|---|---|
+| A | 原提單人。 |
+| B | 另一位同仁，既非原提單人，也未被指派。 |
+| H | 被指派的原承辦。 |
+| M | 虛構管理者；沒有設定真實管理者名單。 |
+
+| 資料編號 | 虛構資料或前提 | 操作或現象 |
+|---|---|---|
+| T01 | A 填教室 A201、投影機；問題描述空白。 | 送出後顯示「請填寫問題描述」；地點與設備仍在，未成立單。 |
+| T02 | A 填教室 A201、投影機、開機後無畫面；無照片。 | 送出；M 指派 H；H 填「更換訊號線後可正常顯示」並送出；A 確認正常。 |
+| T03 | T02 已走到待確認。 | A 填「使用十分鐘後又沒有畫面」並回覆仍有問題。 |
+| T04 | A 的單已指派 H，狀態處理中。 | A 嘗試取消。 |
+| T05 | A 的單待指派。 | A 取消；另一組保留原單，等待 M 指派，觀察等待不等於取消。 |
+| T06 | A 的單處理中，H 尚未填處理結果。 | H 嘗試送出結果。 |
+| T07 | A 的單待確認，沒有新的確認或退回操作。 | 觀察狀態；再嘗試以空白描述退回。 |
+| T08 | B 沒有這張單的查看或操作權限。 | B 嘗試看明細或改狀態。 |
+| T09 | A 三項必填皆有內容，未附照片。 | 按送出，出現「暫時無法完成，請稍後再試」，沒有成立單。這是排查用模擬現象，原因未知。 |
+
+T09 沒有提供伺服器、資料庫或網路證據。可以記錄現象與轉交資料，不能寫成「已證實資料庫故障」。本案例不操作正式系統，也不測試真實權限。</pre></div></details>
+
+<p>即使在同一段對話，也要從檔案重新貼上規格全文。對話很長時，AI 會記不清前面的規則編號，驗收對照表就會對錯號。貼上的內容很長時，ChatGPT 會把它收成輸入框上方的附件標籤，直接按送出即可。出現「長對話中準確度會降低」的提示時，開新對話，貼上同一段指令與規格全文。</p>
+<p>把驗收表與對照表貼回第 7 節，新的 Q 接在第 8 節最後。完整的工程師視角檢查留到課後，用<span title="課後案例包，課堂結束時另外提供">課後 Prompt 套件的指令 6</span>在新對話裡做。若 AI 重貼整份文件，先比對原本已確認的第 1～6 節，不接受沒說明的規則變更。更新日期後保存並重開。</p>
+<h3>兩人一組：一人扮工程師，只看文件提問</h3>
+<p>扮工程師的人只看對方的文件，不聽口頭解釋，用這張提問卡提問。六題正好對到單元一的 5W1H：</p>
+<ol>
+<li>（WHO）這個狀態下，誰能做什麼？誰不能？</li>
+<li>（WHAT）這個欄位漏填或填錯，會怎樣？已填的內容留不留？</li>
+<li>（WHEN）等待中沒有人操作，報修單停在哪裡？</li>
+<li>（WHERE）這個數字、期限或名單從哪裡來？</li>
+<li>（HOW）怎樣算做完？我要用哪個情境驗收？</li>
+<li>（全篇）如果交給 AI 開發工具，哪一句它最可能猜錯？</li>
+</ol>
+<p>需要口頭解釋才講得清楚的地方，就是文件的缺口，補回文件或列成 Q。接著交換角色。</p>
+<p><a id="handoff"></a></p>
+<h3>交付包：交給工程師，也能交給 AI 開發工具</h3>
+<p>規格寫完，要交給別人做。接手的人可能是數發中心的工程師，也可能是 Codex 這類 AI 開發工具。兩者需要的是<strong>同一份文件</strong>，不用寫兩份；差別在交付的方式。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>工程師</th>
+<th>AI 開發工具</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>看不懂時</td>
+<td>會回來問你。</td>
+<td>不會問，會自己猜，照猜的做。</td>
+</tr>
+<tr>
+<td>最怕</td>
+<td>範圍不清、規則互相矛盾、驗收各說各話。</td>
+<td>用詞不一致、數字沒來源、未知沒標出來。</td>
+</tr>
+<tr>
+<td>怎麼交</td>
+<td>一起開會走讀文件。</td>
+<td>把規格放進專案資料夾，用開場指令交代規則。</td>
+</tr>
+</tbody></table></div>
+<p>所以，單元二的六招對 AI 開發工具更重要：名字一致它才不會建出兩個欄位，Q 寫清楚它才不會自己補答案，驗收寫成三段它才能拿來測試。</p>
+<h4>1 交付包有四樣</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>內容</th>
+<th>在規格的哪裡</th>
+<th>為什麼需要</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>規格文件（<code>.md</code>）</td>
+<td>開頭摘要、用詞表與第 1～8 節。</td>
+<td>唯一的需求來源。</td>
+</tr>
+<tr>
+<td>流程圖原稿</td>
+<td>第 4.2 節的 mermaid 區塊。</td>
+<td>可以修改，不只是一張圖片。</td>
+</tr>
+<tr>
+<td>驗收案例</td>
+<td>第 7 節，三段式。</td>
+<td>判斷做對了沒有，也是測試的依據。</td>
+</tr>
+<tr>
+<td>待確認清單</td>
+<td>第 8 節，Q 有問誰、影響哪裡、未回答前怎麼做。</td>
+<td>讓接手的人知道哪裡還不能做、哪裡先照暫定做。</td>
+</tr>
+</tbody></table></div>
+<p>規格、圖、驗收、待確認放在同一份文件裡。不要另外產生一份「給工程師版」與一份「給 AI 版」，兩份很快就會不一致。</p>
+<h4>2 交出去之前</h4>
+<p>用<a href="#checklist">附錄 A 檢核表</a>的 E 段檢查一次。</p>
+<h4>3 交給工程師：一起走讀一次</h4>
+<ol>
+<li>先請有權確認規則的業務同仁讀過，記下確認日期。跨單位的規則找對方確認。</li>
+<li>依數發中心的收件方式送出同一份規格。需要附原始表單或規定時，只附必要、可以提供的部分。</li>
+<li>第一次討論照這個順序走：<ul>
+<li>摘要與範圍：這次做什麼、不做什麼。</li>
+<li>正常情境：沿著流程圖從頭走到結案。</li>
+<li>例外與權限：缺件、退回、沒權限的人來操作。</li>
+<li>待確認：逐一決定由業務回答，還是由資訊單位回答，並約好回覆時間。</li>
+</ul>
+</li>
+<li>會後回到同一份文件更新。規則改了，同步檢查流程圖、狀態表與驗收，並在第 8 節的修訂紀錄寫一筆。</li>
+</ol>
+<p>業務負責說清楚現況、規則、優先順序與驗收；工程師負責技術方案、介接、可行性與估算。</p>
+<h4>4 交給 AI 開發工具：用開場指令交代規則</h4>
+<p>把規格檔放進開發專案的資料夾，開新對話，先貼這段開場指令：</p>
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-9" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-9" tabindex="0">你是這個專案的開發者。請先完整閱讀「[規格檔名].md」，它是這次唯一的需求來源。
+
+開始寫程式之前：
+1. 用條列整理你理解的角色、狀態與主要規則，列出規格中不清楚、互相矛盾或缺少的地方。
+2. 第 8 節的待確認（Q）不要自己決定答案，照「未回答前怎麼做」那一欄處理：寫「先不做」的就不做，寫「暫定」的照暫定做法做，並在回報中註明。
+3. 提出實作步驟與打算使用的技術，等我確認後再開始。
+
+實作時：
+- 角色、狀態、欄位名稱照規格的用詞，不要另取名字。
+- 不做規格「本次不包含」的功能，也不要自己加通知、期限或自動處理。
+- 章節之間互相矛盾時，以第 5 節的規則為準，並在回報中指出矛盾的位置。
+- 發現規格有錯或做不到時，停下來回報，不要自己改規格，也不要自己換一種做法。
+- 第 7 節每個驗收案例都要能實際操作或寫成測試；完成後逐條回報：通過、不通過，或尚未驗證。
+- 只用虛構測試資料，不放真實個資、帳號或密碼。
+</pre></div>
+<p>AI 第一輪列出的「不清楚的地方」，就是規格的缺口，處理方式見下方「收到補問或回報之後」。</p>
+<p>三段式驗收和測試的對應：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>規格第 7 節</th>
+<th>測試常用說法</th>
+<th>例子（AC02 退回）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>前提</td>
+<td>Given</td>
+<td>A 的報修單在「待確認」。</td>
+</tr>
+<tr>
+<td>操作</td>
+<td>When</td>
+<td>A 選「仍有問題」並填原因。</td>
+</tr>
+<tr>
+<td>看得到的結果</td>
+<td>Then</td>
+<td>狀態回到「處理中」，承辦仍是 H，上一次結果保留。</td>
+</tr>
+</tbody></table></div>
+<p><strong>界線</strong>：用 AI 開發工具自己做出原型很方便，但要給全校使用、會碰到個資或校內帳號的系統，仍要依數發中心的流程提出，由資訊單位評估資安、帳號與資料保存後才能上線。</p>
+<h4>5 收到補問或回報之後</h4>
+<p>不論來自工程師還是 AI 開發工具，都回到同一份規格處理，不要只在對話裡口頭回答：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>收到的問題</th>
+<th>怎麼處理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>有答案、有依據</td>
+<td>補進對應章節，附來源；同步檢查圖、狀態表與驗收。</td>
+</tr>
+<tr>
+<td>需要問別人</td>
+<td>列成 Q，寫問誰、影響哪裡、未回答前怎麼做。</td>
+</tr>
+<tr>
+<td>會改變範圍</td>
+<td>業務與工程師一起確認後再改「本次包含／不包含」。</td>
+</tr>
+<tr>
+<td>AI 建議的做法</td>
+<td>標「AI 建議，待業務確認」，放進 Q，確認後才寫進規則。</td>
+</tr>
+<tr>
+<td>AI 開發工具回報「已完成」</td>
+<td>用第 7 節的驗收案例自己走一次。AI 回報通過，不等於業務驗收通過。</td>
+</tr>
+</tbody></table></div>
+<p><strong>完成點</strong>：八部分都有內容或具體的 Q；至少三個三段式驗收案例；Q 寫了問誰、影響與未回答前怎麼做；文字、圖、狀態表一致。</p>
+<p><a id="own"></a></p>
+<h2 id="section-10">單元七：換自己的業務</h2>
+<p><strong>開一段新對話</strong>，避免設備報修的規則被套到別的工作。挑一段起點和結果都明確的小流程，先在課堂紀錄的「單元七」用 5W1H 寫素材，答不出來的寫「未知」，再請 AI 提問：</p>
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-10" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-10" tabindex="0">我要把自己的一件小型業務寫成系統需求，現在只釐清，還不寫規格。下面是我用 5W1H 整理的素材，不知道的寫「未知」：
+WHY 為什麼要做：[現在怎麼做、卡在哪、想達成什麼]
+WHAT 要做什麼：[要做哪些事、這次先做哪一段]
+WHO 誰來用：[誰會用、誰能看或處理、誰有權確認]
+WHEN 什麼時候：[什麼事情發生時開始、做到哪裡算結束]
+WHERE 在哪裡：[名單和資料從哪裡來、要存多久]
+HOW 怎麼運作：[已知的規則；出錯、退回、取消時怎麼辦]
+請只根據上面資訊，依 5W1H 找出最影響流程或權責的三個問題。每題標出是哪一個 W 沒答好，並說明會影響什麼、應該問誰。
+不知道就列成問題，不要套用設備報修的狀態、名單、期限或規則。
+</pre></div>
+<p>只要在課堂紀錄寫下 5W1H 素材、AI 提出的三個問題，以及回單位要找誰即可。回單位取得答案後，再照今天的順序做完：生成、檢查、排流程、補驗收、交付。課後用<span title="課後案例包，課堂結束時另外提供">規格生成 Prompt 套件</span>接續。</p>
+<h2 id="section-11">交付前最後檢查</h2>
+<ul>
+<li><input type="checkbox"> <code>.md</code> 能保存及重開，中文、表格與流程圖正常。</li>
+<li><input type="checkbox"> 各單元的完成點都做到了，或已在課堂紀錄照實註記。</li>
+<li><input type="checkbox"> 留下自己業務的起始稿，知道回單位找誰補答案。</li>
+</ul>
+<p>真實交付前，再用<a href="#checklist">附錄 A 檢核表</a>的 E 段檢查。</p>
+<p>規格首頁維持「草稿」。真實交付先由業務確認，再由工程師審閱可行性與範圍；會影響實作的未知解決後，才能排入開發。</p>
+<p>進度落後時，講師會提供標示為「課前預備」的成果讓你接著做，仍要自己檢查與修改。</p>
+<p><a id="checklist"></a></p>
+<h2 id="section-12">附錄 A：規格檢核表</h2>
+<p>拿到任何一份規格，都可以用這張表逐項勾選。勾不下去的地方，就是要補寫、要列成待確認（Q），或要刪掉的地方。</p>
+<p>這張表整堂課都會用到：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>單元</th>
+<th>用哪一段</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>單元一：對照答案時，想知道每題該看什麼</td>
+<td>A 全篇、B 5W1H</td>
+</tr>
+<tr>
+<td>單元四：檢查 AI 生成的草稿</td>
+<td>A 全篇、B 5W1H、C 寫作六招</td>
+</tr>
+<tr>
+<td>單元五：檢查流程圖</td>
+<td>D 流程圖</td>
+</tr>
+<tr>
+<td>單元六：交出去之前</td>
+<td>E 交付前</td>
+</tr>
+</tbody></table></div>
+<h3>A 先看全篇：AI 最常犯的三個毛病</h3>
+<ul>
+<li><input type="checkbox"> 每個數字、期限、容量、名單、自動處理規則都找得到來源；找不到的改成 Q，不要留著當成決定。</li>
+<li><input type="checkbox"> 「現在怎麼做」和「希望系統怎麼做」分開寫，沒有把新流程寫成已經上線。</li>
+<li><input type="checkbox"> AI 提出的建議標成「AI 建議，待業務確認」，沒有混進已確認的規則。</li>
+</ul>
+<h3>B 用 5W1H 逐題檢查</h3>
+<p>每一題都要在文件裡找得到答案；括號是答案該在的章節。</p>
+<h4>WHY 為什麼要做（1.1、1.2）</h4>
+<ul>
+<li><input type="checkbox"> 開頭有一段話摘要：做什麼、給誰用、不做什麼、目前狀態。</li>
+<li><input type="checkbox"> 寫出現在誰在做、怎麼做、遇到什麼問題，附來源。</li>
+<li><input type="checkbox"> 寫出做完希望達成什麼，寫成看得到的改變，不是功能清單；和現況分開寫。</li>
+</ul>
+<blockquote>
+<p>沒寫會怎樣：做出來的系統沒解決真正的問題，工程師也會把希望的新做法誤當成現況。</p>
+</blockquote>
+<h4>WHAT 要做什麼（1.3、第 3 節）</h4>
+<ul>
+<li><input type="checkbox"> 列出這次要提供的功能，以及不包含的項目；不包含的項目有依據。</li>
+<li><input type="checkbox"> 每個欄位寫出誰填、是否必填、格式或允許值；還沒決定的列成 Q。</li>
+<li><input type="checkbox"> 寫出漏填或填錯時會怎樣：是否成立、是否保留已填內容、停在哪個狀態。</li>
+</ul>
+<blockquote>
+<p>沒寫會怎樣：範圍越做越大，或少做了一塊；欄位各做各的。</p>
+</blockquote>
+<h4>WHO 誰來用（第 2 節）</h4>
+<ul>
+<li><input type="checkbox"> 每個角色都分開寫「看得到什麼」和「能做什麼、在什麼狀態能做」。</li>
+<li><input type="checkbox"> 寫出沒有權限時的結果，例如不顯示明細、不能改狀態。</li>
+<li><input type="checkbox"> 寫出誰有權確認規則與驗收；還不知道就列成 Q。</li>
+</ul>
+<blockquote>
+<p>沒寫會怎樣：工程師只能自己猜誰能看、誰能改。</p>
+</blockquote>
+<h4>WHEN 什麼時候（1.3、4.1）</h4>
+<ul>
+<li><input type="checkbox"> 寫出流程從什麼事開始、到哪裡結束；結案與取消都寫到。</li>
+<li><input type="checkbox"> 有狀態表：每個狀態寫在等誰、能做什麼、做完到哪裡、什麼不允許；狀態名稱全篇一致。</li>
+<li><input type="checkbox"> 寫出沒有人操作時停在哪裡；沒有來源的「自動結案」「自動退回」「自動指派」「幾天後視為同意」不能出現。</li>
+</ul>
+<blockquote>
+<p>沒寫會怎樣：只做出順利的那一條路，AI 還會自己補上期限與自動處理。</p>
+</blockquote>
+<h4>WHERE 在哪裡（第 6 節）</h4>
+<ul>
+<li><input type="checkbox"> 帳號和名單從哪裡來、要接哪些既有系統或通知，不是已確認就是已列成 Q。</li>
+<li><input type="checkbox"> 資料與附件存多久、誰能刪、誰看得到個人資料，不是已確認就是已列成 Q。</li>
+<li><input type="checkbox"> 使用人數、回應時間這類數字只寫有依據的，沒有自己訂。</li>
+</ul>
+<blockquote>
+<p>沒寫會怎樣：上線前才發現接不到帳號，也不知道資料要存多久。</p>
+</blockquote>
+<h4>HOW 怎麼運作（4.2、第 5 節、第 7 節）</h4>
+<ul>
+<li><input type="checkbox"> 有流程圖，圖上走的路和文字、狀態表一樣。</li>
+<li><input type="checkbox"> 每條規則有編號（R01、R02），寫成「條件 → 誰 → 做什麼 → 結果」，附來源。</li>
+<li><input type="checkbox"> 每條規則寫了「不符合或不允許時」：缺件、退回、取消、失敗時系統怎麼處理、資料怎麼保留、下一步由誰做。</li>
+<li><input type="checkbox"> 至少有正常、例外（退回或缺件）、權限邊界各一個驗收案例，每個都是三段：前提、操作、看得到的結果；沒有「系統正常」「功能正確」這類無法判斷的寫法。</li>
+<li><input type="checkbox"> 有「規則與驗收對照」表。真實交付時每條主要規則至少對應一個案例；課堂最低三個案例，其餘寫「尚無案例，待補」。</li>
+</ul>
+<blockquote>
+<p>沒寫會怎樣：遇到例外時每個人各自發揮，驗收時各說各話。</p>
+</blockquote>
+<h4>全篇：用詞與待確認（1.4、第 8 節）</h4>
+<ul>
+<li><input type="checkbox"> 有「本文件用詞」表，角色、單據與狀態的名字固定下來，全篇照用。</li>
+<li><input type="checkbox"> 上面六題答不出來的，都列成 Q，寫出問誰、影響哪些規則、流程或驗收。</li>
+<li><input type="checkbox"> 每個 Q 都寫了「未回答前怎麼做」，只用三種寫法：「先不做」「暫定：……」「不在本次範圍」。「暫定」與「不在本次範圍」由業務決定，走讀時和工程師確認；AI 的看法只能加註「AI 建議暫定：……」。</li>
+<li><input type="checkbox"> 文件狀態寫「草稿」或實際確認的程度，有更新日期與修訂紀錄。</li>
+</ul>
+<blockquote>
+<p>沒寫會怎樣：同一件事有兩個名字，還沒決定的事被當成已經決定。</p>
+</blockquote>
+<h3>C 寫作六招快速檢查</h3>
+<ul>
+<li><input type="checkbox"> <strong>1 用詞一致</strong>：同一個角色、狀態、欄位，全篇只有一個名字。</li>
+<li><input type="checkbox"> <strong>2 規則寫成一列</strong>：每條規則答得出什麼時候、誰、做什麼、結果，以及做不成時怎樣。</li>
+<li><input type="checkbox"> <strong>3 沒有模糊詞</strong>：沒有「相關人員」「盡快」「適當」「必要時」「等」；數字都有來源。</li>
+<li><input type="checkbox"> <strong>4 寫出不可以時</strong>：權限與欄位都寫了不允許或填錯時的結果。</li>
+<li><input type="checkbox"> <strong>5 驗收三段</strong>：前提、操作、看得到的結果。</li>
+<li><input type="checkbox"> <strong>6 不知道寫 Q</strong>：問題、問誰、影響哪裡、未回答前怎麼做。</li>
+</ul>
+<h3>D 流程圖六原則</h3>
+<ul>
+<li><input type="checkbox"> <strong>1</strong> 一個起點，結案與取消都畫到終點框。</li>
+<li><input type="checkbox"> <strong>2</strong> 每一步寫「誰：做什麼」，角色用文件用詞。</li>
+<li><input type="checkbox"> <strong>3</strong> 每個判斷寫成問句，每條出去的線都標條件。</li>
+<li><input type="checkbox"> <strong>4</strong> 每條例外都有去處，沒有斷掉的線。</li>
+<li><input type="checkbox"> <strong>5</strong> 先看得出主線，例外不會讓圖亂成一團；太大就拆。</li>
+<li><input type="checkbox"> <strong>6</strong> 圖上的角色、狀態與規則，和文字、狀態表一致。</li>
+</ul>
+<h3>E 交出去之前</h3>
+<ul>
+<li><input type="checkbox"> 摘要、用詞表、八部分、流程圖、驗收、待確認都在同一份文件。</li>
+<li><input type="checkbox"> 流程圖、狀態表、規則、驗收四處對得上；用正常、例外、權限邊界三個情境走讀過一次。</li>
+<li><input type="checkbox"> 每個 Q 都寫了問誰、影響哪裡、未回答前怎麼做。</li>
+<li><input type="checkbox"> 業務確認人與確認日期已寫；還沒確認就維持「草稿」。</li>
+<li><input type="checkbox"> 要交給 AI 開發工具時，準備好<a href="#handoff">交付包</a>的開場指令。</li>
+</ul>
+<h3>記錄找到的問題</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>找到的問題（寫原句或位置）</th>
+<th>缺哪個 W（或 A 段第幾項）</th>
+<th>怎麼處理（補寫／列 Q／刪除）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>例：照片每張上限 10 MB，找不到來源</td>
+<td>A 第 1 項；WHAT（第 3 節欄位）</td>
+<td>刪除數字，改列 Q：照片限制待確認</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>有來源的就補寫，沒有來源的就列成 Q 並寫要問誰，錯的就刪除或改正。不要為了讓文件看起來完整，就請 AI 自己補一個答案。</p>
+<p><a id="markdown-warmup"></a></p>
+<h2 id="section-13">附錄 B：Markdown 暖身（課前自學）</h2>
+<p>Markdown 用純文字標記文件結構，副檔名 <code>.md</code>。原始文字用來修改，預覽用來閱讀，檔案以 UTF-8 保存。</p>
+<p><strong>先熟悉 MarkText：</strong></p>
+<ol>
+<li>選「檔案 → 開啟」，開啟 <code>02_規格範本.md</code>，看標題、清單及表格。</li>
+<li>點入文字即可修改；切換原始碼模式看 Markdown 符號，再切回即時呈現。保存用 <code>Ctrl+S</code>。</li>
+</ol>
+<p><strong>暖身練習：把純文字整理成 Markdown</strong></p>
+<ol>
+<li>開啟 <a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/05_Markdown%E6%9A%96%E8%BA%AB_%E7%B4%94%E6%96%87%E5%AD%97%E5%8E%9F%E7%A8%BF.md">05_Markdown暖身_純文字原稿.md</a>，先「另存新檔」為 <code>Markdown暖身_我的練習.md</code>，再修改副本。</li>
+<li>第一行前加 <code># </code>，讓它成為主標題；「現況與目標、本次範圍、資料欄位、重要規則、尚待確認、來源」前加 <code>## </code>。</li>
+<li>「本次範圍」下的三件事前加 <code>- </code>，讓它們成為清單。符號後面都留一個空白。</li>
+<li>把「資料欄位」改成「欄位／是否必填／說明」三欄表格；第二列加入 <code>|---|---|---|</code>，保留地點、設備、問題描述三筆資料。</li>
+<li>切回即時呈現比較變化，<code>Ctrl+S</code> 保存，關閉後重新開啟。</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>寫法</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code># 文件名稱</code></td>
+<td>文件主標題。</td>
+</tr>
+<tr>
+<td><code>## 1 背景、目的與範圍</code>、<code>### 1.1 現況</code></td>
+<td>章節與小節。</td>
+</tr>
+<tr>
+<td><code>**重要條件**</code></td>
+<td>粗體。</td>
+</tr>
+<tr>
+<td><code>- 一個項目</code></td>
+<td>清單。</td>
+</tr>
+<tr>
+<td><code>1. 第一步</code></td>
+<td>有先後順序的步驟。</td>
+</tr>
+<tr>
+<td>三個反引號圍成的區塊</td>
+<td>保留 AI 指令或 Mermaid 原文，開始與結尾都要有。</td>
+</tr>
+</tbody></table></div>
+<p>四個反引號包住的下例，是為了讓你看見內部三個反引號：</p>
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-11" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-11" tabindex="0"># 設備報修需求草稿
+
+## 1 背景、目的與範圍
+
+讓同仁能回查報修進度。
+
+- 目前：用訊息聯絡，紀錄分散。
+- 希望：由管理者指定承辦，提單人確認結果。
+
+| 規則 | 內容 | 來源 |
+|---|---|---|
+| R01 | 三項必填都有填才成立報修單。 | S02 F02 |
+
+```text
+這段保留原始文字，不當成 Markdown 表格或標題。
+```
+</pre></div>
+<p>表格每列欄數要相同，第二列的短橫線不能省略；段落與表格前後留空行。更多語法見 <a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax" target="_blank" rel="noopener noreferrer">GitHub 基本格式說明</a>。</p>
+<p>**完成檢查：**暖身副本有主標題、章節、三項清單、三欄表格及原有三筆資料；保存重開後仍可閱讀。</p>
+<p><a id="after-class"></a></p>
+<h2 id="section-14">附錄 C：課後怎麼繼續</h2>
+<p>課後案例包在課堂結束時提供，解壓到和學員實作包同一層的資料夾，連結才開得到。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>檔案</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span title="課後案例包，課堂結束時另外提供">01_規格生成Prompt套件</span></td>
+<td>用自己的業務從頭做到交付：規則卡、指令 1～9、快速版。</td>
+</tr>
+<tr>
+<td><span title="課後案例包，課堂結束時另外提供">02_設備報修_示範規格</span></td>
+<td>今天案例的完成品，對照自己的草稿。</td>
+</tr>
+<tr>
+<td><span title="課後案例包，課堂結束時另外提供">03_改錯與變更練習</span></td>
+<td>練改錯與需求變更。</td>
+</tr>
+<tr>
+<td><span title="課後案例包，課堂結束時另外提供">04_常見文件完整範例</span></td>
+<td>BRD、功能規格、流程與狀態、驗收等十三類範例。</td>
+</tr>
+<tr>
+<td><span title="課後案例包，課堂結束時另外提供">05_drawio延伸練習</span></td>
+<td>想親手拉流程圖的人。</td>
+</tr>
+</tbody></table></div>
+<p><a id="flow-to-table"></a></p>
+<h3>流程圖想回 Excel 改</h3>
+<p>把目前的圖貼給 AI，請它轉回 Excel 格式：</p>
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-12" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-12" tabindex="0">請把這張流程圖整理成可以貼回 Excel 的四列：順序、誰、做什麼、例外或不是時。
+每一步放一欄，用 Tab 隔開；保留原本的意思，不增加規則。
+[貼上目前的 Mermaid 原文]
+</pre></div>
+<p>貼到 Excel 後若全擠在一格，用「資料 → 資料剖析 → 分隔符號 → Tab」。改完再請 AI 依新表更新圖。Excel 和圖不會自動同步，改了其中一個，記得同步另一個。</p>
+<div class="footer">本網頁由 Markdown 原稿產生，無需安裝工具即可閱讀。案例與練習資料全為虛構；AI 協助整理，業務規則由人確認。</div></main></div><div id="copy-status" role="status" aria-live="polite"></div><script>
+const statusBox=document.getElementById('copy-status');let statusTimer;
+function announce(m){clearTimeout(statusTimer);statusBox.textContent=m;statusTimer=setTimeout(()=>{statusBox.textContent='';},6500);}
+document.addEventListener('click',async(e)=>{const b=e.target.closest('button[data-copy]');if(!b)return;const code=document.getElementById(b.dataset.copy);const text=code.textContent.replace(/\n$/,'');let ok=false;
+if(navigator.clipboard&&navigator.clipboard.writeText){try{await navigator.clipboard.writeText(text);ok=true;}catch{}}
+if(!ok){const a=document.createElement('textarea');a.value=text;a.setAttribute('readonly','');a.style.position='fixed';a.style.left='-9999px';document.body.append(a);a.select();try{ok=document.execCommand('copy');}catch{}a.remove();}
+if(ok){announce('已複製。切到 AI 或 MarkText，按 Ctrl+V 貼上，確認內容後再送出。');}else{const r=document.createRange();r.selectNodeContents(code);const s=window.getSelection();s.removeAllRanges();s.addRange(r);announce('瀏覽器無法自動複製，已選取全文。請按 Ctrl+C，再貼上。');}});
+const panels=[...document.querySelectorAll('.tab-panel')],tabLinks=[...document.querySelectorAll('.tabbar a')];
+function showTab(){if(!panels.length)return;const h=decodeURIComponent(location.hash.slice(1));const t=h?document.getElementById(h):null;const p=(t&&t.closest('.tab-panel'))||panels[0];panels.forEach(x=>{x.hidden=x!==p;});tabLinks.forEach(a=>{a.setAttribute('aria-current',a.dataset.tab===p.id?'true':'false');});if(t&&t!==p){requestAnimationFrame(()=>t.scrollIntoView());}else{window.scrollTo(0,0);}}
+window.addEventListener('hashchange',showTab);showTab();window.addEventListener('load',()=>{if(location.hash)showTab();});
+window.addEventListener('beforeprint',()=>panels.forEach(x=>{x.hidden=false;}));window.addEventListener('afterprint',showTab);
+const search=document.getElementById('chapter-search');if(search)search.addEventListener('input',()=>{const k=search.value.trim().toLocaleLowerCase();document.querySelectorAll('.sidebar a[data-topic]').forEach(a=>{a.hidden=!a.dataset.topic.toLocaleLowerCase().includes(k);});});
+document.getElementById('print-guide').addEventListener('click',()=>window.print());
+let opened=[];window.addEventListener('beforeprint',()=>{opened=[...document.querySelectorAll('details')].filter(d=>!d.open);opened.forEach(d=>{d.open=true;});});window.addEventListener('afterprint',()=>{opened.forEach(d=>{d.open=false;});opened=[];});
+</script></body></html>

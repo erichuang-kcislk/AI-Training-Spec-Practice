@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>設備報修案例原始資料</title><style>
+:root{color-scheme:light;--ink:#242238;--muted:#5d5a72;--accent:#6250A3;--navy:#2f2a52;--line:#e0dcec;--paper:#fff;--wash:#f4f3f9;--soft:#efecf8}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--wash);color:var(--ink);font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;font-size:18px;line-height:1.85}
+.topbar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:13px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:16px;font-weight:700;letter-spacing:.03em}.topbar a{color:#fff}.topbar button{background:#fff;color:var(--navy);border:0}.top-links{display:flex;align-items:center;gap:15px;font-size:14px;flex-wrap:wrap}
+.layout{max-width:1440px;margin:30px auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;padding:0 24px}.sidebar{position:sticky;top:92px;align-self:start;max-height:calc(100vh - 112px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.sidebar strong{display:block;font-size:15px;color:var(--muted);margin:0 8px 8px}.sidebar a{display:block;padding:8px 10px;font-size:15px;line-height:1.55;text-decoration:none;border-radius:8px}.sidebar a:hover,.sidebar a:focus-visible{background:var(--soft)}.sidebar a[hidden]{display:none}.sidebar label{display:block;font-size:14px;margin:0 8px 6px}.sidebar input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;margin-bottom:10px}input:focus-visible{outline:3px solid #f1ac38;outline-offset:2px}.nav-help{font-size:13px;color:var(--muted);margin:0 8px 10px}
+main{min-width:0;background:var(--paper);padding:40px 48px;border:1px solid var(--line);border-radius:20px}h1{font-size:34px;line-height:1.4;margin:0 0 20px}h2{font-size:27px;line-height:1.5;margin:54px 0 20px;border-top:2px solid var(--line);padding-top:28px}h3{font-size:21px;line-height:1.6;margin:30px 0 12px;color:var(--navy)}h4{font-size:19px;margin:24px 0 10px}p{margin:12px 0 20px}a{color:#5140a0;overflow-wrap:anywhere;text-underline-offset:3px}strong{font-weight:750}li{margin:5px 0}ul,ol{padding-left:1.7em}blockquote{border-left:5px solid var(--accent);padding:8px 22px;margin:20px 0;background:var(--soft);border-radius:0 10px 10px 0}blockquote p{margin:8px 0}
+.table-wrap{max-width:100%;overflow:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.7}th,td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}th{background:var(--soft);font-weight:750}tbody tr:nth-child(even){background:#fbfafd}img{max-width:100%;height:auto;display:block;margin:20px auto;border-radius:12px;border:1px solid var(--line);background:#fff}code{font-family:inherit;background:#efedf6;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+.code-card{border:1px solid #cdc5e6;border-radius:12px;background:#faf9fd;margin:20px 0;overflow:hidden}.code-tools{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px;background:var(--soft);font-size:14px;font-weight:650}.code-card pre{margin:0;padding:20px 22px;overflow:auto;max-height:580px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:17px;line-height:1.9}.code-card pre code{background:transparent;padding:0;border-radius:0;font-family:inherit}
+button{font-family:inherit;font-size:15px;font-weight:700;padding:9px 16px;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;min-height:42px}button:hover{filter:brightness(.95)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f1ac38;outline-offset:3px}
+details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0;background:#fcfbfe}details summary{cursor:pointer;font-weight:700;color:var(--navy)}.source-card{border-color:#cdc5e6}.button-link{display:inline-block;background:var(--accent);color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:700}.button-link:hover{filter:brightness(.95)}.excel-card{border:1px solid #cdc5e6;border-radius:14px;padding:18px 22px;margin:20px 0;background:#fcfbfe}.excel-note{font-size:16px;color:var(--muted)}.excel-table th,.excel-table td{min-width:120px;font-size:15px}.excel-table td{height:56px}.page-note{border:1px solid #d6cfee;background:#f6f3fd;border-radius:12px;padding:15px 20px;font-size:16px}.footer{font-size:14px;color:var(--muted);margin-top:40px;border-top:1px solid var(--line);padding-top:18px}#copy-status{position:fixed;bottom:20px;right:20px;z-index:10;background:var(--navy);color:#fff;max-width:min(440px,90vw);padding:12px 18px;border-radius:10px;box-shadow:0 6px 20px #2f2a5226}#copy-status:empty{display:none}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;height:calc(100vh - 110px);min-height:480px;margin:24px 0;scroll-margin-top:90px}.split-pane{height:100%;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:14px;padding:4px 20px 18px;background:#fff}.split-spec{background:#fcfbfe}.split-pane h2{margin-top:14px;padding-top:0;border-top:0}.split-pane table{min-width:0;font-size:15px}.split-pane th,.split-pane td{padding:8px 10px}
+.answer-card{border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:12px;padding:12px 18px 4px;margin:16px 0;background:#fff;break-inside:avoid}.answer-card>p:first-child{margin:4px 0}.answer-q{margin:4px 0 10px;font-size:17px}.answer-card .table-wrap{margin:8px 0 12px}.answer-card table{min-width:0!important;font-size:16px}.answer-card thead{display:none}.answer-card td:first-child{width:7.5em;font-weight:700;color:var(--navy);white-space:nowrap;background:var(--soft)}.answer-card tbody tr:first-child td:last-child{font-weight:700;color:#1d6b46}.answer-card tbody tr:nth-child(even){background:transparent}
+.sticky-head{position:sticky;top:0;z-index:5}.sticky-head .topbar{position:static}.tabbar{display:flex;gap:8px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line);padding:9px 24px;box-shadow:0 2px 8px #2f2a5212}.tabbar a{flex:none;padding:7px 15px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:700;color:var(--navy);background:var(--soft);white-space:nowrap}.tabbar a:hover{filter:brightness(.96)}.tabbar a[aria-current="true"]{background:var(--accent);color:#fff}
+html:has(.tabbar){scroll-padding-top:136px}.layout.single{grid-template-columns:minmax(0,1fr)}.tabs-page .split{height:calc(100vh - 150px);scroll-margin-top:130px}.tab-panel>h2:first-child{margin-top:6px;border-top:0;padding-top:0}.tab-panel[hidden]{display:none}.tab-next{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);text-align:right;font-weight:700}
+@media(max-width:1180px){.layout:has(.split){grid-template-columns:minmax(0,1fr)}.layout:has(.split) .sidebar{display:none}}
+@media(max-width:980px){.split{grid-template-columns:1fr;height:auto;min-height:0}.split-pane{height:auto;overflow:visible}.layout{grid-template-columns:1fr;margin:20px auto;padding:0 14px}.sidebar{position:static;max-height:250px}.sidebar a{display:inline-block;margin:2px}main{padding:26px 22px}h1{font-size:28px}h2{font-size:24px}.topbar{padding:12px 16px;flex-wrap:wrap}.brand{font-size:14px}body{font-size:17px}table{min-width:560px}}
+@media print{@page{size:A4;margin:16mm}body{background:#fff;font-size:10.5pt;line-height:1.65}.topbar,.sidebar,.code-tools,#copy-status{display:none!important}.layout{display:block;margin:0;padding:0;max-width:none}main{padding:0;border:0;border-radius:0}h1{font-size:22pt}h2{font-size:16pt;margin-top:22pt;padding-top:12pt;break-after:avoid}h3,h4{font-size:12pt;break-after:avoid}.code-card{break-inside:avoid}.code-card pre{max-height:none;overflow:visible;font-size:10pt;line-height:1.6;padding:10pt}.table-wrap{overflow:visible}table{min-width:0;font-size:9pt;line-height:1.5}tr{break-inside:avoid}th,td{padding:6pt}a{color:inherit}img{max-height:160mm;object-fit:contain;break-inside:avoid}details{padding:8pt}.tabbar{display:none}.tab-panel[hidden]{display:block!important}.tab-panel+.tab-panel{break-before:page}.tab-next{display:none}.split{display:block;height:auto}.split-pane{height:auto;overflow:visible;border:0;padding:0}}
+</style></head><body><header class="topbar"><div class="brand">林口康橋國際學校｜規格文件班</div><div class="top-links"><a href="../01_%E5%AD%B8%E5%93%A1%E8%AC%9B%E7%BE%A9%E8%88%87%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97.html">學員講義</a><a href="01_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_%E5%8E%9F%E5%A7%8B%E8%B3%87%E6%96%99.html">原始資料</a><a href="../01_%E5%AD%B8%E5%93%A1%E8%AC%9B%E7%BE%A9%E8%88%87%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97.html#checklist">檢核表</a><button type="button" id="print-guide">列印／存成 PDF</button></div></header><div class="layout"><nav class="sidebar" aria-label="章節"><strong>選一個章節閱讀</strong><label for="chapter-search">篩選章節標題</label><input id="chapter-search" type="search" placeholder="例如：流程圖、驗收" autocomplete="off"><p class="nav-help">搜尋全文請按 Ctrl+F</p><a href="#s01" data-topic="S01 現況與問題">S01 現況與問題</a><a href="#s02" data-topic="S02 希望改善的流程">S02 希望改善的流程</a><a href="#s03" data-topic="S03 AI 追問後的補充訪談">S03 AI 追問後的補充訪談</a><a href="#s04" data-topic="S04 練習資料與模擬現象">S04 練習資料與模擬現象</a><a href="#section-5" data-topic="在文件中如何引用">在文件中如何引用</a></nav><main id="main"><div class="page-note">練習資料。由同名 Markdown 產生；Markdown 原稿可用 MarkText 開啟，或按「複製此段」貼給 AI。</div><h1>設備報修案例原始資料</h1>
+<p>更新：2026-10-28。這份文件是本案例事實的唯一來源，F、C、T 編號供規格、流程圖及驗收回查；講師答案不能自行新增事實。</p>
+<p>本案例全為虛構，供規格文件班練習。角色名稱、表單、畫面文字及紀錄均為教學素材，不代表校內現行制度或已上線系統。</p>
+<p>這份資料是設備報修案例的事實來源。第一次釐清只使用 S01 與 S02；讓 AI 追問、完成第一次提問後，再讀 S03 的補充訪談。S04 T01～T08 是主課走圖及驗收的虛構輸入，T09 留課後延伸；均沒有真實操作紀錄。</p>
+<h2 id="s01">S01 現況與問題</h2>
+<p>同仁發現教室設備有問題時，用訊息找人協助。處理結果可能散在不同對話，提單人不易知道是否有人接手、現在進度及是否需要補充資料。</p>
+<p>目前能確認的現況只有上述描述。沒有提供現行正式報修表、已上線畫面、管理者名單或核定作業規定。下方表單及狀態都是希望改善的做法，不能寫成「目前系統就是這樣操作」。</p>
+<h2 id="s02">S02 希望改善的流程</h2>
+<h3>訪談筆記</h3>
+<blockquote>
+<p>教室設備壞掉，現在用訊息找人，常常不知道進度。想讓同仁填地點、設備、問題描述，照片可以有也可以沒有。提單後先是待指派，由管理者指定承辦，然後變成處理中。承辦處理完要填處理結果，送給提單人確認，不是承辦自己結案。提單人說好了才結案，如果還沒好就回處理中。地點、設備或問題描述沒填，就不能成立單，也不要丟掉已填的內容。提單人只看自己的單，承辦只看被指派的單，管理者可以看全部並指派。只在待指派時允許提單人取消。照片大小、保存多久、誰實際當管理者、要不要串通知還沒討論。這次先不要做採購、付款，也不對接真實通知服務。</p>
+</blockquote>
+<h3>可回查的訪談重點</h3>
+<p>下列編號方便引用；它們整理自同一段 S02 訪談。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>編號</th>
+<th>訪談已提供的內容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F01</td>
+<td>新單填地點、設備、問題描述；照片選填。</td>
+</tr>
+<tr>
+<td>F02</td>
+<td>三項必填缺一就不成立單；提示缺項並保留已填內容。</td>
+</tr>
+<tr>
+<td>F03</td>
+<td>成立後為待指派；管理者指定承辦後才進處理中。</td>
+</tr>
+<tr>
+<td>F04</td>
+<td>承辦填處理結果後送提單人確認；承辦不能自行結案。</td>
+</tr>
+<tr>
+<td>F05</td>
+<td>提單人確認正常才結案；仍有問題則回處理中。</td>
+</tr>
+<tr>
+<td>F06</td>
+<td>提單人看自己的單；承辦看被指派的單；管理者可看全部並指派。</td>
+</tr>
+<tr>
+<td>F07</td>
+<td>提單人只在自己的單為待指派時可以取消。</td>
+</tr>
+<tr>
+<td>F08</td>
+<td>採購、付款與真實通知串接不在本次範圍。</td>
+</tr>
+<tr>
+<td>F09</td>
+<td>照片限制、保存期限、實際管理者及通知方式未定。</td>
+</tr>
+</tbody></table></div>
+<h3>預擬表單</h3>
+<p>這是將訪談轉成欄位的練習稿，尚未代表可操作的介面。需要什麼欄位先由業務確認，畫面與技術實作另行討論。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>表單用途</th>
+<th>欄位</th>
+<th>提供角色</th>
+<th>依據或狀態</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>新報修</td>
+<td>地點、設備、問題描述</td>
+<td>提單人</td>
+<td>必填，F01、F02。</td>
+</tr>
+<tr>
+<td>新報修</td>
+<td>照片</td>
+<td>提單人</td>
+<td>選填；格式、大小、張數未定。</td>
+</tr>
+<tr>
+<td>指派</td>
+<td>承辦</td>
+<td>管理者</td>
+<td>F03；實際名單未定。</td>
+</tr>
+<tr>
+<td>處理回覆</td>
+<td>處理結果</td>
+<td>被指派承辦</td>
+<td>F04；空白時的處理需補問。</td>
+</tr>
+<tr>
+<td>確認</td>
+<td>正常／仍有問題</td>
+<td>原提單人</td>
+<td>F05；退回時補充內容需補問。</td>
+</tr>
+<tr>
+<td>進度查詢</td>
+<td>狀態與相關回覆</td>
+<td>依角色查詢</td>
+<td>F06；顯示細節需討論。</td>
+</tr>
+</tbody></table></div>
+<h3>先問業務的問題</h3>
+<p>讓 AI 追問時，最多處理三個優先、會改變流程或責任的問題。可優先思考：處理結果空白能否送出、退回後誰接手、原回覆怎麼保留、無人操作時停在哪裡，以及各角色能執行什麼動作。</p>
+<p>不要讓 AI 直接補上期限、附件大小、真實管理者或自動結案規則。</p>
+<h2 id="s03">S03 AI 追問後的補充訪談</h2>
+<p><strong>閱讀時點：AI 開始追問後，再依問題來這裡找答案。</strong> 這些是虛構業務代表的回答（第一題由講師在台上示範）。這些是本教材新增的教學條件，在本案例中可引用；真實業務須重新確認，不能直接套用。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>補充編號</th>
+<th>問題與回答</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C01</td>
+<td>處理結果空白能否送出？不能。提示補填，維持處理中。</td>
+</tr>
+<tr>
+<td>C02</td>
+<td>提單人說仍有問題，誰接手？回原承辦繼續處理。提單人須補充仍有問題的描述；沒有描述時提示補填，維持待確認。</td>
+</tr>
+<tr>
+<td>C03</td>
+<td>退回會覆蓋上次結果嗎？不會。保留各次處理結果及提單人的確認／退回回覆；紀錄操作角色、時間與前後狀態。保存年限與歷程查看細節仍未定。</td>
+</tr>
+<tr>
+<td>C04</td>
+<td>沒人指派或確認，是否自動往下走？不會。待指派、處理中、待確認都維持原狀，直到有符合權責的操作。逾期處理方式仍未定。</td>
+</tr>
+<tr>
+<td>C05</td>
+<td>權責如何分？提單人限自己的單，可以提單、在待指派時取消、在待確認時確認或退回。承辦限被指派單，可以在處理中送出結果。管理者看全部並在待指派時指定承辦，本例未授予代提單人確認結案權限。未授權操作不顯示明細、不改狀態。</td>
+</tr>
+<tr>
+<td>C06</td>
+<td>取消和結案後能重開嗎？本次不提供重開或轉派。已取消與已結案保留查詢；追加需求列待確認，不能刪掉單據當成取消。</td>
+</tr>
+</tbody></table></div>
+<h3>仍未回答的問題</h3>
+<p>實際管理者與角色取得方式、照片限制與上傳失敗處理、保存期限與歷程可見範圍、通知、逾期處理、之後是否追加轉派或重開、正式驗收角色、優先順序與導入日期，均未定。</p>
+<p>主流程可以依上述虛構條件練習。附件與其他未定功能只能列問題及影響，不能宣稱已完成完整規格或可正式導入。</p>
+<h2 id="s04">S04 練習資料與模擬現象</h2>
+<p>以下都可用文字走讀，不需要實際報修系統。代號 A、B、H、M 是教學角色，沒有帳號或真實身分。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>代號</th>
+<th>角色</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>原提單人。</td>
+</tr>
+<tr>
+<td>B</td>
+<td>另一位同仁，既非原提單人，也未被指派。</td>
+</tr>
+<tr>
+<td>H</td>
+<td>被指派的原承辦。</td>
+</tr>
+<tr>
+<td>M</td>
+<td>虛構管理者；沒有設定真實管理者名單。</td>
+</tr>
+</tbody></table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>資料編號</th>
+<th>虛構資料或前提</th>
+<th>操作或現象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>T01</td>
+<td>A 填教室 A201、投影機；問題描述空白。</td>
+<td>送出後顯示「請填寫問題描述」；地點與設備仍在，未成立單。</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>A 填教室 A201、投影機、開機後無畫面；無照片。</td>
+<td>送出；M 指派 H；H 填「更換訊號線後可正常顯示」並送出；A 確認正常。</td>
+</tr>
+<tr>
+<td>T03</td>
+<td>T02 已走到待確認。</td>
+<td>A 填「使用十分鐘後又沒有畫面」並回覆仍有問題。</td>
+</tr>
+<tr>
+<td>T04</td>
+<td>A 的單已指派 H，狀態處理中。</td>
+<td>A 嘗試取消。</td>
+</tr>
+<tr>
+<td>T05</td>
+<td>A 的單待指派。</td>
+<td>A 取消；另一組保留原單，等待 M 指派，觀察等待不等於取消。</td>
+</tr>
+<tr>
+<td>T06</td>
+<td>A 的單處理中，H 尚未填處理結果。</td>
+<td>H 嘗試送出結果。</td>
+</tr>
+<tr>
+<td>T07</td>
+<td>A 的單待確認，沒有新的確認或退回操作。</td>
+<td>觀察狀態；再嘗試以空白描述退回。</td>
+</tr>
+<tr>
+<td>T08</td>
+<td>B 沒有這張單的查看或操作權限。</td>
+<td>B 嘗試看明細或改狀態。</td>
+</tr>
+<tr>
+<td>T09</td>
+<td>A 三項必填皆有內容，未附照片。</td>
+<td>按送出，出現「暫時無法完成，請稍後再試」，沒有成立單。這是排查用模擬現象，原因未知。</td>
+</tr>
+</tbody></table></div>
+<p>T09 沒有提供伺服器、資料庫或網路證據。可以記錄現象與轉交資料，不能寫成「已證實資料庫故障」。本案例不操作正式系統，也不測試真實權限。</p>
+<h2 id="section-5">在文件中如何引用</h2>
+<p>來源欄可寫「S02 F02」或「S03 C02」。同一句涵蓋不同依據時，都列出來。AI 自行提出的改善寫「AI 建議，待業務確認」，並放進待確認清單。</p>
+<p>本案例狀態使用：待指派、處理中、待確認、已結案、已取消。表單尚未成立時沒有報修狀態。別把「填寫中」自行新增成已成立單的狀態。</p>
+<div class="footer">本網頁由 Markdown 原稿產生，無需安裝工具即可閱讀。案例與練習資料全為虛構；AI 協助整理，業務規則由人確認。</div></main></div><div id="copy-status" role="status" aria-live="polite"></div><script>
+const statusBox=document.getElementById('copy-status');let statusTimer;
+function announce(m){clearTimeout(statusTimer);statusBox.textContent=m;statusTimer=setTimeout(()=>{statusBox.textContent='';},6500);}
+document.addEventListener('click',async(e)=>{const b=e.target.closest('button[data-copy]');if(!b)return;const code=document.getElementById(b.dataset.copy);const text=code.textContent.replace(/\n$/,'');let ok=false;
+if(navigator.clipboard&&navigator.clipboard.writeText){try{await navigator.clipboard.writeText(text);ok=true;}catch{}}
+if(!ok){const a=document.createElement('textarea');a.value=text;a.setAttribute('readonly','');a.style.position='fixed';a.style.left='-9999px';document.body.append(a);a.select();try{ok=document.execCommand('copy');}catch{}a.remove();}
+if(ok){announce('已複製。切到 AI 或 MarkText，按 Ctrl+V 貼上，確認內容後再送出。');}else{const r=document.createRange();r.selectNodeContents(code);const s=window.getSelection();s.removeAllRanges();s.addRange(r);announce('瀏覽器無法自動複製，已選取全文。請按 Ctrl+C，再貼上。');}});
+const panels=[...document.querySelectorAll('.tab-panel')],tabLinks=[...document.querySelectorAll('.tabbar a')];
+function showTab(){if(!panels.length)return;const h=decodeURIComponent(location.hash.slice(1));const t=h?document.getElementById(h):null;const p=(t&&t.closest('.tab-panel'))||panels[0];panels.forEach(x=>{x.hidden=x!==p;});tabLinks.forEach(a=>{a.setAttribute('aria-current',a.dataset.tab===p.id?'true':'false');});if(t&&t!==p){requestAnimationFrame(()=>t.scrollIntoView());}else{window.scrollTo(0,0);}}
+window.addEventListener('hashchange',showTab);showTab();window.addEventListener('load',()=>{if(location.hash)showTab();});
+window.addEventListener('beforeprint',()=>panels.forEach(x=>{x.hidden=false;}));window.addEventListener('afterprint',showTab);
+const search=document.getElementById('chapter-search');if(search)search.addEventListener('input',()=>{const k=search.value.trim().toLocaleLowerCase();document.querySelectorAll('.sidebar a[data-topic]').forEach(a=>{a.hidden=!a.dataset.topic.toLocaleLowerCase().includes(k);});});
+document.getElementById('print-guide').addEventListener('click',()=>window.print());
+let opened=[];window.addEventListener('beforeprint',()=>{opened=[...document.querySelectorAll('details')].filter(d=>!d.open);opened.forEach(d=>{d.open=true;});});window.addEventListener('afterprint',()=>{opened.forEach(d=>{d.open=false;});opened=[];});
+</script></body></html>
