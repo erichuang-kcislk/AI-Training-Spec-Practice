@@ -70,26 +70,25 @@ html:has(#u4:not([hidden])) { scroll-behavior: auto; scroll-padding-top: var(--g
 <p>前兩個單元用虛構的設備報修看懂完整規格的八節，練習把粗略的句子寫清楚。單元三起換成你選的題目。讓 AI 用 Grill me 訪談，先交付八節 Markdown 草稿，再用回答更新，畫出流程圖，再整合成一份能交給別人實作的規格書。課後再用初階班的六欄 Prompt，把規格交給 AI 開發。</p>
 <p>好規格只有一個標準：<strong>沒參加討論的人只看文件，就能做對、能驗收。</strong></p>
 <blockquote>
-<p>上課只需要本講義、<code>03_我的課堂紀錄.txt</code>，以及 <code>02_練習資料</code> 裡的檔案。課後用的 Prompt 套件與完整範例，另外放在課後案例包。</p>
+<p>上課只需要一個網站連結：本講義、<a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html">課堂練習頁</a>、要下載的 Excel 公版與課堂紀錄都在網站上。課後用的 Prompt 套件與完整範例，也在網站的<a href="#after-class">課後案例包</a>。</p>
 </blockquote>
 <p><strong>你會帶走</strong>一份自己的 <code>我的需求規格.md</code>，裡面有八節內容、流程圖原稿、可操作的驗收案例，以及還需要找人確認的問題。課後用六欄 Prompt 把同一份文件附給 AI 開發，或交給工程師。</p>
 <p>設備報修案例全為虛構；自己的系統只放虛構或去識別的內容。當堂完成的是草稿；真實需求要由業務確認規則，工程師確認可行性與開發範圍。</p>
 <p><a id="prepare"></a></p>
 <h2 id="section-1">上課前先準備</h2>
 <ol>
-<li>下載學員實作包後，先在 ZIP 檔上按右鍵選「全部解壓縮」，再從解壓縮後的資料夾開啟「01_學員講義與實作指南.html」。直接在 ZIP 裡開啟，練習資料的連結會失效。也可以直接開<a href="https://erichuang-kcislk.github.io/AI-Training-Spec-Practice/" target="_blank" rel="noopener noreferrer">線上講義</a>閱讀與複製指令；要存檔的範本、Excel 與課堂紀錄，仍要用實作包裡的檔案。</li>
+<li>打開<a href="https://erichuang-kcislk.github.io/AI-Training-Spec-Practice/" target="_blank" rel="noopener noreferrer">課堂網站</a>，上課都從這裡開始，不用下載整包檔案。要存到自己電腦的只有 Excel 公版與課堂紀錄，課堂練習頁上方都有下載按鈕。</li>
 <li><strong>想好一個你想做的系統</strong>：如果今天要做一個系統，你想做什麼？寫在課堂紀錄的「課前」：一句話說明、現在怎麼做（或還沒有做法）、誰會用。單元三起整堂課都用它；想不出來也沒關係，可以用設備報修範例。</li>
 <li>可先開啟 <a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/02_%E8%A6%8F%E6%A0%BC%E7%AF%84%E6%9C%AC.html">02_規格範本.md</a> 看章節。單元三會生成 <code>我的規格草稿.md</code>，後續都改這一份。在檔案總管打開「副檔名」顯示，避免存成 <code>.md.txt</code>。</li>
-<li>把 <a href="03_%E6%88%91%E7%9A%84%E8%AA%B2%E5%A0%82%E7%B4%80%E9%8C%84.txt">03_我的課堂紀錄.txt</a> 另存自己的檔案，用記事本填寫並按 <code>Ctrl+S</code>；瀏覽器裡的 TXT 預覽不能直接編輯。</li>
-<li>安裝 MarkText 0.19.1：安裝檔由講師另外提供（約 150 MB）。完整解壓到自己的資料夾，再執行 <code>marktext.exe</code>；不要從 ZIP 預覽直接執行。</li>
+<li>下載 <a href="03_%E6%88%91%E7%9A%84%E8%AA%B2%E5%A0%82%E7%B4%80%E9%8C%84.txt">03_我的課堂紀錄.txt</a>，存到自己的資料夾，用記事本填寫並按 <code>Ctrl+S</code>；瀏覽器裡的 TXT 預覽不能直接編輯。</li>
+<li>安裝 MarkText 0.19.1：<a href="https://github.com/marktext/marktext/releases/download/v0.19.1/marktext-win-x64-0.19.1.zip" target="_blank" rel="noopener noreferrer">下載 Windows 版（約 150 MB）</a>。下載後在 ZIP 檔上按右鍵選「全部解壓縮」，再執行資料夾裡的 <code>marktext.exe</code>；不要從 ZIP 預覽直接執行。用 Mac 的人到<a href="https://github.com/marktext/marktext/releases/tag/v0.19.1" target="_blank" rel="noopener noreferrer">官方下載頁</a>選 mac 版。</li>
 <li><strong>先裝好 GrillMe</strong>：確認 ChatGPT 帳號能送出文字，照<a href="#grill">單元三的安裝步驟</a>先裝好 GrillMe 外掛；看不到「外掛程式」也沒關係，課堂直接貼指令。再確認 Excel 能開 <a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/04_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_Excel%E6%B5%81%E7%A8%8B%E8%A1%A8.xlsx">04_設備報修_Excel流程表.xlsx</a>、MarkText 能開範本。</li>
 <li>第一次用 Markdown 的人，先做<a href="#markdown-warmup">附錄 B 的暖身練習</a>。</li>
 <li>只用課堂提供的虛構資料。不要貼真實學生或家長資料、人事紀錄、密碼或機密文件。</li>
 </ol>
-<p><a href="https://erichuang-kcislk.github.io/AI-Training-Spec-Practice/%E8%A6%8F%E6%A0%BC%E6%96%87%E4%BB%B6%E7%8F%AD_%E5%AD%B8%E5%93%A1%E5%AF%A6%E4%BD%9C%E5%8C%85.zip" target="_blank" rel="noopener noreferrer">下載學員實作包 ZIP</a>。解壓後可以離線操作課堂網頁，並取得 Excel 與 Markdown 範本。</p>
 <p><strong>課堂練習頁</strong>：七個單元要動手的步驟、指令、勾選題與答案，都整理在<a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html">課堂練習頁</a>，用上方的分頁切換單元。上課時先跟著講師，需要動手時再開。</p>
 <p>AI 能讀附件就附檔，不能讀就直接貼內容；本講義裡的原始資料與範本都可以展開後按「複製此段」。換新對話時，要重新提供來源與目前草稿，新對話不知道你之前做了什麼。</p>
-<h3>02_練習資料裡有什麼</h3>
+<h3>網站上有什麼</h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -98,8 +97,8 @@ html:has(#u4:not([hidden])) { scroll-behavior: auto; scroll-padding-top: var(--g
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html">00_課堂練習</a></td>
-<td>七個單元的練習都在這一頁，用分頁切換。</td>
+<td><a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html">課堂練習頁</a></td>
+<td>七個單元的練習都在這一頁，用分頁切換。上課主要開這一頁。</td>
 </tr>
 <tr>
 <td><a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/01_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_%E5%8E%9F%E5%A7%8B%E8%B3%87%E6%96%99.html">01_設備報修_原始資料</a></td>
@@ -110,24 +109,16 @@ html:has(#u4:not([hidden])) { scroll-behavior: auto; scroll-padding-top: var(--g
 <td>供查閱的八節規格範本；單元三的第一次指令已內含章節與交件要求。</td>
 </tr>
 <tr>
-<td><a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html#u1">03_一句話規格_找毛病</a></td>
-<td>單元一練習的原稿；課堂練習頁的單元一分頁是同一份。</td>
-</tr>
-<tr>
 <td><a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/04_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_Excel%E6%B5%81%E7%A8%8B%E8%A1%A8.xlsx">04_設備報修_Excel流程表.xlsx</a></td>
-<td>單元五排流程。</td>
+<td>單元五排流程，下載到自己電腦用。</td>
 </tr>
 <tr>
 <td><a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/05_Markdown%E6%9A%96%E8%BA%AB_%E7%B4%94%E6%96%87%E5%AD%97%E5%8E%9F%E7%A8%BF.md">05_Markdown暖身_純文字原稿.md</a></td>
 <td>課前自學。</td>
 </tr>
 <tr>
-<td><a href="02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html#u2">06_寫作六招_逐步改寫</a></td>
-<td>單元二練習的原稿；課堂練習頁的單元二分頁是同一份。</td>
-</tr>
-<tr>
-<td><code>圖片</code> 資料夾</td>
-<td>流程圖符號、改錯題與預備圖，講義已內嵌。</td>
+<td><a href="#after-class">課後案例包</a></td>
+<td>課後延伸：Prompt 套件、示範完成品、改錯與變更練習、十三類文件範例。</td>
 </tr>
 </tbody></table></div>
 <p><a id="course-direction"></a></p>
@@ -1816,7 +1807,7 @@ T09 沒有提供伺服器、資料庫或網路證據。可以記錄現象與轉�
 <p><strong>完成檢查</strong>：暖身副本有主標題、章節、三項清單、三欄表格及原有三筆資料；保存重開後仍可閱讀。</p>
 <p><a id="after-class"></a></p>
 <h2 id="section-14">附錄 C：課後怎麼繼續</h2>
-<p>課後案例包在課堂結束時提供，解壓到和學員實作包同一層的資料夾，連結才開得到。</p>
+<p>課後案例包也在網站上，直接點連結開啟。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -1825,23 +1816,23 @@ T09 沒有提供伺服器、資料庫或網路證據。可以記錄現象與轉�
 </tr>
 </thead>
 <tbody><tr>
-<td><code>01_規格生成Prompt套件.html</code></td>
+<td><a href="%E8%AA%B2%E5%BE%8C%E6%A1%88%E4%BE%8B%E5%8C%85/01_%E8%A6%8F%E6%A0%BC%E7%94%9F%E6%88%90Prompt%E5%A5%97%E4%BB%B6.html">規格生成 Prompt 套件</a></td>
 <td>用自己的業務從頭做到交付：規則卡、指令 1～9、快速版。</td>
 </tr>
 <tr>
-<td><code>02_設備報修_示範規格.html</code></td>
+<td><a href="%E8%AA%B2%E5%BE%8C%E6%A1%88%E4%BE%8B%E5%8C%85/02_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_%E7%A4%BA%E7%AF%84%E8%A6%8F%E6%A0%BC.html">設備報修示範規格</a></td>
 <td>今天案例的完成品，對照自己的草稿。</td>
 </tr>
 <tr>
-<td><code>03_改錯與變更練習.html</code></td>
+<td><a href="%E8%AA%B2%E5%BE%8C%E6%A1%88%E4%BE%8B%E5%8C%85/03_%E6%94%B9%E9%8C%AF%E8%88%87%E8%AE%8A%E6%9B%B4%E7%B7%B4%E7%BF%92.html">改錯與變更練習</a></td>
 <td>練改錯與需求變更。</td>
 </tr>
 <tr>
-<td><code>04_常見文件完整範例.html</code></td>
+<td><a href="%E8%AA%B2%E5%BE%8C%E6%A1%88%E4%BE%8B%E5%8C%85/04_%E5%B8%B8%E8%A6%8B%E6%96%87%E4%BB%B6%E5%AE%8C%E6%95%B4%E7%AF%84%E4%BE%8B.html">常見文件完整範例</a></td>
 <td>BRD、功能規格、流程與狀態、驗收等十三類範例。</td>
 </tr>
 <tr>
-<td><code>05_drawio延伸練習.html</code></td>
+<td><a href="%E8%AA%B2%E5%BE%8C%E6%A1%88%E4%BE%8B%E5%8C%85/05_drawio%E5%BB%B6%E4%BC%B8%E7%B7%B4%E7%BF%92.html">draw.io 延伸練習</a></td>
 <td>draw.io 起稿檔，課後接著畫完整流程。</td>
 </tr>
 </tbody></table></div>

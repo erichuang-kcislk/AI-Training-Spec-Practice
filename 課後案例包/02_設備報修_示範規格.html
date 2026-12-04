@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>設備報修需求規格｜示範完成品</title><style>
+:root{color-scheme:light;--ink:#242238;--muted:#5d5a72;--accent:#6250A3;--navy:#2f2a52;--line:#e0dcec;--paper:#fff;--wash:#f4f3f9;--soft:#efecf8}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--wash);color:var(--ink);font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;font-size:18px;line-height:1.85}
+.topbar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:13px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:16px;font-weight:700;letter-spacing:.03em}.topbar a{color:#fff}.topbar button{background:#fff;color:var(--navy);border:0}.top-links{display:flex;align-items:center;gap:15px;font-size:14px;flex-wrap:wrap}
+.layout{max-width:1440px;margin:30px auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;padding:0 24px}.sidebar{position:sticky;top:92px;align-self:start;max-height:calc(100vh - 112px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.sidebar strong{display:block;font-size:15px;color:var(--muted);margin:0 8px 8px}.sidebar a{display:block;padding:8px 10px;font-size:15px;line-height:1.55;text-decoration:none;border-radius:8px}.sidebar a:hover,.sidebar a:focus-visible{background:var(--soft)}.sidebar a[hidden]{display:none}.sidebar label{display:block;font-size:14px;margin:0 8px 6px}.sidebar input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;margin-bottom:10px}input:focus-visible{outline:3px solid #f1ac38;outline-offset:2px}.nav-help{font-size:13px;color:var(--muted);margin:0 8px 10px}
+main{min-width:0;background:var(--paper);padding:40px 48px;border:1px solid var(--line);border-radius:20px}h1{font-size:34px;line-height:1.4;margin:0 0 20px}h2{font-size:27px;line-height:1.5;margin:54px 0 20px;border-top:2px solid var(--line);padding-top:28px}h3{font-size:21px;line-height:1.6;margin:30px 0 12px;color:var(--navy)}h4{font-size:19px;margin:24px 0 10px}p{margin:12px 0 20px}a{color:#5140a0;overflow-wrap:anywhere;text-underline-offset:3px}strong{font-weight:750}li{margin:5px 0}ul,ol{padding-left:1.7em}blockquote{border-left:5px solid var(--accent);padding:8px 22px;margin:20px 0;background:var(--soft);border-radius:0 10px 10px 0}blockquote p{margin:8px 0}
+.table-wrap{max-width:100%;overflow:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.7}th,td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}th{background:var(--soft);font-weight:750}tbody tr:nth-child(even){background:#fbfafd}img{max-width:100%;height:auto;display:block;margin:20px auto;border-radius:12px;border:1px solid var(--line);background:#fff}code{font-family:inherit;background:#efedf6;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+.code-card{border:1px solid #cdc5e6;border-radius:12px;background:#faf9fd;margin:20px 0;overflow:hidden}.code-tools{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px;background:var(--soft);font-size:14px;font-weight:650}.code-card pre{margin:0;padding:20px 22px;overflow:auto;max-height:580px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:17px;line-height:1.9}.code-card pre code{background:transparent;padding:0;border-radius:0;font-family:inherit}
+button{font-family:inherit;font-size:15px;font-weight:700;padding:9px 16px;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;min-height:42px}button:hover{filter:brightness(.95)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f1ac38;outline-offset:3px}
+details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0;background:#fcfbfe}details summary{cursor:pointer;font-weight:700;color:var(--navy)}.source-card{border-color:#cdc5e6}.button-link{display:inline-block;background:var(--accent);color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:700}.button-link:hover{filter:brightness(.95)}.excel-card{border:1px solid #cdc5e6;border-radius:14px;padding:18px 22px;margin:20px 0;background:#fcfbfe}.excel-note{font-size:16px;color:var(--muted)}.excel-table th,.excel-table td{min-width:120px;font-size:15px}.excel-table td{height:56px}.page-note{border:1px solid #d6cfee;background:#f6f3fd;border-radius:12px;padding:15px 20px;font-size:16px}.footer{font-size:14px;color:var(--muted);margin-top:40px;border-top:1px solid var(--line);padding-top:18px}#copy-status{position:fixed;bottom:20px;right:20px;z-index:10;background:var(--navy);color:#fff;max-width:min(440px,90vw);padding:12px 18px;border-radius:10px;box-shadow:0 6px 20px #2f2a5226}#copy-status:empty{display:none}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;height:calc(100vh - 110px);min-height:480px;margin:24px 0;scroll-margin-top:90px}.split-pane{height:100%;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:14px;padding:4px 20px 18px;background:#fff}.split-spec{background:#fcfbfe}.split-pane h2{margin-top:14px;padding-top:0;border-top:0}.split-pane table{min-width:0;font-size:15px}.split-pane th,.split-pane td{padding:8px 10px}
+.answer-card{border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:12px;padding:12px 18px 4px;margin:16px 0;background:#fff;break-inside:avoid}.answer-card>p:first-child{margin:4px 0}.answer-q{margin:4px 0 10px;font-size:17px}.answer-card .table-wrap{margin:8px 0 12px}.answer-card table{min-width:0!important;font-size:16px}.answer-card thead{display:none}.answer-card td:first-child{width:7.5em;font-weight:700;color:var(--navy);white-space:nowrap;background:var(--soft)}.answer-card tbody tr:first-child td:last-child{font-weight:700;color:#1d6b46}.answer-card tbody tr:nth-child(even){background:transparent}
+.sticky-head{position:sticky;top:0;z-index:5}.sticky-head .topbar{position:static}.tabbar{display:flex;gap:8px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line);padding:9px 24px;box-shadow:0 2px 8px #2f2a5212}.tabbar a{flex:none;padding:7px 15px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:700;color:var(--navy);background:var(--soft);white-space:nowrap}.tabbar a:hover{filter:brightness(.96)}.tabbar a[aria-current="true"]{background:var(--accent);color:#fff}
+.builder{border:1px solid #cdc5e6;border-radius:14px;padding:18px 22px;background:#fcfbfe;margin:18px 0;display:grid;gap:14px}.builder label{display:grid;gap:5px;font-weight:700;font-size:16px;color:var(--navy)}.builder label[hidden]{display:none}.builder input[type=text],.builder textarea,.builder input[type=number]{font:inherit;font-weight:400;font-size:16px;line-height:1.6;padding:8px 11px;border:1px solid #cdc5e6;border-radius:8px;color:var(--ink);background:#fff;width:100%}.builder textarea{resize:vertical}.builder input[type=number]{width:5.5em}.builder fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}.builder legend{font-weight:700;color:var(--navy);margin-bottom:6px;font-size:16px}.builder fieldset label{display:flex;gap:10px;align-items:center;font-weight:400;color:var(--ink)}.builder-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.builder-row label{display:flex;align-items:center;gap:8px;font-weight:700}.builder .ghost{background:#fff;color:var(--accent)}.builder-note{font-size:14px;color:var(--muted);margin:0}
+html:has(.tabbar){scroll-padding-top:var(--grill-head-offset,136px)}.layout.single{grid-template-columns:minmax(0,1fr)}.tabs-page .split{height:calc(100vh - 150px);scroll-margin-top:130px}.tab-panel>h2:first-child{margin-top:6px;border-top:0;padding-top:0}.tab-panel[hidden]{display:none}.tab-next{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);text-align:right;font-weight:700}
+@media(max-width:1180px){.layout:has(.split){grid-template-columns:minmax(0,1fr)}.layout:has(.split) .sidebar{display:none}}
+@media(max-width:980px){.split{grid-template-columns:1fr;height:auto;min-height:0}.split-pane{height:auto;overflow:visible}.layout{grid-template-columns:1fr;margin:20px auto;padding:0 14px}.sidebar{position:static;max-height:250px}.sidebar a{display:inline-block;margin:2px}main{padding:26px 22px}h1{font-size:28px}h2{font-size:24px}.topbar{padding:12px 16px;flex-wrap:wrap}.brand{font-size:14px}body{font-size:17px}table{min-width:560px}}
+@media print{@page{size:A4;margin:16mm}body{background:#fff;font-size:10.5pt;line-height:1.65}.topbar,.sidebar,.code-tools,#copy-status{display:none!important}.layout{display:block;margin:0;padding:0;max-width:none}main{padding:0;border:0;border-radius:0}h1{font-size:22pt}h2{font-size:16pt;margin-top:22pt;padding-top:12pt;break-after:avoid}h3,h4{font-size:12pt;break-after:avoid}.code-card{break-inside:avoid}.code-card pre{max-height:none;overflow:visible;font-size:10pt;line-height:1.6;padding:10pt}.table-wrap{overflow:visible}table{min-width:0;font-size:9pt;line-height:1.5}tr{break-inside:avoid}th,td{padding:6pt}a{color:inherit}img{max-height:160mm;object-fit:contain;break-inside:avoid}details{padding:8pt}.tabbar{display:none}.tab-panel[hidden]{display:block!important}.tab-panel+.tab-panel{break-before:page}.tab-next{display:none}.split{display:block;height:auto}.split-pane{height:auto;overflow:visible;border:0;padding:0}}
+</style></head><body><header class="topbar"><div class="brand">林口康橋國際學校｜規格文件班</div><div class="top-links"><a href="../01_%E5%AD%B8%E5%93%A1%E8%AC%9B%E7%BE%A9%E8%88%87%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97.html">學員講義</a><a href="../02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/01_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_%E5%8E%9F%E5%A7%8B%E8%B3%87%E6%96%99.html">原始資料</a><a href="../01_%E5%AD%B8%E5%93%A1%E8%AC%9B%E7%BE%A9%E8%88%87%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97.html#checklist">檢核表</a><button type="button" id="print-guide">列印／存成 PDF</button></div></header><div class="layout"><nav class="sidebar" aria-label="章節"><strong>選一個章節閱讀</strong><label for="chapter-search">篩選章節標題</label><input id="chapter-search" type="search" placeholder="例如：流程圖、驗收" autocomplete="off"><p class="nav-help">搜尋全文請按 Ctrl+F</p><a href="#section-1" data-topic="1 背景、目的與範圍">1 背景、目的與範圍</a><a href="#section-2" data-topic="2 角色與權限">2 角色與權限</a><a href="#section-3" data-topic="3 資料欄位與輸出">3 資料欄位與輸出</a><a href="#section-4" data-topic="4 流程與狀態">4 流程與狀態</a><a href="#section-5" data-topic="5 業務規則與例外">5 業務規則與例外</a><a href="#section-6" data-topic="6 依賴與使用限制">6 依賴與使用限制</a><a href="#section-7" data-topic="7 驗收條件與案例">7 驗收條件與案例</a><a href="#section-8" data-topic="8 待確認與版本">8 待確認與版本</a></nav><main id="main"><div class="page-note">示範完成品：課堂由講師投影，課後放進課後案例包。由同名 Markdown 產生。</div><h1>設備報修需求規格｜示範完成品</h1>
+<blockquote>
+<p>虛構教學案例。這份是講師的完成品，用來示範一份規格怎麼寫：單元一投影導覽，單元四、五、六核對答案，課後放進課後案例包。事實只來自<a href="../02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/01_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_%E5%8E%9F%E5%A7%8B%E8%B3%87%E6%96%99.html">原始資料</a> S01～S04，S03 是教材設定的補充回答，不代表學校現行制度。課堂至少完成 AC01～AC03。學員的規則編號或句子可以和本答案不同；只要來源、條件與結果一致就算對。教學說明只放在這一段，下面的正文就是交出去的樣子。</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一段話摘要</td>
+<td>讓同仁線上報修教室設備。提單人填地點、設備、問題描述就成立報修單；管理者指定承辦；承辦回報處理結果；提單人確認修好才結案，沒修好就退回原承辦。本次不含採購、付款與通知串接。</td>
+</tr>
+<tr>
+<td>文件狀態</td>
+<td>草稿（業務代表已說明，尚未正式確認）。</td>
+</tr>
+<tr>
+<td>所屬單位</td>
+<td>設備業務單位（虛構）。</td>
+</tr>
+<tr>
+<td>業務確認角色</td>
+<td>設備業務代表（課堂由講師扮演）。真實權責人待確認。</td>
+</tr>
+<tr>
+<td>資訊單位窗口</td>
+<td>待討論。</td>
+</tr>
+<tr>
+<td>最需要先回答的問題</td>
+<td>Q01 管理者與承辦名單從哪裡來、Q02 照片限制、Q03 資料保存多久。</td>
+</tr>
+<tr>
+<td>更新日期</td>
+<td>2026-11-30</td>
+</tr>
+</tbody></table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>來源編號</th>
+<th>名稱</th>
+<th>可確認的內容</th>
+<th>限制或尚未確認</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S01</td>
+<td>現況訪談</td>
+<td>目前用訊息報修，紀錄分散。</td>
+<td>沒有提供現行系統、正式表單或名單。</td>
+</tr>
+<tr>
+<td>S02 F01～F09</td>
+<td>希望改善的流程</td>
+<td>必填、指定承辦、確認、權限、取消與範圍。</td>
+<td>照片限制、保存期限、實際管理者、通知未定（F09）。</td>
+</tr>
+<tr>
+<td>S03 C01～C06</td>
+<td>追問後的補充回答</td>
+<td>空白結果、退回、處理紀錄、等待、權責、重開與轉派。</td>
+<td>逾期處理、處理紀錄的查看細節未定。</td>
+</tr>
+<tr>
+<td>S04 T01～T09</td>
+<td>驗收用的練習資料</td>
+<td>角色代號 A、B、H、M 與操作情境。</td>
+<td>沒有真實系統或帳號。</td>
+</tr>
+</tbody></table></div>
+<p><a id="part1"></a></p>
+<h2 id="section-1">1 背景、目的與範圍</h2>
+<h3>1.1 現況與問題</h3>
+<p>同仁發現教室設備有問題時，用訊息找人協助。處理結果散在不同對話，提單人不知道有沒有人接手、處理到哪裡。（S01）</p>
+<p>來源沒有提供現行報修系統或正式表單（S01）。1.2 之後寫的都是希望改善的做法，尚未實施。</p>
+<h3>1.2 目的</h3>
+<ul>
+<li>提單人送出報修後，查得到有沒有人接手、處理到哪裡。（S01）</li>
+<li>每張報修單都有一位負責的承辦。（S02 F03）</li>
+<li>修好了沒有，由提單人確認，不由承辦自己決定。（S02 F04、F05）</li>
+<li>處理經過都記在同一張報修單上，不再散在不同對話。（S01、S03 C03）</li>
+</ul>
+<p>要提供的功能見 1.3。</p>
+<h3>1.3 起點、終點與範圍</h3>
+<ul>
+<li><strong>起點</strong>：提單人送出報修單。</li>
+<li><strong>終點</strong>：「已結案」（提單人確認修好），或「已取消」（提單人在待指派時取消）。</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>本次包含</th>
+<th>本次不包含（依據）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>提出報修、指定承辦、回報處理結果、確認或退回、待指派時取消、依角色查詢進度、保留處理紀錄。</td>
+<td>採購、付款、串接真實通知服務（S02 F08）；重開、轉派（S03 C06）。</td>
+</tr>
+</tbody></table></div>
+<p>照片是選填項目，大小、格式、張數還沒決定；回答前先不做照片上傳（Q02）。</p>
+<p>優先順序與預計導入時間未定（Q06）。</p>
+<h3>1.4 本文件用詞</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用詞</th>
+<th>意思</th>
+<th>不要混用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>提單人</td>
+<td>提出這張報修單的同仁。</td>
+<td>申請人、使用者、報修人</td>
+</tr>
+<tr>
+<td>承辦</td>
+<td>管理者指定處理這張單的人。</td>
+<td>維修人員、處理人員</td>
+</tr>
+<tr>
+<td>管理者</td>
+<td>負責指定承辦的人；實際名單未定（Q01）。</td>
+<td>主管、管理員</td>
+</tr>
+<tr>
+<td>報修單</td>
+<td>三項必填齊全、成功送出的一筆報修。</td>
+<td>案件、工單</td>
+</tr>
+<tr>
+<td>狀態</td>
+<td>只有五個：待指派、處理中、待確認、已結案、已取消。</td>
+<td>待處理、已完成、結束</td>
+</tr>
+</tbody></table></div>
+<p><a id="roles"></a></p>
+<h2 id="section-2">2 角色與權限</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>角色</th>
+<th>看得到</th>
+<th>能做的事（在什麼狀態）</th>
+<th>不可以的事與結果</th>
+<th>來源</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>提單人</td>
+<td>自己的報修單。</td>
+<td>提出報修；「待指派」時取消；「待確認」時確認修好或退回。</td>
+<td>看別人的單：不顯示明細。「處理中」時取消：不允許，狀態不變。</td>
+<td>F06、F07、C05</td>
+</tr>
+<tr>
+<td>承辦</td>
+<td>指定給自己的報修單。</td>
+<td>「處理中」時送出處理結果。</td>
+<td>不能自己結案；不能處理沒指定給自己的單。</td>
+<td>F04、F06、C05</td>
+</tr>
+<tr>
+<td>管理者</td>
+<td>全部報修單。</td>
+<td>「待指派」時指定承辦。</td>
+<td>不能代提單人確認結案；不能任意改狀態。</td>
+<td>F03、F06、C05</td>
+</tr>
+</tbody></table></div>
+<p>任何人做沒有權限的操作：不顯示明細、不改狀態（R06）。</p>
+<p>管理者與承辦的名單從哪裡來、能不能代理或兼任，還沒決定（Q01）。</p>
+<p><a id="fields"></a></p>
+<h2 id="section-3">3 資料欄位與輸出</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>誰填</th>
+<th>必填</th>
+<th>格式或允許值</th>
+<th>何時可改</th>
+<th>漏填或不合法時</th>
+<th>來源</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>地點</td>
+<td>提單人</td>
+<td>是</td>
+<td>自由文字或選單未定（Q07）。</td>
+<td>送出前。</td>
+<td>提示「請填寫地點」，保留其他已填內容，不成立。</td>
+<td>F01、F02</td>
+</tr>
+<tr>
+<td>設備</td>
+<td>提單人</td>
+<td>是</td>
+<td>自由文字或選單未定（Q07）。</td>
+<td>送出前。</td>
+<td>提示「請填寫設備」，保留其他已填內容，不成立。</td>
+<td>F01、F02</td>
+</tr>
+<tr>
+<td>問題描述</td>
+<td>提單人</td>
+<td>是</td>
+<td>文字；字數限制未定（Q07）。</td>
+<td>送出前。</td>
+<td>提示「請填寫問題描述」，保留其他已填內容，不成立。</td>
+<td>F01、F02</td>
+</tr>
+<tr>
+<td>照片</td>
+<td>提單人</td>
+<td>否</td>
+<td>格式、大小、張數未定（Q02）。</td>
+<td>送出前。</td>
+<td>未定（Q02）。</td>
+<td>F01、F09</td>
+</tr>
+<tr>
+<td>承辦</td>
+<td>管理者</td>
+<td>指定時必選</td>
+<td>名單來源未定（Q01）。</td>
+<td>「待指派」時。</td>
+<td>沒選承辦就不算指定，狀態不變。</td>
+<td>F03</td>
+</tr>
+<tr>
+<td>處理結果</td>
+<td>承辦</td>
+<td>送出時必填</td>
+<td>文字；格式未定（Q07）。</td>
+<td>「處理中」時。</td>
+<td>空白：提示補填，留在「處理中」。</td>
+<td>C01</td>
+</tr>
+<tr>
+<td>確認結果</td>
+<td>提單人</td>
+<td>是</td>
+<td>修好了／仍有問題。</td>
+<td>「待確認」時。</td>
+<td>沒選就不送出，狀態不變。</td>
+<td>F05</td>
+</tr>
+<tr>
+<td>仍有問題的原因</td>
+<td>提單人</td>
+<td>選「仍有問題」時必填</td>
+<td>文字。</td>
+<td>「待確認」時。</td>
+<td>空白：提示補填，留在「待確認」。</td>
+<td>C02</td>
+</tr>
+<tr>
+<td>處理紀錄</td>
+<td>系統自動記錄</td>
+<td>—</td>
+<td>誰、何時、做了什麼、狀態從哪裡到哪裡、填了什麼內容。</td>
+<td>只新增，不覆蓋舊紀錄。</td>
+<td>—</td>
+<td>C03</td>
+</tr>
+</tbody></table></div>
+<p>查詢與輸出：依第 2 節的範圍顯示報修單與狀態（F06、C05）。查詢條件、列表欄位與匯出未定（Q08）；處理紀錄要保存多久、誰看得到完整紀錄未定（Q03）。畫面、按鈕文字與版面，由業務與工程師另外討論。</p>
+<p>會改變狀態的操作寫在第 5 節的規則，這裡不重複。</p>
+<p><a id="part4"></a></p>
+<h2 id="section-4">4 流程與狀態</h2>
+<p><a id="state"></a></p>
+<h3>4.1 狀態表</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>狀態</th>
+<th>在等誰</th>
+<th>可以做的事 → 下一個狀態</th>
+<th>不允許</th>
+<th>規則</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>（尚未成立）</td>
+<td>提單人</td>
+<td>送出且三項都有填 → 待指派；缺項 → 仍未成立。</td>
+<td>—</td>
+<td>R01</td>
+</tr>
+<tr>
+<td>待指派</td>
+<td>管理者或提單人</td>
+<td>管理者指定承辦 → 處理中；提單人取消 → 已取消。</td>
+<td>承辦送出結果。</td>
+<td>R02、R05</td>
+</tr>
+<tr>
+<td>處理中</td>
+<td>承辦</td>
+<td>承辦送出有填的結果 → 待確認。</td>
+<td>提單人取消；承辦自己結案。</td>
+<td>R03、R05</td>
+</tr>
+<tr>
+<td>待確認</td>
+<td>提單人</td>
+<td>修好了 → 已結案；仍有問題＋原因 → 處理中。</td>
+<td>管理者代確認；承辦再送結果。</td>
+<td>R04、R11</td>
+</tr>
+<tr>
+<td>已結案</td>
+<td>無（終點）</td>
+<td>依權限查詢。</td>
+<td>重開、轉派。</td>
+<td>R10</td>
+</tr>
+<tr>
+<td>已取消</td>
+<td>無（終點）</td>
+<td>依權限查詢。</td>
+<td>重開、轉派、刪除。</td>
+<td>R05、R10</td>
+</tr>
+</tbody></table></div>
+<p>每一個狀態都只等表上寫的人；沒有人操作就維持原狀，不自動指派、退回或結案（R07）。</p>
+<p><a id="flow"></a></p>
+<h3>4.2 流程圖</h3>
+<p><a href="%E6%B5%81%E7%A8%8B%E5%9C%96/%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_Mermaid%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B.mmd">Mermaid 原稿</a>｜<a href="%E6%B5%81%E7%A8%8B%E5%9C%96/%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_Mermaid%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B.svg">SVG 圖</a>｜<a href="%E6%B5%81%E7%A8%8B%E5%9C%96/%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_Mermaid%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B.png">PNG 圖</a></p>
+<div class="code-card"><div class="code-tools"><span>Mermaid 流程圖（含開頭與結尾，可直接貼進第 4.2 節）</span><button type="button" data-copy="copy-1" aria-label="複製Mermaid 流程圖（含開頭與結尾，可直接貼進第 4.2 節）">複製此段</button></div><pre id="copy-1" tabindex="0">```mermaid
+flowchart TD
+    Start([&quot;提單人發現設備問題&quot;]) --&gt; Fill[&quot;提單人：填地點、設備、問題描述並送出&quot;]
+    Fill --&gt; Check{&quot;三項必填都有填？&quot;}
+    Check --&gt;|&quot;否&quot;| Missing[&quot;系統：提示缺項，保留已填內容&quot;]
+    Missing --&gt; Fill
+    Check --&gt;|&quot;是&quot;| Wait[&quot;系統：成立報修單，狀態「待指派」&quot;]
+    Wait --&gt; Who{&quot;待指派時，誰先操作？&quot;}
+    Who --&gt;|&quot;提單人取消&quot;| CancelStep[&quot;提單人：取消報修單&quot;]
+    CancelStep --&gt; Cancel([&quot;已取消，報修單保留&quot;])
+    Who --&gt;|&quot;管理者指定承辦&quot;| Assign[&quot;管理者：指定承辦，狀態「處理中」&quot;]
+    Assign --&gt; Work[&quot;承辦：填處理結果並送出&quot;]
+    Work --&gt; HasResult{&quot;處理結果有填？&quot;}
+    HasResult --&gt;|&quot;否&quot;| NoResult[&quot;系統：提示補填處理結果&quot;]
+    NoResult --&gt; Work
+    HasResult --&gt;|&quot;是&quot;| ToConfirm[&quot;系統：狀態改為「待確認」&quot;]
+    ToConfirm --&gt; Fixed{&quot;提單人：修好了嗎？&quot;}
+    Fixed --&gt;|&quot;修好了&quot;| Closed([&quot;已結案&quot;])
+    Fixed --&gt;|&quot;仍有問題&quot;| Reason{&quot;有填仍有問題的原因？&quot;}
+    Reason --&gt;|&quot;否&quot;| NoReason[&quot;系統：提示補填原因&quot;]
+    NoReason --&gt; Fixed
+    Reason --&gt;|&quot;是&quot;| Back[&quot;系統：退回原承辦，狀態「處理中」&quot;]
+    Back --&gt; Work
+```</pre></div>
+<p>圖旁共通規則：每一步都受權限限制（R06）；沒有人操作時停在原狀態（R07）；每次送出、確認、退回都留下處理紀錄（R08）。這些規則不用在每個步驟重畫。</p>
+<p><a id="rules"></a></p>
+<h2 id="section-5">5 業務規則與例外</h2>
+<p>缺件、退回、取消這些例外，寫在對應規則的「不符合或不允許時」。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>編號</th>
+<th>條件</th>
+<th>誰、做什麼</th>
+<th>結果</th>
+<th>不符合或不允許時</th>
+<th>來源</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R01</td>
+<td>單還沒成立。</td>
+<td>提單人送出地點、設備、問題描述。</td>
+<td>成立報修單，狀態「待指派」。</td>
+<td>缺任一項：提示缺哪一項，保留已填內容，不成立；由提單人補填。</td>
+<td>F01、F02</td>
+</tr>
+<tr>
+<td>R02</td>
+<td>報修單「待指派」。</td>
+<td>管理者指定一位承辦。</td>
+<td>狀態改為「處理中」，承辦看得到這張單。</td>
+<td>沒選承辦：不算指定，狀態不變。系統不自動指派。</td>
+<td>F03、C04</td>
+</tr>
+<tr>
+<td>R03</td>
+<td>報修單「處理中」。</td>
+<td>被指定的承辦送出處理結果。</td>
+<td>狀態改為「待確認」。</td>
+<td>結果空白：提示補填，留在「處理中」；由承辦補填。</td>
+<td>F04、C01</td>
+</tr>
+<tr>
+<td>R04</td>
+<td>報修單「待確認」。</td>
+<td>提單人選修好了，或選仍有問題並填原因。</td>
+<td>修好了：「已結案」。仍有問題：回「處理中」，由原承辦繼續；前一次結果與這次原因都保留。</td>
+<td>沒選，或選仍有問題但原因空白：提示補填，留在「待確認」。</td>
+<td>F05、C02</td>
+</tr>
+<tr>
+<td>R05</td>
+<td>報修單「待指派」。</td>
+<td>提單人取消自己的報修單。</td>
+<td>狀態改為「已取消」，報修單保留、可查詢。</td>
+<td>其他狀態嘗試取消：不允許，狀態與紀錄不變。</td>
+<td>F07、C06</td>
+</tr>
+<tr>
+<td>R06</td>
+<td>任何狀態。</td>
+<td>提單人只看自己的單；承辦只看指定給自己的單；管理者看全部。</td>
+<td>顯示權限內的報修單與狀態。</td>
+<td>看或改沒有權限的單：不顯示明細、不改狀態。提示文字未定（Q08）。</td>
+<td>F06、C05</td>
+</tr>
+<tr>
+<td>R07</td>
+<td>報修單在待指派、處理中或待確認，沒有人操作。</td>
+<td>系統不自動改變狀態。</td>
+<td>維持原狀態，不自動指派、退回或結案。</td>
+<td>逾期怎麼處理未定（Q05）。</td>
+<td>C04</td>
+</tr>
+<tr>
+<td>R08</td>
+<td>每次送出結果、確認或退回。</td>
+<td>系統記錄誰、何時、做了什麼、前後狀態與填寫內容。</td>
+<td>新紀錄不覆蓋舊紀錄。</td>
+<td>保存期限與誰看得到未定（Q03）。</td>
+<td>C03</td>
+</tr>
+<tr>
+<td>R09</td>
+<td>提出報修時。</td>
+<td>提單人可以不附照片。</td>
+<td>沒有照片也能成立。</td>
+<td>照片限制未定（Q02）。</td>
+<td>F01、F09</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>報修單「已結案」或「已取消」。</td>
+<td>有權限的人查詢。</td>
+<td>仍查得到。</td>
+<td>嘗試重開或轉派：不允許，狀態不變。</td>
+<td>C06</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>報修單「待確認」。</td>
+<td>只有提單人能確認或退回（R04）。</td>
+<td>見 R04。</td>
+<td>管理者或承辦嘗試確認、退回或再送結果：不允許，留在「待確認」。</td>
+<td>C05</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-6">6 依賴與使用限制</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>目前知道什麼</th>
+<th>還不知道什麼</th>
+<th>影響</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>帳號與名單</td>
+<td>有提單人、承辦、管理者三種角色。</td>
+<td>名單來源、代理、兼任（Q01）。</td>
+<td>權限與指定承辦做不出正式版本。</td>
+</tr>
+<tr>
+<td>照片</td>
+<td>選填。</td>
+<td>格式、大小、張數、上傳失敗怎麼辦（Q02）。</td>
+<td>照片功能與驗收無法定案。</td>
+</tr>
+<tr>
+<td>處理紀錄</td>
+<td>每次操作都要保留。</td>
+<td>保存多久、誰看得到（Q03）。</td>
+<td>資料保存與查詢權限未定。</td>
+</tr>
+<tr>
+<td>通知</td>
+<td>本次不串真實通知（F08）。</td>
+<td>之後要不要加（Q04）。</td>
+<td>若要加，另定事件、對象與失敗處理。</td>
+</tr>
+<tr>
+<td>逾期、轉派、重開</td>
+<td>等待中不自動往下走（C04）；轉派、重開本次不提供（C06）。</td>
+<td>逾期怎麼處理；之後要不要加轉派、重開（Q05）。</td>
+<td>若要加，規則、流程圖與驗收都要重改。</td>
+</tr>
+<tr>
+<td>欄位格式、查詢與使用量</td>
+<td>欄位名稱已知。</td>
+<td>字數、選項、查詢條件、使用人數（Q07、Q08）。</td>
+<td>工程師不能自行訂格式或效能數字。</td>
+</tr>
+</tbody></table></div>
+<p>來源沒提到，不等於不需要；先列成問題，再由業務與工程師決定。</p>
+<p><a id="acceptance"></a></p>
+<h2 id="section-7">7 驗收條件與案例</h2>
+<p>確認方式：文件走讀（不是系統測試）。</p>
+<p>正式驗收角色：未定（Q06）。</p>
+<p>角色代號：A 提單人、B 另一位沒有權限的同仁、H 承辦、M 管理者（S04）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>編號</th>
+<th>前提</th>
+<th>操作</th>
+<th>看得到的結果</th>
+<th>規則</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AC01 正常</td>
+<td>A 填 A201、投影機、開機後無畫面，不附照片。</td>
+<td>送出；M 指定 H；H 填「更換訊號線後可正常顯示」送出；A 選修好了。</td>
+<td>狀態依序為待指派→處理中→待確認→已結案。H 送出時還沒結案。每一步都留下處理紀錄。</td>
+<td>R01～R04、R08、R09</td>
+</tr>
+<tr>
+<td>AC02 退回</td>
+<td>A 的單在「待確認」。</td>
+<td>A 選仍有問題，填「使用十分鐘後又沒有畫面」。</td>
+<td>回「處理中」，承辦仍是 H。上一次處理結果與這次原因都保留。</td>
+<td>R04、R08</td>
+</tr>
+<tr>
+<td>AC03 權限</td>
+<td>B 不是提單人，也不是承辦。</td>
+<td>B 打開 A 的報修單，或嘗試改狀態。</td>
+<td>不顯示明細，狀態不變。</td>
+<td>R06</td>
+</tr>
+<tr>
+<td>AC04 缺必填</td>
+<td>A 填了地點、設備，問題描述空白。</td>
+<td>送出。</td>
+<td>提示「請填寫問題描述」；地點與設備還在；沒有成立報修單。</td>
+<td>R01</td>
+</tr>
+<tr>
+<td>AC05 空白結果</td>
+<td>A 的單在「處理中」。</td>
+<td>H 處理結果空白就送出。</td>
+<td>提示補填，留在「處理中」。</td>
+<td>R03</td>
+</tr>
+<tr>
+<td>AC06 空白退回</td>
+<td>A 的單在「待確認」。</td>
+<td>A 選仍有問題，原因空白就送出。</td>
+<td>提示補填，留在「待確認」，沒有退回。</td>
+<td>R04</td>
+</tr>
+<tr>
+<td>AC07 取消</td>
+<td>A 的單在「待指派」。</td>
+<td>A 取消。</td>
+<td>狀態「已取消」，報修單還查得到，M 不能再指定承辦。</td>
+<td>R05、R10</td>
+</tr>
+<tr>
+<td>AC08 不能取消</td>
+<td>A 的單在「處理中」。</td>
+<td>A 嘗試取消。</td>
+<td>不允許，留在「處理中」，紀錄不變。</td>
+<td>R05</td>
+</tr>
+<tr>
+<td>AC09 沒人操作</td>
+<td>分別有一張單在待指派、處理中、待確認。</td>
+<td>沒有任何人操作。</td>
+<td>三張都維持原狀態，不會自動指派、退回或結案。</td>
+<td>R02、R07</td>
+</tr>
+<tr>
+<td>AC10 終點</td>
+<td>一張已結案、一張已取消。</td>
+<td>嘗試重開或轉派；再由有權限的人查詢。</td>
+<td>不能重開或轉派；有權限的人仍查得到。</td>
+<td>R06、R10</td>
+</tr>
+<tr>
+<td>AC11 管理者代確認</td>
+<td>A 的單在「待確認」。</td>
+<td>M 嘗試替 A 選修好了。</td>
+<td>不允許，留在「待確認」。</td>
+<td>R11</td>
+</tr>
+<tr>
+<td>AC12 承辦重複送出</td>
+<td>A 的單在「待確認」。</td>
+<td>H 再送一次處理結果。</td>
+<td>不允許，留在「待確認」，等 A 操作。</td>
+<td>R03、R11</td>
+</tr>
+<tr>
+<td>AC13 多次往返</td>
+<td>H 送出結果，A 退回，H 再送第二次，A 選修好了。</td>
+<td>檢查處理紀錄。</td>
+<td>兩次結果、一次退回原因、一次確認都有紀錄，各有誰、何時、前後狀態；誰看得到見 Q03。</td>
+<td>R03、R04、R08</td>
+</tr>
+</tbody></table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>規則</th>
+<th>對應驗收</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R01</td>
+<td>AC01、AC04</td>
+</tr>
+<tr>
+<td>R02</td>
+<td>AC01、AC09</td>
+</tr>
+<tr>
+<td>R03</td>
+<td>AC01、AC05、AC12、AC13</td>
+</tr>
+<tr>
+<td>R04</td>
+<td>AC01、AC02、AC06、AC13</td>
+</tr>
+<tr>
+<td>R05</td>
+<td>AC07、AC08</td>
+</tr>
+<tr>
+<td>R06</td>
+<td>AC03、AC10</td>
+</tr>
+<tr>
+<td>R07</td>
+<td>AC09</td>
+</tr>
+<tr>
+<td>R08</td>
+<td>AC01、AC02、AC13</td>
+</tr>
+<tr>
+<td>R09</td>
+<td>AC01</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>AC07、AC10</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>AC11、AC12</td>
+</tr>
+</tbody></table></div>
+<p><a id="open-questions"></a></p>
+<h2 id="section-8">8 待確認與版本</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>編號</th>
+<th>問題</th>
+<th>問誰</th>
+<th>影響哪裡</th>
+<th>未回答前怎麼做</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Q01</td>
+<td>管理者與承辦的名單從哪裡來？能代理或兼任嗎？</td>
+<td>設備業務、帳號管理、工程師</td>
+<td>R02、R06、R11、指定承辦、權限</td>
+<td>暫定：用測試帳號代表三種角色，不接正式名單。</td>
+</tr>
+<tr>
+<td>Q02</td>
+<td>照片的格式、大小、張數上限？上傳失敗怎麼辦？</td>
+<td>設備業務、工程師</td>
+<td>R09、照片欄位、驗收</td>
+<td>先不做照片上傳；不附照片也能成立報修單（R09）。</td>
+</tr>
+<tr>
+<td>Q03</td>
+<td>報修單與處理紀錄保存多久？誰看得到完整紀錄？</td>
+<td>設備業務、資料管理、工程師</td>
+<td>R06、R08、查詢</td>
+<td>暫定：紀錄全部保留，不提供刪除；處理紀錄的顯示先不做。</td>
+</tr>
+<tr>
+<td>Q04</td>
+<td>本次不串接通知（F08）。之後要不要加？哪些事件、通知誰？</td>
+<td>設備業務、工程師</td>
+<td>新功能、驗收</td>
+<td>不在本次範圍（S02 F08）。</td>
+</tr>
+<tr>
+<td>Q05</td>
+<td>等待太久（逾期）要怎麼處理？之後要不要加轉派、重開（本次不提供，C06）？</td>
+<td>設備業務、工程師</td>
+<td>R07、R10、流程圖、驗收</td>
+<td>逾期：先不做，停在原狀態（R07）。轉派、重開：不在本次範圍（S03 C06）。</td>
+</tr>
+<tr>
+<td>Q06</td>
+<td>誰正式驗收？優先順序與預計導入時間？</td>
+<td>業務負責人、數發中心</td>
+<td>範圍、驗收、排程</td>
+<td>暫定：先用第 7 節做文件走讀；正式驗收前要回答。</td>
+</tr>
+<tr>
+<td>Q07</td>
+<td>地點與設備用選單還是自由輸入？字數限制？成立後能改哪些內容？</td>
+<td>設備業務、工程師</td>
+<td>R01、R03、R04、欄位</td>
+<td>暫定：都用自由輸入文字，不檢查字數；成立後的修改先不做。</td>
+</tr>
+<tr>
+<td>Q08</td>
+<td>需要哪些列表、搜尋、匯出？錯誤訊息怎麼呈現？使用人數多少？</td>
+<td>設備業務、資料管理、工程師</td>
+<td>查詢、輸出、提示訊息</td>
+<td>搜尋、匯出：先不做。暫定：列表只列權限內的報修單與狀態，提示文字照本文件。</td>
+</tr>
+</tbody></table></div>
+<p>「未回答前怎麼做」只用三種寫法：「先不做」「暫定：……」「不在本次範圍」。接手的工程師或 AI 開發工具照這一欄做。「暫定」與「不在本次範圍」由業務決定後才寫，走讀時再和工程師確認；AI 的建議不算。</p>
+<p><strong>交付說明</strong>：本文件可交工程師評估，也可交給 AI 開發工具做原型；待確認的部分照上表「未回答前怎麼做」處理。Q01、Q02、Q03、Q06、Q07、Q08 回答前，不標成「可排入開發」。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>修改內容</th>
+<th>依據</th>
+<th>同步檢查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-10-28</td>
+<td>依兩小時課程整理八部分答案、流程圖、驗收與待確認。</td>
+<td>S01～S03</td>
+<td>文字、流程圖、驗收</td>
+</tr>
+<tr>
+<td>2026-11-30</td>
+<td>依七單元改版改寫成好讀的示範：加摘要與用詞表、狀態表、三段式驗收，流程圖改成標示角色；R07 拆出 R10、R11，逾期改列未定。</td>
+<td>教學規劃 2026-11-30 版</td>
+<td>全文、流程圖、B／D 備援、授課指南答案</td>
+</tr>
+<tr>
+<td>2026-12-01</td>
+<td>精簡結構：刪除操作表、文字流程與例外表，例外併入規則的「不符合或不允許時」；第 4 節改為 4.1 狀態表、4.2 流程圖。第 8 節的「開發影響」欄改為「未回答前怎麼做」，Q04 改為不在本次範圍。正文移除教學說明。</td>
+<td>2026-12-01 教材 Review</td>
+<td>範本、B／D 備援、講義、Prompt 套件、簡報</td>
+</tr>
+</tbody></table></div>
+<div class="footer">本網頁由 Markdown 原稿產生，無需安裝工具即可閱讀。案例與練習資料全為虛構；AI 協助整理，業務規則由人確認。</div></main></div><div id="copy-status" role="status" aria-live="polite"></div><script>
+const statusBox=document.getElementById('copy-status');let statusTimer;
+function announce(m){clearTimeout(statusTimer);statusBox.textContent=m;statusTimer=setTimeout(()=>{statusBox.textContent='';},6500);}
+document.addEventListener('click',async(e)=>{const b=e.target.closest('button[data-copy]');if(!b)return;const code=document.getElementById(b.dataset.copy);const text=code.textContent.replace(/\n$/,'');let ok=false;
+if(navigator.clipboard&&navigator.clipboard.writeText){try{await navigator.clipboard.writeText(text);ok=true;}catch{}}
+if(!ok){const a=document.createElement('textarea');a.value=text;a.setAttribute('readonly','');a.style.position='fixed';a.style.left='-9999px';document.body.append(a);a.select();try{ok=document.execCommand('copy');}catch{}a.remove();}
+if(ok){announce(b.dataset.copied || '已複製。切到 AI 或 MarkText，按 Ctrl+V 貼上，確認內容後再送出。');}else{if(code.hidden)code.hidden=false;const r=document.createRange();r.selectNodeContents(code);const s=window.getSelection();s.removeAllRanges();s.addRange(r);announce('瀏覽器無法自動複製，已選取全文。請按 Ctrl+C，再貼上。');}});
+const panels=[...document.querySelectorAll('.tab-panel')],tabLinks=[...document.querySelectorAll('.tabbar a')];
+function showTab(){if(!panels.length)return;const h=decodeURIComponent(location.hash.slice(1));const t=h?document.getElementById(h):null;const p=(t&&t.closest('.tab-panel'))||panels[0];panels.forEach(x=>{x.hidden=x!==p;});tabLinks.forEach(a=>{a.setAttribute('aria-current',a.dataset.tab===p.id?'true':'false');});if(t&&(t!==p||p.id==='u3'||p.id==='u4')){requestAnimationFrame(()=>{const header=document.querySelector('.sticky-head');if(header)document.documentElement.style.setProperty('--grill-head-offset',Math.ceil(header.getBoundingClientRect().height+12)+'px');t.scrollIntoView({block:'start',behavior:'instant'});});}else{window.scrollTo(0,0);}}
+window.addEventListener('hashchange',showTab);showTab();window.addEventListener('load',()=>{if(location.hash)showTab();});
+window.addEventListener('beforeprint',()=>panels.forEach(x=>{x.hidden=false;}));window.addEventListener('afterprint',showTab);
+const search=document.getElementById('chapter-search');if(search)search.addEventListener('input',()=>{const k=search.value.trim().toLocaleLowerCase();document.querySelectorAll('.sidebar a[data-topic]').forEach(a=>{a.hidden=!a.dataset.topic.toLocaleLowerCase().includes(k);});});
+document.getElementById('print-guide').addEventListener('click',()=>window.print());
+let opened=[];window.addEventListener('beforeprint',()=>{opened=[...document.querySelectorAll('details')].filter(d=>!d.open);opened.forEach(d=>{d.open=true;});});window.addEventListener('afterprint',()=>{opened.forEach(d=>{d.open=false;});opened=[];});
+</script></body></html>

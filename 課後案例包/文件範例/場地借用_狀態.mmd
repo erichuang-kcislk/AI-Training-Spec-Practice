@@ -1,0 +1,23 @@
+stateDiagram-v2
+    state "待審核" as Pending
+    state "已核准" as Approved
+    state "已退回" as Returned
+    state "已取消" as Cancelled
+    [*] --> Pending: 送出驗證成功才成立
+    Pending --> Approved: 授權管理者核准他人單，鎖內重查通過
+    Pending --> Returned: 授權管理者附非空白原因退回他人單
+    Returned --> Pending: 本人修改重送，全部驗證成功
+    Pending --> Cancelled: 本人於開始前取消
+    Approved --> Cancelled: 本人於開始前取消
+    Cancelled --> [*]
+    note right of Pending
+        核准衝突或無操作保持待審核
+        沒有自動退回或核准
+    end note
+    note right of Returned
+        無操作或重送失敗仍已退回
+        失敗輸入不覆蓋舊資料
+    end note
+    note right of Approved
+        無操作保持已核准
+    end note

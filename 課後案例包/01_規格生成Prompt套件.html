@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>規格生成 Prompt 套件：把自己的業務整理成需求文件</title><style>
+:root{color-scheme:light;--ink:#242238;--muted:#5d5a72;--accent:#6250A3;--navy:#2f2a52;--line:#e0dcec;--paper:#fff;--wash:#f4f3f9;--soft:#efecf8}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--wash);color:var(--ink);font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;font-size:18px;line-height:1.85}
+.topbar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:13px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:16px;font-weight:700;letter-spacing:.03em}.topbar a{color:#fff}.topbar button{background:#fff;color:var(--navy);border:0}.top-links{display:flex;align-items:center;gap:15px;font-size:14px;flex-wrap:wrap}
+.layout{max-width:1440px;margin:30px auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;padding:0 24px}.sidebar{position:sticky;top:92px;align-self:start;max-height:calc(100vh - 112px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.sidebar strong{display:block;font-size:15px;color:var(--muted);margin:0 8px 8px}.sidebar a{display:block;padding:8px 10px;font-size:15px;line-height:1.55;text-decoration:none;border-radius:8px}.sidebar a:hover,.sidebar a:focus-visible{background:var(--soft)}.sidebar a[hidden]{display:none}.sidebar label{display:block;font-size:14px;margin:0 8px 6px}.sidebar input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;margin-bottom:10px}input:focus-visible{outline:3px solid #f1ac38;outline-offset:2px}.nav-help{font-size:13px;color:var(--muted);margin:0 8px 10px}
+main{min-width:0;background:var(--paper);padding:40px 48px;border:1px solid var(--line);border-radius:20px}h1{font-size:34px;line-height:1.4;margin:0 0 20px}h2{font-size:27px;line-height:1.5;margin:54px 0 20px;border-top:2px solid var(--line);padding-top:28px}h3{font-size:21px;line-height:1.6;margin:30px 0 12px;color:var(--navy)}h4{font-size:19px;margin:24px 0 10px}p{margin:12px 0 20px}a{color:#5140a0;overflow-wrap:anywhere;text-underline-offset:3px}strong{font-weight:750}li{margin:5px 0}ul,ol{padding-left:1.7em}blockquote{border-left:5px solid var(--accent);padding:8px 22px;margin:20px 0;background:var(--soft);border-radius:0 10px 10px 0}blockquote p{margin:8px 0}
+.table-wrap{max-width:100%;overflow:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.7}th,td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}th{background:var(--soft);font-weight:750}tbody tr:nth-child(even){background:#fbfafd}img{max-width:100%;height:auto;display:block;margin:20px auto;border-radius:12px;border:1px solid var(--line);background:#fff}code{font-family:inherit;background:#efedf6;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+.code-card{border:1px solid #cdc5e6;border-radius:12px;background:#faf9fd;margin:20px 0;overflow:hidden}.code-tools{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px;background:var(--soft);font-size:14px;font-weight:650}.code-card pre{margin:0;padding:20px 22px;overflow:auto;max-height:580px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:17px;line-height:1.9}.code-card pre code{background:transparent;padding:0;border-radius:0;font-family:inherit}
+button{font-family:inherit;font-size:15px;font-weight:700;padding:9px 16px;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;min-height:42px}button:hover{filter:brightness(.95)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f1ac38;outline-offset:3px}
+details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0;background:#fcfbfe}details summary{cursor:pointer;font-weight:700;color:var(--navy)}.source-card{border-color:#cdc5e6}.button-link{display:inline-block;background:var(--accent);color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:700}.button-link:hover{filter:brightness(.95)}.excel-card{border:1px solid #cdc5e6;border-radius:14px;padding:18px 22px;margin:20px 0;background:#fcfbfe}.excel-note{font-size:16px;color:var(--muted)}.excel-table th,.excel-table td{min-width:120px;font-size:15px}.excel-table td{height:56px}.page-note{border:1px solid #d6cfee;background:#f6f3fd;border-radius:12px;padding:15px 20px;font-size:16px}.footer{font-size:14px;color:var(--muted);margin-top:40px;border-top:1px solid var(--line);padding-top:18px}#copy-status{position:fixed;bottom:20px;right:20px;z-index:10;background:var(--navy);color:#fff;max-width:min(440px,90vw);padding:12px 18px;border-radius:10px;box-shadow:0 6px 20px #2f2a5226}#copy-status:empty{display:none}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;height:calc(100vh - 110px);min-height:480px;margin:24px 0;scroll-margin-top:90px}.split-pane{height:100%;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:14px;padding:4px 20px 18px;background:#fff}.split-spec{background:#fcfbfe}.split-pane h2{margin-top:14px;padding-top:0;border-top:0}.split-pane table{min-width:0;font-size:15px}.split-pane th,.split-pane td{padding:8px 10px}
+.answer-card{border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:12px;padding:12px 18px 4px;margin:16px 0;background:#fff;break-inside:avoid}.answer-card>p:first-child{margin:4px 0}.answer-q{margin:4px 0 10px;font-size:17px}.answer-card .table-wrap{margin:8px 0 12px}.answer-card table{min-width:0!important;font-size:16px}.answer-card thead{display:none}.answer-card td:first-child{width:7.5em;font-weight:700;color:var(--navy);white-space:nowrap;background:var(--soft)}.answer-card tbody tr:first-child td:last-child{font-weight:700;color:#1d6b46}.answer-card tbody tr:nth-child(even){background:transparent}
+.sticky-head{position:sticky;top:0;z-index:5}.sticky-head .topbar{position:static}.tabbar{display:flex;gap:8px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line);padding:9px 24px;box-shadow:0 2px 8px #2f2a5212}.tabbar a{flex:none;padding:7px 15px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:700;color:var(--navy);background:var(--soft);white-space:nowrap}.tabbar a:hover{filter:brightness(.96)}.tabbar a[aria-current="true"]{background:var(--accent);color:#fff}
+.builder{border:1px solid #cdc5e6;border-radius:14px;padding:18px 22px;background:#fcfbfe;margin:18px 0;display:grid;gap:14px}.builder label{display:grid;gap:5px;font-weight:700;font-size:16px;color:var(--navy)}.builder label[hidden]{display:none}.builder input[type=text],.builder textarea,.builder input[type=number]{font:inherit;font-weight:400;font-size:16px;line-height:1.6;padding:8px 11px;border:1px solid #cdc5e6;border-radius:8px;color:var(--ink);background:#fff;width:100%}.builder textarea{resize:vertical}.builder input[type=number]{width:5.5em}.builder fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}.builder legend{font-weight:700;color:var(--navy);margin-bottom:6px;font-size:16px}.builder fieldset label{display:flex;gap:10px;align-items:center;font-weight:400;color:var(--ink)}.builder-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.builder-row label{display:flex;align-items:center;gap:8px;font-weight:700}.builder .ghost{background:#fff;color:var(--accent)}.builder-note{font-size:14px;color:var(--muted);margin:0}
+html:has(.tabbar){scroll-padding-top:var(--grill-head-offset,136px)}.layout.single{grid-template-columns:minmax(0,1fr)}.tabs-page .split{height:calc(100vh - 150px);scroll-margin-top:130px}.tab-panel>h2:first-child{margin-top:6px;border-top:0;padding-top:0}.tab-panel[hidden]{display:none}.tab-next{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);text-align:right;font-weight:700}
+@media(max-width:1180px){.layout:has(.split){grid-template-columns:minmax(0,1fr)}.layout:has(.split) .sidebar{display:none}}
+@media(max-width:980px){.split{grid-template-columns:1fr;height:auto;min-height:0}.split-pane{height:auto;overflow:visible}.layout{grid-template-columns:1fr;margin:20px auto;padding:0 14px}.sidebar{position:static;max-height:250px}.sidebar a{display:inline-block;margin:2px}main{padding:26px 22px}h1{font-size:28px}h2{font-size:24px}.topbar{padding:12px 16px;flex-wrap:wrap}.brand{font-size:14px}body{font-size:17px}table{min-width:560px}}
+@media print{@page{size:A4;margin:16mm}body{background:#fff;font-size:10.5pt;line-height:1.65}.topbar,.sidebar,.code-tools,#copy-status{display:none!important}.layout{display:block;margin:0;padding:0;max-width:none}main{padding:0;border:0;border-radius:0}h1{font-size:22pt}h2{font-size:16pt;margin-top:22pt;padding-top:12pt;break-after:avoid}h3,h4{font-size:12pt;break-after:avoid}.code-card{break-inside:avoid}.code-card pre{max-height:none;overflow:visible;font-size:10pt;line-height:1.6;padding:10pt}.table-wrap{overflow:visible}table{min-width:0;font-size:9pt;line-height:1.5}tr{break-inside:avoid}th,td{padding:6pt}a{color:inherit}img{max-height:160mm;object-fit:contain;break-inside:avoid}details{padding:8pt}.tabbar{display:none}.tab-panel[hidden]{display:block!important}.tab-panel+.tab-panel{break-before:page}.tab-next{display:none}.split{display:block;height:auto}.split-pane{height:auto;overflow:visible;border:0;padding:0}}
+</style></head><body><header class="topbar"><div class="brand">林口康橋國際學校｜規格文件班</div><div class="top-links"><a href="../01_%E5%AD%B8%E5%93%A1%E8%AC%9B%E7%BE%A9%E8%88%87%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97.html">學員講義</a><a href="../02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/01_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_%E5%8E%9F%E5%A7%8B%E8%B3%87%E6%96%99.html">原始資料</a><a href="../01_%E5%AD%B8%E5%93%A1%E8%AC%9B%E7%BE%A9%E8%88%87%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97.html#checklist">檢核表</a><button type="button" id="print-guide">列印／存成 PDF</button></div></header><div class="layout"><nav class="sidebar" aria-label="章節"><strong>選一個章節閱讀</strong><label for="chapter-search">篩選章節標題</label><input id="chapter-search" type="search" placeholder="例如：流程圖、驗收" autocomplete="off"><p class="nav-help">搜尋全文請按 Ctrl+F</p><a href="#section-1" data-topic="開始前：準備兩個檔案和素材">開始前：準備兩個檔案和素材</a><a href="#section-2" data-topic="整體流程與每一步要貼什麼">整體流程與每一步要貼什麼</a><a href="#section-3" data-topic="規則卡：每段新對話先單獨送出">規則卡：每段新對話先單獨送出</a><a href="#section-4" data-topic="指令 1：說明工作，讓 AI 一輪問幾題">指令 1：說明工作，讓 AI 一輪問幾題</a><a href="#section-5" data-topic="指令 2：先整理，停止追問">指令 2：先整理，停止追問</a><a href="#section-6" data-topic="指令 3：依範本寫第 1～6 節">指令 3：依範本寫第 1～6 節</a><a href="#section-7" data-topic="指令 4：畫流程圖">指令 4：畫流程圖</a><a href="#section-8" data-topic="指令 5：補驗收案例與待確認">指令 5：補驗收案例與待確認</a><a href="#section-9" data-topic="指令 6：用工程師的眼光檢查">指令 6：用工程師的眼光檢查</a><a href="#section-10" data-topic="指令 7：局部修正與需求變更">指令 7：局部修正與需求變更</a><a href="#section-11" data-topic="指令 8：準備與數發中心走讀">指令 8：準備與數發中心走讀</a><a href="#section-12" data-topic="指令 9：交給 AI 開發工具">指令 9：交給 AI 開發工具</a><a href="#section-13" data-topic="快速版：小型需求一次起草">快速版：小型需求一次起草</a><a href="#section-14" data-topic="小型需求的精簡模式">小型需求的精簡模式</a><a href="#section-15" data-topic="用 AI 時常見的狀況">用 AI 時常見的狀況</a></nav><main id="main"><div class="page-note">課後案例包。由同名 Markdown 產生；Markdown 原稿可用 MarkText 開啟修改。</div><h1>規格生成 Prompt 套件：把自己的業務整理成需求文件</h1>
+<p>更新：2026-11-30｜課後自用｜不綁課堂案例</p>
+<p>課堂上用設備報修走過一次完整流程。這份套件把同樣的方法改成通用指令，換上自己的業務就能從釐清一路做到交給數發中心，或交給 AI 開發工具。寫法照<a href="../01_%E5%AD%B8%E5%93%A1%E8%AC%9B%E7%BE%A9%E8%88%87%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97.html#unit2">寫作六招</a>，流程圖照<a href="../01_%E5%AD%B8%E5%93%A1%E8%AC%9B%E7%BE%A9%E8%88%87%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97.html#unit5">好流程圖六原則</a>。每段指令的方括號是要你填的地方，可以直接複製，也可以依自己的狀況刪減。</p>
+<p>本套件的「數發中心（數位發展中心）」就是範本中的「資訊單位」。</p>
+<p>產出的仍然是草稿。規則要由有權確認的人點頭，技術可行性、介接（和其他系統互相交換資料）與工期由數發中心評估。</p>
+<h2 id="section-1">開始前：準備兩個檔案和素材</h2>
+<p>在自己的練習資料夾準備兩個檔案，整個過程只更新這兩個：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>檔案</th>
+<th>怎麼建立</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[單位簡稱]_[工作名稱]_需求規格.md</code></td>
+<td>複製 <a href="../02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/02_%E8%A6%8F%E6%A0%BC%E7%AF%84%E6%9C%AC.html">02 規格範本</a> 後改名，例如 <code>事務組_公務車借用_需求規格.md</code></td>
+<td>要交給數發中心的唯一版本，以下簡稱「規格檔」</td>
+</tr>
+<tr>
+<td><code>[單位簡稱]_[工作名稱]_問答紀錄.md</code></td>
+<td>用 MarkText 新增空白檔</td>
+<td>存放 S00 口述全文、指令 2 的問答表與尚未問到的面向，回單位問到答案時更新，以下簡稱「問答紀錄檔」</td>
+</tr>
+</tbody></table></div>
+<p><code>.md</code> 是純文字檔，課堂用 MarkText 開啟與預覽；沒有 MarkText 時，用記事本也能編輯，只是看不到表格與流程圖的樣子。對話裡講過的內容，沒存回檔案就不算數。</p>
+<p>接著把手上的資料收齊並編號。來源越具體，AI 越不需要猜。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>可以準備的資料</th>
+<th>例子</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>現行表單或申請單</td>
+<td>紙本表單、Google 表單欄位、Excel 登記表</td>
+<td>只留欄位名稱與說明，刪掉實際填寫內容</td>
+</tr>
+<tr>
+<td>規定或流程說明</td>
+<td>辦法、要點、內部作業說明</td>
+<td>標明版本或日期</td>
+</tr>
+<tr>
+<td>會議或訪談紀錄</td>
+<td>與主管、使用單位討論的結論</td>
+<td>寫明是誰說的、是否已定案</td>
+</tr>
+<tr>
+<td>問題實例</td>
+<td>最近卡住的三件案例</td>
+<td>去識別（刪掉能認出個人的資料，見下方說明），只描述經過</td>
+</tr>
+<tr>
+<td>數量與頻率</td>
+<td>每月件數、使用人數、尖峰時段</td>
+<td>有統計才寫，估計值要標「估計」</td>
+</tr>
+</tbody></table></div>
+<p>每份資料給一個編號，例如 <code>S01 社團經費核銷注意事項（2025-08 版）</code>，並寫下它能確認什麼、還有什麼沒寫到，填進規格檔首頁的來源表。沒有書面資料時，自己寫一段工作描述也可以當來源，標註「承辦口述，待主管確認」。</p>
+<p>真實資料要先去識別，也就是刪除姓名、學號、電話、身分證字號、帳號等可以認出個人的資料，並且只用校方核准的 AI 工具。個人帳號能不能用於公務資料，請先向單位或數發中心確認。動手前可以先用<a href="../01_%E5%AD%B8%E5%93%A1%E8%AC%9B%E7%BE%A9%E8%88%87%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97.html#unit3">學員講義單元三</a>的七個問題自問一遍。</p>
+<h2 id="section-2">整體流程與每一步要貼什麼</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>步驟</th>
+<th>可以接在同一段對話嗎</th>
+<th>要貼的內容</th>
+<th>產出存到哪裡</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>規則卡</td>
+<td>每段新對話的第一則</td>
+<td>規則卡單獨送出，等 AI 回「了解」</td>
+<td>不用存</td>
+</tr>
+<tr>
+<td>指令 1：說明工作、逐題追問</td>
+<td>接在規則卡後</td>
+<td>指令 1（含來源）</td>
+<td>口述全文存問答紀錄檔開頭；規格檔來源表只加一列 S00</td>
+</tr>
+<tr>
+<td>指令 2：先整理</td>
+<td>接在指令 1 後</td>
+<td>指令 2</td>
+<td>問答紀錄檔</td>
+</tr>
+<tr>
+<td>指令 3：寫第 1～6 節</td>
+<td>可以</td>
+<td>指令 3、來源（含 S00）、問答紀錄、範本</td>
+<td>規格檔第 1～6 節與第 8 節 Q 表</td>
+</tr>
+<tr>
+<td>指令 4：畫流程圖</td>
+<td>可以</td>
+<td>指令 4、規格檔第 1.4、2、4、5 節與第 8 節 Q 表（建議另貼 Excel 四列）</td>
+<td>規格檔第 4.2 節；圖下方新增的 Q 貼到第 8 節 Q 表末尾</td>
+</tr>
+<tr>
+<td>指令 5：驗收與待確認</td>
+<td>可以</td>
+<td>指令 5、規格檔全文</td>
+<td>規格檔第 7 節與第 8 節 Q 表</td>
+</tr>
+<tr>
+<td>指令 6：工程師視角檢查</td>
+<td><strong>不行，一定開新對話</strong></td>
+<td>規則卡 → 指令 6、規格檔全文</td>
+<td>依結果修規格檔，處理結果記在問答紀錄檔</td>
+</tr>
+<tr>
+<td>指令 7：局部修正與變更</td>
+<td>可以</td>
+<td>指令 7、要改的段落</td>
+<td>規格檔對應章節與修訂表</td>
+</tr>
+<tr>
+<td>指令 8：準備走讀（拿著文件一起把情境從頭走一遍）會議</td>
+<td>可以</td>
+<td>指令 8、規格檔全文</td>
+<td>另存會議筆記</td>
+</tr>
+<tr>
+<td>指令 9：交給 AI 開發工具</td>
+<td>在開發工具裡開新對話</td>
+<td>指令 9，規格檔放進專案資料夾</td>
+<td>AI 列出的缺口回寫規格檔</td>
+</tr>
+</tbody></table></div>
+<p>指令 1～5 可以在同一段對話一路做下去，不用重貼規則卡。隔天再做、對話拉得很長，或 AI 開始忘記前面的內容時，就開新對話：先送出規則卡，再貼「要貼的內容」欄列出的東西。</p>
+<p>流程短、角色少、手上資料齊全的小型需求，可以改用文末的<a href="#quick">快速版</a>一次起草，再用指令 6、7 補強。想看寫好的樣子，可以對照課後案例包的<a href="%E6%96%87%E4%BB%B6%E7%AF%84%E4%BE%8B/D04_%E5%8A%9F%E8%83%BD%E9%9C%80%E6%B1%82%E8%A6%8F%E6%A0%BC.html">功能需求規格範例</a>。</p>
+<p><a id="rules"></a></p>
+<h2 id="section-3">規則卡：每段新對話先單獨送出</h2>
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-1" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-1" tabindex="0">你是協助我整理系統需求的助理。我是業務承辦，不寫程式；文件會交給學校數位發展中心的工程師評估與開發。
+整段對話請遵守：
+1. 只根據我提供的來源（S 編號）和我在對話中的回答。來源沒寫、我也沒回答的，列成問題，不要自己補。
+2. 分清楚四種內容：目前現況、希望改善的新做法（只限我或來源說過的）、AI 建議（標「AI 建議，待業務確認」）、待確認（Q 編號）。你自己的推論一律算 AI 建議。
+3. 不自訂制度：期限、容量、金額門檻的計算方式與邊界（例如剛好等於門檻算不算）、保存年限、人數、名單、誰看得到哪些資料、被拒絕或退回後怎麼處理、通知方式、自動處理規則，都要有來源；沒有就列 Q。
+4. 重要內容附來源，例如「S02」或「Q03 回答」，並分清楚「已確認」與「口述待確認」。
+5. 編號規則：業務規則 R01、驗收 AC01、待確認 Q01；例外寫在對應規則的「不符合或不允許時」，不另外編號；同一份文件內不重複、不改號，新的編號接在最後一號之後。
+6. 用業務的話寫。不指定 API、資料庫、程式語言、畫面樣式或開發工期，這些由工程師決定。
+7. 輸出文件時不要用程式碼框包住整份文件；只有流程圖用 mermaid 程式碼區塊。
+8. 我說「先整理」就停止提問。不要宣稱需求已經沒有遺漏。
+9. 我回「好／是／yes」不代表採用 AI 建議；沒有明確寫「採用」的建議一律列 Q。
+10. Q 表的「未回答前怎麼做」，你一律寫「先不做」。你認為可以先用暫時做法或不在本次範圍的，在問題後面加註「AI 建議暫定：……」或「AI 建議不在本次範圍」；「暫定：……」「不在本次範圍」只能由我決定後改寫。
+11. 寫作六招：同一件事只用一個名字；規則寫成「條件 → 誰 → 做什麼 → 結果」；不用「相關人員、盡快、適當、必要時、等」這類模糊詞；每個「可以」都寫「不可以時會怎樣」；驗收寫前提、操作、看得到的結果；不知道就列 Q，寫問誰、影響哪裡。
+看完只回覆「了解」，等我給下一段指令。
+</pre></div>
+<p><a id="p1"></a></p>
+<h2 id="section-4">指令 1：說明工作，讓 AI 一輪問幾題</h2>
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-2" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-2" tabindex="0">我要把一件業務整理成系統需求，現在只釐清，不寫規格。
+以下欄位是我的口述，請當作來源 S00（承辦口述，待主管確認）；不知道的欄位我會寫「未知」。
+工作名稱：[例如：社團經費核銷]
+起點：[改善現有做法（現在就有人在做，只是不順）／從頭開始（現在還沒有這件事的做法）]
+誰因為什麼問題，希望完成什麼：[一到三句]
+目前怎麼做：[步驟、用什麼工具、誰經手；從頭開始寫「目前沒有這項做法」，並寫為什麼需要、沒有它時大家怎麼處理]
+最常卡住的地方：[具體情況，最好有例子或件數]
+希望系統先協助的一段：[最想解決的部分；還沒想好就寫未知]
+已知角色：[例如：申請人、審核者、管理者]
+有權確認規則的人：[職稱；不知道就寫未知]
+其他來源：
+S01 [名稱]：[貼上內容]
+S02 [名稱]：[貼上內容]
+
+請先做兩件事：
+1. 分列「目前現況／希望改善（只列我或來源說過的）／已知規則／AI 建議／待確認」，各附來源。來源互相矛盾就指出；沒有矛盾就明說沒有，資料不完整不算矛盾。
+2. 開始提問。每一輪最多問 5 題，整個追問最多 20 題，題號連續；挑最會改變流程、權責或資料的問題，每題說明為什麼重要、可能要問誰。等我逐題回答後，讀回你記下的內容並給每題一個 Q 編號（已有答案的也編號），我沒回答的題目不算同意，再問下一輪。起點是改善現有做法，就把目前做法和希望改成的做法分開；從頭開始，不要編現況，先釐清第一版做哪一段。問滿 20 題或我說「先整理」就停止追問。
+提問時優先檢查：誰能看／填／改／核准、必填與錯誤處理、退回與取消、等待與逾期、重複或同時操作、歷程與附件、通知、怎樣算完成、要不要和其他單位或既有系統交換資料、資料量與使用人數、個資與保存期限。
+</pre></div>
+<p>送出後，把「工作名稱」到「有權確認規則的人」這幾欄的口述全文貼到問答紀錄檔開頭，標題寫「S00 承辦口述」。多行口述直接貼進表格會讓表格跑掉，所以規格檔首頁的來源表只加這一列：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>來源編號</th>
+<th>名稱與日期</th>
+<th>可確認的內容</th>
+<th>限制或尚未確認</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S00</td>
+<td>承辦口述（全文見問答紀錄檔開頭）</td>
+<td>[例如現行流程、痛點、角色]</td>
+<td>承辦口述，待主管確認</td>
+</tr>
+</tbody></table></div>
+<p>之後換新對話時，從問答紀錄檔貼回 S00 全文，才不會遺失。</p>
+<p><strong>回答時這樣寫，AI 比較不會誤解：</strong></p>
+<ul>
+<li>知道答案：直接回答並附依據，例如「依 S02 第 3 點」或「組長確認，2026-11-03 會議」。</li>
+<li>不知道：回「不知道，列 Q，要問 [職稱]」。不要為了讓對話繼續而先隨口回答。</li>
+<li>AI 提出建議：不要只回「好」。明確說「採用，我會再找組長確認」或「維持 AI 建議，待確認」。</li>
+<li>不適用：回「這題不適用，因為……」，讓理由留在紀錄裡。</li>
+</ul>
+<p>不知道該問誰時，可以這樣分：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>問題類型</th>
+<th>例子</th>
+<th>通常問誰</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>本單位的業務規則</td>
+<td>退件幾次後怎麼處理、超過門檻要誰簽</td>
+<td>本單位主管</td>
+</tr>
+<tr>
+<td>其他單位的需求</td>
+<td>會計室要不要直接收系統資料、要哪些欄位</td>
+<td>該單位承辦或主管</td>
+</tr>
+<tr>
+<td>技術與既有系統</td>
+<td>能不能用學校帳號登入、能不能接現有系統</td>
+<td>數發中心</td>
+</tr>
+</tbody></table></div>
+<p>一段小型業務通常問 8～15 題就能起稿，不用一次問完。</p>
+<p>建議先安裝 ChatGPT 的 <strong>GrillMe</strong> 外掛（安裝方式見<a href="../01_%E5%AD%B8%E5%93%A1%E8%AC%9B%E7%BE%A9%E8%88%87%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97.html#grill">學員講義單元三</a>），開新對話選 GrillMe 後再貼規則卡與指令 1。選了 GrillMe 時，把規則卡和指令 1 合成同一則送出，並刪掉規則卡最後一行「看完只回覆『了解』」，它收到就會開始追問。GrillMe 預設一輪問好幾題並附建議答案，指令 1 限定每輪最多 5 題、總共 20 題，可依需要改數字；建議答案都只是 AI 建議，回答時照上面的方式明確表態。沒有外掛也可以直接貼，方法相同。也可以用<a href="../02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/00_%E8%AA%B2%E5%A0%82%E7%B7%B4%E7%BF%92.html#u3-builder">課堂練習頁單元三</a>的表單組出追問指令。規格檔寫好以後，可以用外掛裡的 Grill with Docs 依文件再追問一輪，問到的答案用指令 7 補回規格檔。</p>
+<p><a id="p2"></a></p>
+<h2 id="section-5">指令 2：先整理，停止追問</h2>
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-3" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-3" tabindex="0">先整理，停止追問。
+第一部分：更新你一開始做的「目前現況／希望改善／已知規則／AI 建議／待確認」分列，納入問答後的結果，各附來源。
+第二部分：用表格列出問答紀錄：
+Q 編號｜問題｜答案或「待確認」｜來源或回答者｜會影響的地方（角色、欄位、流程、規則、例外、驗收）｜還要問誰
+接著列出還沒問到的面向，以及可能影響什麼。
+AI 建議另外列一區，不要混進已確認的答案；我沒有回答的不算同意。
+</pre></div>
+<p>把分列結果和表格都貼進問答紀錄檔並保存。回單位問到答案後，在同一張表更新答案與來源，Q 編號不要改。</p>
+<p><strong>什麼時候可以進指令 3：</strong> 不用等全部問題都有答案。只要說得出這件事從哪裡開始、怎樣算完成、有哪些角色，就可以起稿；權限或狀態仍有未知也沒關係，會以 Q 留在文件裡。如果連起點和完成都說不出來，先回單位問清楚再繼續。</p>
+<p><a id="p3"></a></p>
+<h2 id="section-6">指令 3：依範本寫第 1～6 節</h2>
+<p>附上 02 規格範本；AI 讀不到附件時，直接貼範本全文。這一步分兩則訊息：AI 先列出範本章節讓你核對，你回「開始」它才寫。</p>
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-4" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-4" tabindex="0">這一步分兩次回覆。第一次只列出你讀到的範本第 1～8 節與各小節標題，然後停下，等我回「開始」。
+我回「開始」後，依範本填寫第 1～6 節，並把所有待確認整理成第 8 節的 Q 表。Q 表列出全部 Q 編號，已回答的在最後一欄填答案與來源，不要跳號。
+- 只輸出開頭表格的「一段話摘要」、第 1～6 節和第 8 節的 Q 表；開頭其他欄位、來源表、第 7 節與修訂表不要輸出，我會保留原檔。
+- 沿用問答紀錄的 Q 編號，新問題接在最後一號之後。
+- 只寫有來源或有回答的內容，並標出確認狀態；S00 口述內容標「口述待確認」。
+- 現況與新做法分開寫。AI 建議一律放在第 8 節，正文只寫「見 Qxx」。
+- 第 1.4 節列出用詞表：角色、單據與全部狀態名稱，全文照用，不要換說法。
+- 第 2 節：每個角色看得到哪些資料、在什麼狀態能做什麼、不允許時會怎樣；沒有來源的格子寫 Q，不用常識補。
+- 第 3 節：每個欄位寫誰提供、是否必填、允許值、可修改時機、缺漏或錯誤時的結果；限制還沒定就寫 Q。
+- 第 4 節：寫第 4.1 節狀態表（狀態｜在等誰｜可以做的事 → 下一個狀態｜不允許｜規則），狀態名稱全文固定用同一組詞；第 4.2 節先不要畫圖。
+- 第 5 節：規則寫成「條件 → 誰必須或不得做什麼 → 看得到的結果」，一條只講一件事。缺件、沒權限、狀態不對時會怎樣，寫在同一條規則的「不符合或不允許時」，不另列例外表。來源只寫了條件、沒寫結果時，結果欄寫 Q，不要自己推論。門檻怎麼計算（例如單項或總額、是否含等於）沒寫清楚，也列 Q。
+- 範本裡的方括號是填寫提示，不是需求；沒有答案的格子寫 Q 編號，不要留下提示文字。
+- 精簡模式：[要／不要]。只適用於角色不超過三個、只在本單位內處理、沒有跨單位交接的需求；不符合就照完整寫法，並告訴我原因。要的話：第 6 節五個項目都保留，每項一句，寫「已確認／待確認 Qxx／經確認不適用」。其他章節照常寫完整。
+來源：[貼上 S00、S01、S02……；同一段對話已貼過就寫「同上」]
+問答紀錄：[貼上問答紀錄檔的分列結果與表格]
+範本：[附檔或貼上範本]
+</pre></div>
+<p><strong>回填與檢查：</strong></p>
+<ol>
+<li>先看 AI 第一次列出的章節標題和範本是否一致；一致才回「開始」，不一致就請它重讀附件，或改貼範本全文。</li>
+<li>在 MarkText 切到原始碼模式，用 AI 回覆下方的複製鈕複製第二次的回覆。一段話摘要貼進開頭表格；從規格檔的 <code>## 1 背景、目的與範圍</code> 那一行，選到 <code>## 7 驗收條件與案例</code> 的上一行，貼上取代。AI 輸出的第 8 節 Q 表，只取代規格檔第 8 節的第一張表；修訂表保留。</li>
+<li>首頁的「文件狀態」自己填「草稿」，來源表保留原本填的內容，<code>Ctrl+S</code> 保存後重開確認。</li>
+<li>逐條對照來源，特別看權限、狀態轉換、退回與取消。發現錯誤時用<a href="#p7">指令 7</a>局部修改，不要請 AI 整份重寫。</li>
+<li>挑三條規則問自己：「有權確認的人看了會同意嗎？」沒把握的就改列 Q。</li>
+</ol>
+<p><a id="p4"></a></p>
+<h2 id="section-7">指令 4：畫流程圖</h2>
+<p>貼上規格檔第 1.4、2、4、5 節與第 8 節 Q 表，AI 才能對照用詞、角色、規則與待確認編號。建議先在 Excel 公版寫四列（順序、誰、做什麼、例外或不是時），一起貼上，做法見 <a href="../01_%E5%AD%B8%E5%93%A1%E8%AC%9B%E7%BE%A9%E8%88%87%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97.html#flow-excel">07 好流程圖</a>。</p>
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-5" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-5" tabindex="0">請依我提供的需求內容，畫成 Mermaid 流程圖。
+- 依好流程圖六原則：一個起點、清楚的終點；每個動作寫「角色：動作」；判斷寫成問句，每個出口都標條件；每條例外都有去處；先主線再例外；角色與狀態名稱和文件一致。每個節點文字用雙引號包起來。
+- 退回、補件、取消要畫出回到哪一步。等待中的狀態要有人操作才往下走，不要畫成自動結案或自動退回。
+- 角色和狀態名稱與需求文件一致；文件沒有的步驟或規則不要加。
+- 文件還沒確認的分支（例如審核不通過後怎麼辦），用虛線畫出並標「待 Qxx」，不要自己決定去向。Q 表裡找不到對應問題時，接在最後一號之後新增，並在圖下方列出新增的 Q。
+- 權限、歷程等共通規則不用每步重畫，在圖中加註「依 R 編號」即可。
+- 看不懂或內容互相矛盾的地方，先問我再畫。
+輸出一段完整的 mermaid 程式碼區塊，可以直接貼進 Markdown。
+[貼上規格檔第 1.4、2、4、5 節與第 8 節 Q 表；用 Excel 時，另外貼上四列內容]
+</pre></div>
+<p>貼進規格檔第 4.2 節，用 MarkText 預覽。ChatGPT 若直接把圖畫出來，滑鼠移到圖上按右上角「⋯」→「複製為程式碼」。圖下方如果列出新增的 Q，貼到規格檔第 8 節 Q 表末尾，編號照 AI 給的。先走一次正常完成，再把每一種例外各走一次，並對照第 4.1 節狀態表：圖上的每個狀態都要在表裡，表上的每個轉換都要在圖上找得到。要修改時，用一句業務語言說明哪裡不對，例如「第 6 步如果仍有問題，要填原因後回第 5 步，不能直接結案；其他不變」。狀態很多時，可以在指令最後加「另外畫一張狀態圖（stateDiagram-v2）」。</p>
+<p><a id="p5"></a></p>
+<h2 id="section-8">指令 5：補驗收案例與待確認</h2>
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-6" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-6" tabindex="0">請依目前的需求文件與流程圖，補第 7 節，並更新第 8 節的 Q 表。
+第 7 節：
+- 填「確認方式／正式驗收角色」；文件沒寫的寫 Q，不要自己指定驗收人。
+- 每條主要規則至少對應一個驗收案例，涵蓋正常完成、例外（缺件、退回、取消等）與權限邊界（沒有權限的人嘗試操作時會怎樣）。
+- 每個案例用三段式表格：前提（目前狀態、角色、測試資料）｜操作｜看得到的結果（狀態、提示、保存的資料、哪些內容不變）｜對應的 R 編號。
+- 測試資料可以自訂，但要標「測試用」；規則的門檻或邊界（剛好等於門檻、跨日等臨界情況）還沒確認時，不要用案例替規則下定義，改列 Q。
+- 不能只寫「系統正常」「顯示錯誤」；錯誤提示的文字還沒定就寫 Q。
+- 驗收表下方附「規則與案例對照」表，欄位：規則編號｜對應驗收案例。每個 R 都列一列，還沒有案例的寫「尚無案例，待補」。
+第 8 節：
+- 只輸出更新後的 Q 表；修訂表不要輸出。
+- 原有 Q 編號不要改，新問題接在最後一號之後。
+- 每題寫需確認的角色、影響哪些規則／流程／驗收，以及未回答前怎麼做。這一欄一律寫「先不做」，你的看法只能在問題後面加註「AI 建議暫定：……」或「AI 建議不在本次範圍」。已回答的 Q 寫「已回答」。
+- 不要自己寫「暫定：……」或「不在本次範圍」；由我決定後改寫並附依據。
+[貼上目前規格檔全文，包含第 4.2 節的 Mermaid]
+</pre></div>
+<p>第 7 節貼回時，「規則與案例對照」表放在驗收表下方。貼回後自己再檢查一遍：每個案例都看得出操作前在哪個狀態、操作後會看到什麼；禁止操作的案例要寫出哪些資料不會改變。</p>
+<p><a id="p6"></a></p>
+<h2 id="section-9">指令 6：用工程師的眼光檢查</h2>
+<p>一定要開一段新對話，只送出規則卡，再貼這段和完整規格檔。AI 沒有前面的對話脈絡，比較能看出文件本身哪裡沒寫清楚。</p>
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-7" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-7" tabindex="0">請扮演學校數位發展中心負責接手的工程師，讀完下面的需求文件，找出會讓你「不知道怎麼做」或「可能做錯」的地方。只列問題，不要改寫整份文件。
+請檢查：
+1. 模糊字詞：例如「盡快」「適當」「相符」「相關人員」「等」「必要時」「依規定」，指出位置，說明要補什麼。
+2. 矛盾：文字、狀態表、流程圖、規則、驗收之間，名稱或行為對不上的地方。
+3. 缺口：角色沒寫到的動作、沒有出口的狀態或判斷、沒有下一步的例外、沒有錯誤結果的欄位、沒有驗收的規則。
+4. 沒有來源：找不到 S 編號或 Q 回答支撐的條件。
+5. 開發前一定要知道的條件：既有系統或帳號來源、與其他單位交換資料、資料量與使用人數、時效、個資與可見範圍、保存與刪除、通知或匯出、優先順序。逐項標出有寫、沒寫、寫了但不清楚。
+用表格輸出，編號用 C01、C02，不要用 Q 編號：
+編號｜位置（章節或 R／AC／Q 編號）｜問題｜為什麼會影響開發｜建議由誰回答｜嚴重度（會做錯／會卡住／之後再補）
+不要替業務做決定，也不要估算工期。
+[貼上完整規格檔]
+</pre></div>
+<p>把清單存進問答紀錄檔，每一項寫上處理結果：已修改文件、已新增 Qxx，或判斷不用改並寫下理由。</p>
+<p><a id="p7"></a></p>
+<h2 id="section-10">指令 7：局部修正與需求變更</h2>
+<p>AI 寫錯、主管改了規則，或數發中心提出補問時，都用這段。一次只改一件事。</p>
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-8" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-8" tabindex="0">請只修改我指出的地方，其他已確認的內容不要動。
+修改位置：[章節或 R／AC／Q 編號]
+目前寫法：[貼上]
+應改成：[新的業務事實或確認結果]
+依據：[來源編號、會議日期、確認者職稱]
+請輸出：
+1. 修改後的段落，可以直接取代原段落。
+2. 受影響清單：其他規則、狀態表、流程圖、驗收案例、待確認是否要一起改，各附建議修法。
+3. 一列修訂紀錄：日期｜修改內容與原因｜依據｜同步檢查的位置。
+依據不足時，先列成問題，不要修改。
+</pre></div>
+<p>把修訂紀錄貼到規格檔第 8 節的修訂表。受影響清單中的流程圖與驗收，確認後一起更新，避免文字與圖各說各話。</p>
+<p><a id="p8"></a></p>
+<h2 id="section-11">指令 8：準備與數發中心走讀</h2>
+<p>走讀就是拿著文件，一起從頭到尾走一遍情境，確認每一步大家理解的都一樣。</p>
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-9" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-9" tabindex="0">我要帶這份需求文件和數發中心工程師進行第一次討論，時間約 [30] 分鐘。請幫我準備：
+1. 三分鐘可以講完的說明：要解決什麼問題、誰會使用、本次範圍與不做的事。
+2. 走讀順序：先走一個正常情境，再走一個例外和一個權限邊界（不該有權限的人嘗試操作時會怎樣）；每個情境列出要對照的流程步驟與 R／AC 編號。
+3. 問題分兩區：需要請工程師回答的（可行性、既有系統、與其他系統介接），以及需要我回單位確認的。
+4. 會議紀錄表格：決定事項｜負責人｜回覆期限｜要更新文件的哪裡。
+只根據文件內容，不要承諾開發時程或範圍。
+[貼上完整規格檔]
+</pre></div>
+<p>會後依紀錄用指令 7 更新同一份規格檔。首頁狀態經業務確認後，才改成「業務已確認、供工程評估」。交件方式與窗口依數發中心既有的收件做法。</p>
+<p><a id="p9"></a></p>
+<h2 id="section-12">指令 9：交給 AI 開發工具</h2>
+<p>要用 Codex 這類 AI 開發工具做原型或小工具時，把規格檔放進開發專案的資料夾，開新對話，用<a href="../01_%E5%AD%B8%E5%93%A1%E8%AC%9B%E7%BE%A9%E8%88%87%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97.html#own">講義單元七的六欄 Prompt</a>，背景附上自己的規格檔。</p>
+<ul>
+<li>交出去之前，先把 Q 表每一題的「未回答前怎麼做」改成自己的決定：先不做、暫定的做法，或不在本次範圍。AI 開發工具會照這一欄做。</li>
+<li>AI 第一輪會列出規格中不清楚、矛盾或缺少的地方。這些就是規格的缺口：用指令 7 補進規格檔，或列成 Q，不要只在開發對話裡口頭回答。</li>
+<li>AI 回報完成時，用第 7 節的驗收案例自己走一次。AI 回報通過，不等於業務驗收通過。</li>
+<li>要給全校使用、會碰到個資或校內帳號的系統，仍要依數發中心的流程提出。</li>
+</ul>
+<p><a id="quick"></a></p>
+<h2 id="section-13">快速版：小型需求一次起草</h2>
+<p>適合流程短、角色兩三個、只在本單位內處理，而且手上已有現行表單與規定的需求。跨單位、涉及大量個資或規則還在討論中的需求，請照指令 1～8 一步一步做。開新對話先送出規則卡，再貼下面這段。</p>
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-10" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-10" tabindex="0">請先判斷這件需求是否適合一次起草：角色超過三個、需要和其他單位交換資料或交接，或主要規則還沒有來源時，請告訴我不適合的原因，建議我改用指令 1 逐步釐清，然後停止，不要產出草稿，也不要開始提問。
+適合的話，先列出你讀到的範本第 1～8 節標題，再依範本產出草稿，用精簡模式：第 6 節五個項目都保留，每項一句；其他章節照常寫完整，所有章節標題都保留。
+S00 工作描述（承辦口述，待主管確認）：[誰因為什麼問題，希望完成什麼；目前怎麼做；卡在哪裡]
+有權確認規則的人：[職稱或未知]
+來源：
+S01 [名稱]：[內容]
+S02 [名稱]：[內容]
+要求：
+1. 先列出最需要我回答的問題，至少五個、依影響大小排序，每題說明會影響哪一節。
+2. 接著產出草稿，這些問題以 Q 編號放進第 8 節，相關內容寫「待 Qxx」。
+3. 規則、例外、驗收寫得出來的都寫，附來源；資料不足就列 Q，不要為了湊數量自己編。範本的方括號提示不要留下，狀態名稱全文一致。
+4. 第 4.2 節附 Mermaid 流程圖，未確認的分支用虛線標「待 Qxx」。
+5. 文件首頁標「草稿，尚未經業務確認」。
+範本：[附檔或貼上範本]
+</pre></div>
+<p>回答問題後，用指令 7 逐項更新，再用指令 6 檢查一次。快速版只是省掉逐題追問的時間，人工確認一樣不能省。</p>
+<p><a id="lean"></a></p>
+<h2 id="section-14">小型需求的精簡模式</h2>
+<p>精簡模式不刪章節，只是讓部分章節寫得短一點。保留章節標題，工程師就看得出你考慮過這一項。</p>
+<p>適用條件：角色不超過三個、只在本單位內處理、沒有跨單位交接。三項有一項不符合，就照完整寫法。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>一定要寫完整</th>
+<th>可以寫短</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 背景與範圍、2 角色與權限、3 資料欄位、4 流程與狀態、5 業務規則與例外、7 驗收、8 待確認</td>
+<td>6 依賴與使用限制：五個項目都保留，每項一句「已確認／待確認 Qxx／經確認不適用」</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-15">用 AI 時常見的狀況</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>狀況</th>
+<th>處理方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>開新對話後，AI 不記得前面的內容</td>
+<td>重新送出規則卡，再貼目前的檔案與指令。</td>
+</tr>
+<tr>
+<td>ChatGPT 帶入了其他對話的內容，例如課堂的設備報修</td>
+<td>提醒它「只用本對話提供的來源」；必要時關閉記憶功能或用新對話。</td>
+</tr>
+<tr>
+<td>AI 一次重寫整份文件</td>
+<td>比對已確認章節有沒有被改動；之後改用指令 7 局部修改。</td>
+</tr>
+<tr>
+<td>複製下來的內容少了一段或格式跑掉</td>
+<td>改用回覆下方的複製鈕；仍不完整就請 AI 分段輸出。</td>
+</tr>
+<tr>
+<td>對話裡講清楚了，文件卻沒更新</td>
+<td>以檔案為準，每一步結束都存回並重開確認。</td>
+</tr>
+<tr>
+<td>AI 的建議看起來很合理</td>
+<td>仍然只是建議，要找有權確認的人點頭才能寫成規則。</td>
+</tr>
+<tr>
+<td>AI 自己補了期限、門檻、名單或處理結果</td>
+<td>刪掉，改列 Q，並提醒它遵守規則卡第 3 點。</td>
+</tr>
+</tbody></table></div>
+<p>交付前，用<a href="../01_%E5%AD%B8%E5%93%A1%E8%AC%9B%E7%BE%A9%E8%88%87%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97.html#checklist">講義附錄 A 的規格檢核表</a>的 E 段逐項打勾。</p>
+<div class="footer">本網頁由 Markdown 原稿產生，無需安裝工具即可閱讀。案例與練習資料全為虛構；AI 協助整理，業務規則由人確認。</div></main></div><div id="copy-status" role="status" aria-live="polite"></div><script>
+const statusBox=document.getElementById('copy-status');let statusTimer;
+function announce(m){clearTimeout(statusTimer);statusBox.textContent=m;statusTimer=setTimeout(()=>{statusBox.textContent='';},6500);}
+document.addEventListener('click',async(e)=>{const b=e.target.closest('button[data-copy]');if(!b)return;const code=document.getElementById(b.dataset.copy);const text=code.textContent.replace(/\n$/,'');let ok=false;
+if(navigator.clipboard&&navigator.clipboard.writeText){try{await navigator.clipboard.writeText(text);ok=true;}catch{}}
+if(!ok){const a=document.createElement('textarea');a.value=text;a.setAttribute('readonly','');a.style.position='fixed';a.style.left='-9999px';document.body.append(a);a.select();try{ok=document.execCommand('copy');}catch{}a.remove();}
+if(ok){announce(b.dataset.copied || '已複製。切到 AI 或 MarkText，按 Ctrl+V 貼上，確認內容後再送出。');}else{if(code.hidden)code.hidden=false;const r=document.createRange();r.selectNodeContents(code);const s=window.getSelection();s.removeAllRanges();s.addRange(r);announce('瀏覽器無法自動複製，已選取全文。請按 Ctrl+C，再貼上。');}});
+const panels=[...document.querySelectorAll('.tab-panel')],tabLinks=[...document.querySelectorAll('.tabbar a')];
+function showTab(){if(!panels.length)return;const h=decodeURIComponent(location.hash.slice(1));const t=h?document.getElementById(h):null;const p=(t&&t.closest('.tab-panel'))||panels[0];panels.forEach(x=>{x.hidden=x!==p;});tabLinks.forEach(a=>{a.setAttribute('aria-current',a.dataset.tab===p.id?'true':'false');});if(t&&(t!==p||p.id==='u3'||p.id==='u4')){requestAnimationFrame(()=>{const header=document.querySelector('.sticky-head');if(header)document.documentElement.style.setProperty('--grill-head-offset',Math.ceil(header.getBoundingClientRect().height+12)+'px');t.scrollIntoView({block:'start',behavior:'instant'});});}else{window.scrollTo(0,0);}}
+window.addEventListener('hashchange',showTab);showTab();window.addEventListener('load',()=>{if(location.hash)showTab();});
+window.addEventListener('beforeprint',()=>panels.forEach(x=>{x.hidden=false;}));window.addEventListener('afterprint',showTab);
+const search=document.getElementById('chapter-search');if(search)search.addEventListener('input',()=>{const k=search.value.trim().toLocaleLowerCase();document.querySelectorAll('.sidebar a[data-topic]').forEach(a=>{a.hidden=!a.dataset.topic.toLocaleLowerCase().includes(k);});});
+document.getElementById('print-guide').addEventListener('click',()=>window.print());
+let opened=[];window.addEventListener('beforeprint',()=>{opened=[...document.querySelectorAll('details')].filter(d=>!d.open);opened.forEach(d=>{d.open=true;});});window.addEventListener('afterprint',()=>{opened.forEach(d=>{d.open=false;});opened=[];});
+</script></body></html>

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>場地借用：共同案例與教學條件</title><style>
+:root{color-scheme:light;--ink:#242238;--muted:#5d5a72;--accent:#6250A3;--navy:#2f2a52;--line:#e0dcec;--paper:#fff;--wash:#f4f3f9;--soft:#efecf8}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--wash);color:var(--ink);font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;font-size:18px;line-height:1.85}
+.topbar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:13px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:16px;font-weight:700;letter-spacing:.03em}.topbar a{color:#fff}.topbar button{background:#fff;color:var(--navy);border:0}.top-links{display:flex;align-items:center;gap:15px;font-size:14px;flex-wrap:wrap}
+.layout{max-width:1440px;margin:30px auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;padding:0 24px}.sidebar{position:sticky;top:92px;align-self:start;max-height:calc(100vh - 112px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.sidebar strong{display:block;font-size:15px;color:var(--muted);margin:0 8px 8px}.sidebar a{display:block;padding:8px 10px;font-size:15px;line-height:1.55;text-decoration:none;border-radius:8px}.sidebar a:hover,.sidebar a:focus-visible{background:var(--soft)}.sidebar a[hidden]{display:none}.sidebar label{display:block;font-size:14px;margin:0 8px 6px}.sidebar input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;margin-bottom:10px}input:focus-visible{outline:3px solid #f1ac38;outline-offset:2px}.nav-help{font-size:13px;color:var(--muted);margin:0 8px 10px}
+main{min-width:0;background:var(--paper);padding:40px 48px;border:1px solid var(--line);border-radius:20px}h1{font-size:34px;line-height:1.4;margin:0 0 20px}h2{font-size:27px;line-height:1.5;margin:54px 0 20px;border-top:2px solid var(--line);padding-top:28px}h3{font-size:21px;line-height:1.6;margin:30px 0 12px;color:var(--navy)}h4{font-size:19px;margin:24px 0 10px}p{margin:12px 0 20px}a{color:#5140a0;overflow-wrap:anywhere;text-underline-offset:3px}strong{font-weight:750}li{margin:5px 0}ul,ol{padding-left:1.7em}blockquote{border-left:5px solid var(--accent);padding:8px 22px;margin:20px 0;background:var(--soft);border-radius:0 10px 10px 0}blockquote p{margin:8px 0}
+.table-wrap{max-width:100%;overflow:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.7}th,td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}th{background:var(--soft);font-weight:750}tbody tr:nth-child(even){background:#fbfafd}img{max-width:100%;height:auto;display:block;margin:20px auto;border-radius:12px;border:1px solid var(--line);background:#fff}code{font-family:inherit;background:#efedf6;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+.code-card{border:1px solid #cdc5e6;border-radius:12px;background:#faf9fd;margin:20px 0;overflow:hidden}.code-tools{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px;background:var(--soft);font-size:14px;font-weight:650}.code-card pre{margin:0;padding:20px 22px;overflow:auto;max-height:580px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:17px;line-height:1.9}.code-card pre code{background:transparent;padding:0;border-radius:0;font-family:inherit}
+button{font-family:inherit;font-size:15px;font-weight:700;padding:9px 16px;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;min-height:42px}button:hover{filter:brightness(.95)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f1ac38;outline-offset:3px}
+details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0;background:#fcfbfe}details summary{cursor:pointer;font-weight:700;color:var(--navy)}.source-card{border-color:#cdc5e6}.button-link{display:inline-block;background:var(--accent);color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:700}.button-link:hover{filter:brightness(.95)}.excel-card{border:1px solid #cdc5e6;border-radius:14px;padding:18px 22px;margin:20px 0;background:#fcfbfe}.excel-note{font-size:16px;color:var(--muted)}.excel-table th,.excel-table td{min-width:120px;font-size:15px}.excel-table td{height:56px}.page-note{border:1px solid #d6cfee;background:#f6f3fd;border-radius:12px;padding:15px 20px;font-size:16px}.footer{font-size:14px;color:var(--muted);margin-top:40px;border-top:1px solid var(--line);padding-top:18px}#copy-status{position:fixed;bottom:20px;right:20px;z-index:10;background:var(--navy);color:#fff;max-width:min(440px,90vw);padding:12px 18px;border-radius:10px;box-shadow:0 6px 20px #2f2a5226}#copy-status:empty{display:none}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;height:calc(100vh - 110px);min-height:480px;margin:24px 0;scroll-margin-top:90px}.split-pane{height:100%;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:14px;padding:4px 20px 18px;background:#fff}.split-spec{background:#fcfbfe}.split-pane h2{margin-top:14px;padding-top:0;border-top:0}.split-pane table{min-width:0;font-size:15px}.split-pane th,.split-pane td{padding:8px 10px}
+.answer-card{border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:12px;padding:12px 18px 4px;margin:16px 0;background:#fff;break-inside:avoid}.answer-card>p:first-child{margin:4px 0}.answer-q{margin:4px 0 10px;font-size:17px}.answer-card .table-wrap{margin:8px 0 12px}.answer-card table{min-width:0!important;font-size:16px}.answer-card thead{display:none}.answer-card td:first-child{width:7.5em;font-weight:700;color:var(--navy);white-space:nowrap;background:var(--soft)}.answer-card tbody tr:first-child td:last-child{font-weight:700;color:#1d6b46}.answer-card tbody tr:nth-child(even){background:transparent}
+.sticky-head{position:sticky;top:0;z-index:5}.sticky-head .topbar{position:static}.tabbar{display:flex;gap:8px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line);padding:9px 24px;box-shadow:0 2px 8px #2f2a5212}.tabbar a{flex:none;padding:7px 15px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:700;color:var(--navy);background:var(--soft);white-space:nowrap}.tabbar a:hover{filter:brightness(.96)}.tabbar a[aria-current="true"]{background:var(--accent);color:#fff}
+.builder{border:1px solid #cdc5e6;border-radius:14px;padding:18px 22px;background:#fcfbfe;margin:18px 0;display:grid;gap:14px}.builder label{display:grid;gap:5px;font-weight:700;font-size:16px;color:var(--navy)}.builder label[hidden]{display:none}.builder input[type=text],.builder textarea,.builder input[type=number]{font:inherit;font-weight:400;font-size:16px;line-height:1.6;padding:8px 11px;border:1px solid #cdc5e6;border-radius:8px;color:var(--ink);background:#fff;width:100%}.builder textarea{resize:vertical}.builder input[type=number]{width:5.5em}.builder fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}.builder legend{font-weight:700;color:var(--navy);margin-bottom:6px;font-size:16px}.builder fieldset label{display:flex;gap:10px;align-items:center;font-weight:400;color:var(--ink)}.builder-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.builder-row label{display:flex;align-items:center;gap:8px;font-weight:700}.builder .ghost{background:#fff;color:var(--accent)}.builder-note{font-size:14px;color:var(--muted);margin:0}
+html:has(.tabbar){scroll-padding-top:var(--grill-head-offset,136px)}.layout.single{grid-template-columns:minmax(0,1fr)}.tabs-page .split{height:calc(100vh - 150px);scroll-margin-top:130px}.tab-panel>h2:first-child{margin-top:6px;border-top:0;padding-top:0}.tab-panel[hidden]{display:none}.tab-next{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);text-align:right;font-weight:700}
+@media(max-width:1180px){.layout:has(.split){grid-template-columns:minmax(0,1fr)}.layout:has(.split) .sidebar{display:none}}
+@media(max-width:980px){.split{grid-template-columns:1fr;height:auto;min-height:0}.split-pane{height:auto;overflow:visible}.layout{grid-template-columns:1fr;margin:20px auto;padding:0 14px}.sidebar{position:static;max-height:250px}.sidebar a{display:inline-block;margin:2px}main{padding:26px 22px}h1{font-size:28px}h2{font-size:24px}.topbar{padding:12px 16px;flex-wrap:wrap}.brand{font-size:14px}body{font-size:17px}table{min-width:560px}}
+@media print{@page{size:A4;margin:16mm}body{background:#fff;font-size:10.5pt;line-height:1.65}.topbar,.sidebar,.code-tools,#copy-status{display:none!important}.layout{display:block;margin:0;padding:0;max-width:none}main{padding:0;border:0;border-radius:0}h1{font-size:22pt}h2{font-size:16pt;margin-top:22pt;padding-top:12pt;break-after:avoid}h3,h4{font-size:12pt;break-after:avoid}.code-card{break-inside:avoid}.code-card pre{max-height:none;overflow:visible;font-size:10pt;line-height:1.6;padding:10pt}.table-wrap{overflow:visible}table{min-width:0;font-size:9pt;line-height:1.5}tr{break-inside:avoid}th,td{padding:6pt}a{color:inherit}img{max-height:160mm;object-fit:contain;break-inside:avoid}details{padding:8pt}.tabbar{display:none}.tab-panel[hidden]{display:block!important}.tab-panel+.tab-panel{break-before:page}.tab-next{display:none}.split{display:block;height:auto}.split-pane{height:auto;overflow:visible;border:0;padding:0}}
+</style></head><body><header class="topbar"><div class="brand">林口康橋國際學校｜規格文件班</div><div class="top-links"><a href="../../01_%E5%AD%B8%E5%93%A1%E8%AC%9B%E7%BE%A9%E8%88%87%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97.html">學員講義</a><a href="../../02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/01_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_%E5%8E%9F%E5%A7%8B%E8%B3%87%E6%96%99.html">原始資料</a><a href="../../01_%E5%AD%B8%E5%93%A1%E8%AC%9B%E7%BE%A9%E8%88%87%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97.html#checklist">檢核表</a><button type="button" id="print-guide">列印／存成 PDF</button></div></header><div class="layout"><nav class="sidebar" aria-label="章節"><strong>選一個章節閱讀</strong><label for="chapter-search">篩選章節標題</label><input id="chapter-search" type="search" placeholder="例如：流程圖、驗收" autocomplete="off"><p class="nav-help">搜尋全文請按 Ctrl+F</p><a href="#section-1" data-topic="最後對照：同一條規則如何連到開發與驗收">最後對照：同一條規則如何連到開發與驗收</a></nav><main id="main"><div class="page-note">課後案例包。由同名 Markdown 產生；Markdown 原稿可用 MarkText 開啟修改。</div><h1>場地借用：共同案例與教學條件</h1>
+<p><a href="../04_%E5%B8%B8%E8%A6%8B%E6%96%87%E4%BB%B6%E5%AE%8C%E6%95%B4%E7%AF%84%E4%BE%8B.html">回文件索引</a></p>
+<p>以下 DEMO 編號只屬於本範例集，不能套回設備報修或視為校內制度。為了示範可供開發討論的完整文件，這個案例刻意提供明確答案；真實工作沒有答案時，須保留待確認。</p>
+<p>本範例的「數發中心」即資訊單位；「工程」指數發中心工程師。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>來源</th>
+<th>虛構條件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DEMO01</td>
+<td>同仁現在用訊息詢問場地，借用與核准紀錄分散。假設觀察 20 筆申請，12 筆需要另外追問進度；這是教學假設，不是實際統計。</td>
+</tr>
+<tr>
+<td>DEMO02</td>
+<td>目標是提交場地申請、查看進度、管理者核准或退回、本人取消，以及查閱歷程。採購、費用、附件、循環預約、跨校區與自動通知皆不納入本示範版本。</td>
+</tr>
+<tr>
+<td>DEMO03</td>
+<td>同仁可申請並查看自己的案件；場地管理者可查看與審核被授權場地的案件，但不能核准或退回自己的申請。同一人兼任時，查看範圍合併，操作仍逐項受角色及本人限制。系統管理者維護場地與授權，不因此取得業務審核權。</td>
+</tr>
+<tr>
+<td>DEMO04</td>
+<td>表單填場地、活動開始、活動結束與用途。用途及退回原因去除頭尾空白後 1～300 字元（以 Unicode 碼位計）；時間必須精確到分鐘、開始早於結束，送出／重送／核准時活動尚未開始。輸入使用 <code>+08:00</code>，介面以台北時間顯示，伺服器以 UTC 保存。</td>
+</tr>
+<tr>
+<td>DEMO05</td>
+<td>場地開放時間是每天 08:00～18:00。活動加上結束後 15 分鐘清場必須全部落在開放時間內。無額外開始前緩衝。示範版本不處理跨日活動。</td>
+</tr>
+<tr>
+<td>DEMO06</td>
+<td>每筆已核准申請占用半開區間「活動開始，活動結束後 15 分鐘」。新申請也包含自己的清場。兩占用區間剛好相接允許，真正重疊才衝突。送出、重送及核准都重查已核准案件；待審核、已退回、已取消不占用。</td>
+</tr>
+<tr>
+<td>DEMO07</td>
+<td>狀態只有待審核、已核准、已退回、已取消。送出成功成立待審核；送出衝突不成立單，保留表單。管理者核准有衝突時維持待審核，不自動退回；填非空白退回原因才成已退回。已退回由本人修改並重送。</td>
+</tr>
+<tr>
+<td>DEMO08</td>
+<td>本人可在活動開始前取消待審核或已核准案件，成已取消並保留紀錄；其他狀態或已到開始時刻不允許取消。已核准不能直接改時間或場地，須依取消及重新申請處理。沒有操作就保持原狀，不自動核准／退回／取消。</td>
+</tr>
+<tr>
+<td>DEMO09</td>
+<td>保存提交、重送、核准、退回、取消的操作者、操作當下角色快照、時間、前後狀態與原因，不能用現在角色回推過去權責。申請成立後的一般編輯不另存草稿；已退回的修改在重送成功時才寫入。歷史資料與稽核保留兩年，期滿進人工覆核，不能用本教材直接執行正式資料刪除。</td>
+</tr>
+<tr>
+<td>DEMO10</td>
+<td>同一場地的核准、取消、重送與建立必須使用同一個交易鎖定協定。核准時在鎖內重查衝突，避免兩人同時核准造成重疊。同一案件的過期版本不能覆蓋新版本。</td>
+</tr>
+<tr>
+<td>DEMO11</td>
+<td>既有校務身分服務提供使用者與場地授權；本示範用虛構識別值，不建立真實登入。身分服務不可用時拒絕新操作，不降級成所有人可審核。</td>
+</tr>
+<tr>
+<td>DEMO12</td>
+<td>教學容量假設為 10,000 筆案件、20 位同時使用者；目標 95% 查詢兩秒內、寫入三秒內。這是待測目標，不是已測結果。備份每日一次、可接受資料回復點 24 小時、服務回復目標 4 小時，仍須由實際工程與維運驗證。</td>
+</tr>
+<tr>
+<td>DEMO13</td>
+<td>示範交付需業務與工程完成需求走讀、P0 功能與權限／衝突案例通過、資料回復演練有證據，再由虛構業務負責人確認；此處所有執行結果目前均為未執行。</td>
+</tr>
+<tr>
+<td>DEMO14</td>
+<td>API 以 OpenAPI 3.1.1 表達；SQL Server DDL 與 API 都是本教材的技術提案。建立要求 Idempotency-Key，同一使用者與鍵在 24 小時內同內容重送回同案件，不新增單；換內容回 409。其他異動要求 If-Match，版本不符回 412，缺少回 400。</td>
+</tr>
+</tbody></table></div>
+<h3>共用樣本與對照</h3>
+<ul>
+<li>固定演練現在時刻：<code>2026-12-01T09:00:00+08:00</code>，測時間邊界時另明確指定時鐘。</li>
+<li>場地 A：<code>11111111-1111-4111-8111-111111111111</code>，顯示名「多功能教室 A」，啟用，每日 08:00～18:00。</li>
+<li>申請人甲、管理者乙是虛構角色，對應識別值分別為 <code>33333333-3333-4333-8333-333333333333</code>、<code>44444444-4444-4444-8444-444444444444</code>；其他管理者丙也有場地 A 授權。</li>
+<li>丁：沒有本人關係也沒有場地授權的同仁。</li>
+<li>樣本已核准案件：<code>22222222-2222-4222-8222-222222222222</code>，2026-12-09 10:00～11:00，清場到 11:15。它是測試前提，沒有在資料庫建立。</li>
+<li>所有 GUID、版本、畫面訊息及 traceId 都是範例。面向一般使用者的畫面顯示場地與狀態名稱，不要求使用者閱讀這些技術識別值。</li>
+</ul>
+<p><a id="terms"></a></p>
+<h3>名詞白話對照</h3>
+<p>範例中的技術名詞主要給工程師使用。行政同仁只要知道意思，不必會寫。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>名詞</th>
+<th>白話意思</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Idempotency-Key</td>
+<td>送出申請時附上的一次性編號；網路不穩重按送出，系統認得是同一筆，不會多建一張單。</td>
+</tr>
+<tr>
+<td>400</td>
+<td>送來的資料不合規定，例如必填沒填、用途全是空白。</td>
+</tr>
+<tr>
+<td>403</td>
+<td>看得到這筆案件，但沒有做這個動作的權限，例如管理者核准自己的申請。</td>
+</tr>
+<tr>
+<td>404</td>
+<td>找不到案件，或沒有權限看它；兩種情況回覆相同，避免透露他人案件是否存在。</td>
+</tr>
+<tr>
+<td>409</td>
+<td>和目前狀況衝突，例如時段已被占用，或案件已不是待審核。</td>
+</tr>
+<tr>
+<td>412</td>
+<td>畫面上的資料已經舊了，別人剛改過；系統拒絕覆蓋，請重新讀取再確認。</td>
+</tr>
+<tr>
+<td>503</td>
+<td>系統暫時無法服務，例如身分服務中斷或排隊等候逾時；保留資料稍後再查，不要直接重建一張。</td>
+</tr>
+<tr>
+<td>traceId</td>
+<td>每次出錯附上的追蹤編號；求助時提供給工程師，方便找到同一次紀錄。</td>
+</tr>
+<tr>
+<td>ETag</td>
+<td>系統替每筆案件目前版本貼的「版本標籤」。</td>
+</tr>
+<tr>
+<td>If-Match</td>
+<td>修改時帶回剛才拿到的 ETag，表示「我是依這個版本修改」；版本不同就回 412。</td>
+</tr>
+<tr>
+<td>UTC</td>
+<td>世界標準時間，等於台北時間減 8 小時；資料庫用它保存，畫面仍顯示台北時間。</td>
+</tr>
+<tr>
+<td>半開區間</td>
+<td>含開始那一刻、不含結束那一刻。例如樣本占用 10:00 到 11:15，11:15 開始的下一場不算重疊。</td>
+</tr>
+<tr>
+<td>並發</td>
+<td>兩人幾乎同一時間操作同一件事，例如兩位管理者同時核准時段重疊的申請。</td>
+</tr>
+</tbody></table></div>
+<p><a id="trace"></a></p>
+<h2 id="section-1">最後對照：同一條規則如何連到開發與驗收</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>業務條件</th>
+<th>需求與功能</th>
+<th>圖／資料／技術</th>
+<th>驗收</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>欄位與時間格式</td>
+<td>DEMO04→BR01→FR01、FR05。</td>
+<td>欄位定義、API Schema、SQL CHECK、UTC 轉換。</td>
+<td>AT01、AT06。</td>
+</tr>
+<tr>
+<td>含清場、相接允許</td>
+<td>DEMO05、DEMO06→BR02、BR03→FR01、FR03。</td>
+<td>流程判斷、OccupiedUntil、鎖內重查、SQL 時間欄位。</td>
+<td>AT02～AT06、AT09、AT10。</td>
+</tr>
+<tr>
+<td>送出與重送重查</td>
+<td>DEMO06、DEMO07→BR04→FR01、FR05。</td>
+<td>流程送出判斷、重送衝突檢查、保留表單輸入。</td>
+<td>AT02、AT13。</td>
+</tr>
+<tr>
+<td>不自審、角色範圍</td>
+<td>DEMO03→BR05、BR10→FR02、FR03。</td>
+<td>查詢權限、API 403／404、伺服器授權。</td>
+<td>AT07、AT08。</td>
+</tr>
+<tr>
+<td>退回與重送</td>
+<td>DEMO07→BR06、BR07→FR04、FR05。</td>
+<td>狀態圖、退回原因、resubmit、歷程。</td>
+<td>AT12、AT13。</td>
+</tr>
+<tr>
+<td>取消與等待</td>
+<td>DEMO08→BR08、BR09→FR06。</td>
+<td>狀態圖、取消交易、占用釋出。</td>
+<td>AT14、AT15。</td>
+</tr>
+<tr>
+<td>一致性、版本及留痕</td>
+<td>DEMO09、DEMO10、DEMO14→BR11→FR07、FR08。</td>
+<td>核准時序、rowversion、If-Match、去重與歷程表。</td>
+<td>AT01、AT10、AT11、AT16～AT18。</td>
+</tr>
+<tr>
+<td>保存生命週期</td>
+<td>DEMO09→BR12、NFR04。</td>
+<td>期滿人工覆核與備份，不直接執行刪除。</td>
+<td>AT16 及維運演練。</td>
+</tr>
+</tbody></table></div>
+<h3>用 AI 轉用時的指令</h3>
+<div class="code-card"><div class="code-tools"><span>可複製的指令或文字</span><button type="button" data-copy="copy-1" aria-label="複製可複製的指令或文字">複製此段</button></div><pre id="copy-1" tabindex="0">請先閱讀我提供的業務事實及這份文件範例。
+先判斷這次需要哪些文件，以及各自的讀者與用途；小型需求優先整合，
+不要因範例有十三類就全部產生。只沿用結構，不沿用範例的十五分鐘、
+開放時間、角色、保存年限、效能數字、技術架構或 API。
+先列來源、矛盾與最影響實作的待確認問題，取得答案後才分段成文。
+未知寫明需問誰與影響；技術方案標為提案，不當成校方已採用。
+最後對照需求、功能、圖、欄位、API、資料庫與驗收，指出不一致的位置。
+</pre></div>
+<p>本集的完整，是讓讀者看見文件需要回答的問題與上下游關係；正式專案的完整，仍以真實業務、工程及驗收證據確認。沒有系統執行證據時，所有測試結果都維持未執行。</p>
+<div class="footer">本網頁由 Markdown 原稿產生，無需安裝工具即可閱讀。案例與練習資料全為虛構；AI 協助整理，業務規則由人確認。</div></main></div><div id="copy-status" role="status" aria-live="polite"></div><script>
+const statusBox=document.getElementById('copy-status');let statusTimer;
+function announce(m){clearTimeout(statusTimer);statusBox.textContent=m;statusTimer=setTimeout(()=>{statusBox.textContent='';},6500);}
+document.addEventListener('click',async(e)=>{const b=e.target.closest('button[data-copy]');if(!b)return;const code=document.getElementById(b.dataset.copy);const text=code.textContent.replace(/\n$/,'');let ok=false;
+if(navigator.clipboard&&navigator.clipboard.writeText){try{await navigator.clipboard.writeText(text);ok=true;}catch{}}
+if(!ok){const a=document.createElement('textarea');a.value=text;a.setAttribute('readonly','');a.style.position='fixed';a.style.left='-9999px';document.body.append(a);a.select();try{ok=document.execCommand('copy');}catch{}a.remove();}
+if(ok){announce(b.dataset.copied || '已複製。切到 AI 或 MarkText，按 Ctrl+V 貼上，確認內容後再送出。');}else{if(code.hidden)code.hidden=false;const r=document.createRange();r.selectNodeContents(code);const s=window.getSelection();s.removeAllRanges();s.addRange(r);announce('瀏覽器無法自動複製，已選取全文。請按 Ctrl+C，再貼上。');}});
+const panels=[...document.querySelectorAll('.tab-panel')],tabLinks=[...document.querySelectorAll('.tabbar a')];
+function showTab(){if(!panels.length)return;const h=decodeURIComponent(location.hash.slice(1));const t=h?document.getElementById(h):null;const p=(t&&t.closest('.tab-panel'))||panels[0];panels.forEach(x=>{x.hidden=x!==p;});tabLinks.forEach(a=>{a.setAttribute('aria-current',a.dataset.tab===p.id?'true':'false');});if(t&&(t!==p||p.id==='u3'||p.id==='u4')){requestAnimationFrame(()=>{const header=document.querySelector('.sticky-head');if(header)document.documentElement.style.setProperty('--grill-head-offset',Math.ceil(header.getBoundingClientRect().height+12)+'px');t.scrollIntoView({block:'start',behavior:'instant'});});}else{window.scrollTo(0,0);}}
+window.addEventListener('hashchange',showTab);showTab();window.addEventListener('load',()=>{if(location.hash)showTab();});
+window.addEventListener('beforeprint',()=>panels.forEach(x=>{x.hidden=false;}));window.addEventListener('afterprint',showTab);
+const search=document.getElementById('chapter-search');if(search)search.addEventListener('input',()=>{const k=search.value.trim().toLocaleLowerCase();document.querySelectorAll('.sidebar a[data-topic]').forEach(a=>{a.hidden=!a.dataset.topic.toLocaleLowerCase().includes(k);});});
+document.getElementById('print-guide').addEventListener('click',()=>window.print());
+let opened=[];window.addEventListener('beforeprint',()=>{opened=[...document.querySelectorAll('details')].filter(d=>!d.open);opened.forEach(d=>{d.open=true;});});window.addEventListener('afterprint',()=>{opened.forEach(d=>{d.open=false;});opened=[];});
+</script></body></html>

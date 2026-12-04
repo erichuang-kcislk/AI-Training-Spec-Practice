@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>D07 驗收規格與測試案例：怎樣算符合需求</title><style>
+:root{color-scheme:light;--ink:#242238;--muted:#5d5a72;--accent:#6250A3;--navy:#2f2a52;--line:#e0dcec;--paper:#fff;--wash:#f4f3f9;--soft:#efecf8}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--wash);color:var(--ink);font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;font-size:18px;line-height:1.85}
+.topbar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:13px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:16px;font-weight:700;letter-spacing:.03em}.topbar a{color:#fff}.topbar button{background:#fff;color:var(--navy);border:0}.top-links{display:flex;align-items:center;gap:15px;font-size:14px;flex-wrap:wrap}
+.layout{max-width:1440px;margin:30px auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;padding:0 24px}.sidebar{position:sticky;top:92px;align-self:start;max-height:calc(100vh - 112px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.sidebar strong{display:block;font-size:15px;color:var(--muted);margin:0 8px 8px}.sidebar a{display:block;padding:8px 10px;font-size:15px;line-height:1.55;text-decoration:none;border-radius:8px}.sidebar a:hover,.sidebar a:focus-visible{background:var(--soft)}.sidebar a[hidden]{display:none}.sidebar label{display:block;font-size:14px;margin:0 8px 6px}.sidebar input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;margin-bottom:10px}input:focus-visible{outline:3px solid #f1ac38;outline-offset:2px}.nav-help{font-size:13px;color:var(--muted);margin:0 8px 10px}
+main{min-width:0;background:var(--paper);padding:40px 48px;border:1px solid var(--line);border-radius:20px}h1{font-size:34px;line-height:1.4;margin:0 0 20px}h2{font-size:27px;line-height:1.5;margin:54px 0 20px;border-top:2px solid var(--line);padding-top:28px}h3{font-size:21px;line-height:1.6;margin:30px 0 12px;color:var(--navy)}h4{font-size:19px;margin:24px 0 10px}p{margin:12px 0 20px}a{color:#5140a0;overflow-wrap:anywhere;text-underline-offset:3px}strong{font-weight:750}li{margin:5px 0}ul,ol{padding-left:1.7em}blockquote{border-left:5px solid var(--accent);padding:8px 22px;margin:20px 0;background:var(--soft);border-radius:0 10px 10px 0}blockquote p{margin:8px 0}
+.table-wrap{max-width:100%;overflow:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.7}th,td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}th{background:var(--soft);font-weight:750}tbody tr:nth-child(even){background:#fbfafd}img{max-width:100%;height:auto;display:block;margin:20px auto;border-radius:12px;border:1px solid var(--line);background:#fff}code{font-family:inherit;background:#efedf6;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+.code-card{border:1px solid #cdc5e6;border-radius:12px;background:#faf9fd;margin:20px 0;overflow:hidden}.code-tools{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px;background:var(--soft);font-size:14px;font-weight:650}.code-card pre{margin:0;padding:20px 22px;overflow:auto;max-height:580px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:17px;line-height:1.9}.code-card pre code{background:transparent;padding:0;border-radius:0;font-family:inherit}
+button{font-family:inherit;font-size:15px;font-weight:700;padding:9px 16px;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;min-height:42px}button:hover{filter:brightness(.95)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f1ac38;outline-offset:3px}
+details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0;background:#fcfbfe}details summary{cursor:pointer;font-weight:700;color:var(--navy)}.source-card{border-color:#cdc5e6}.button-link{display:inline-block;background:var(--accent);color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:700}.button-link:hover{filter:brightness(.95)}.excel-card{border:1px solid #cdc5e6;border-radius:14px;padding:18px 22px;margin:20px 0;background:#fcfbfe}.excel-note{font-size:16px;color:var(--muted)}.excel-table th,.excel-table td{min-width:120px;font-size:15px}.excel-table td{height:56px}.page-note{border:1px solid #d6cfee;background:#f6f3fd;border-radius:12px;padding:15px 20px;font-size:16px}.footer{font-size:14px;color:var(--muted);margin-top:40px;border-top:1px solid var(--line);padding-top:18px}#copy-status{position:fixed;bottom:20px;right:20px;z-index:10;background:var(--navy);color:#fff;max-width:min(440px,90vw);padding:12px 18px;border-radius:10px;box-shadow:0 6px 20px #2f2a5226}#copy-status:empty{display:none}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;height:calc(100vh - 110px);min-height:480px;margin:24px 0;scroll-margin-top:90px}.split-pane{height:100%;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:14px;padding:4px 20px 18px;background:#fff}.split-spec{background:#fcfbfe}.split-pane h2{margin-top:14px;padding-top:0;border-top:0}.split-pane table{min-width:0;font-size:15px}.split-pane th,.split-pane td{padding:8px 10px}
+.answer-card{border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:12px;padding:12px 18px 4px;margin:16px 0;background:#fff;break-inside:avoid}.answer-card>p:first-child{margin:4px 0}.answer-q{margin:4px 0 10px;font-size:17px}.answer-card .table-wrap{margin:8px 0 12px}.answer-card table{min-width:0!important;font-size:16px}.answer-card thead{display:none}.answer-card td:first-child{width:7.5em;font-weight:700;color:var(--navy);white-space:nowrap;background:var(--soft)}.answer-card tbody tr:first-child td:last-child{font-weight:700;color:#1d6b46}.answer-card tbody tr:nth-child(even){background:transparent}
+.sticky-head{position:sticky;top:0;z-index:5}.sticky-head .topbar{position:static}.tabbar{display:flex;gap:8px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line);padding:9px 24px;box-shadow:0 2px 8px #2f2a5212}.tabbar a{flex:none;padding:7px 15px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:700;color:var(--navy);background:var(--soft);white-space:nowrap}.tabbar a:hover{filter:brightness(.96)}.tabbar a[aria-current="true"]{background:var(--accent);color:#fff}
+.builder{border:1px solid #cdc5e6;border-radius:14px;padding:18px 22px;background:#fcfbfe;margin:18px 0;display:grid;gap:14px}.builder label{display:grid;gap:5px;font-weight:700;font-size:16px;color:var(--navy)}.builder label[hidden]{display:none}.builder input[type=text],.builder textarea,.builder input[type=number]{font:inherit;font-weight:400;font-size:16px;line-height:1.6;padding:8px 11px;border:1px solid #cdc5e6;border-radius:8px;color:var(--ink);background:#fff;width:100%}.builder textarea{resize:vertical}.builder input[type=number]{width:5.5em}.builder fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}.builder legend{font-weight:700;color:var(--navy);margin-bottom:6px;font-size:16px}.builder fieldset label{display:flex;gap:10px;align-items:center;font-weight:400;color:var(--ink)}.builder-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.builder-row label{display:flex;align-items:center;gap:8px;font-weight:700}.builder .ghost{background:#fff;color:var(--accent)}.builder-note{font-size:14px;color:var(--muted);margin:0}
+html:has(.tabbar){scroll-padding-top:var(--grill-head-offset,136px)}.layout.single{grid-template-columns:minmax(0,1fr)}.tabs-page .split{height:calc(100vh - 150px);scroll-margin-top:130px}.tab-panel>h2:first-child{margin-top:6px;border-top:0;padding-top:0}.tab-panel[hidden]{display:none}.tab-next{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);text-align:right;font-weight:700}
+@media(max-width:1180px){.layout:has(.split){grid-template-columns:minmax(0,1fr)}.layout:has(.split) .sidebar{display:none}}
+@media(max-width:980px){.split{grid-template-columns:1fr;height:auto;min-height:0}.split-pane{height:auto;overflow:visible}.layout{grid-template-columns:1fr;margin:20px auto;padding:0 14px}.sidebar{position:static;max-height:250px}.sidebar a{display:inline-block;margin:2px}main{padding:26px 22px}h1{font-size:28px}h2{font-size:24px}.topbar{padding:12px 16px;flex-wrap:wrap}.brand{font-size:14px}body{font-size:17px}table{min-width:560px}}
+@media print{@page{size:A4;margin:16mm}body{background:#fff;font-size:10.5pt;line-height:1.65}.topbar,.sidebar,.code-tools,#copy-status{display:none!important}.layout{display:block;margin:0;padding:0;max-width:none}main{padding:0;border:0;border-radius:0}h1{font-size:22pt}h2{font-size:16pt;margin-top:22pt;padding-top:12pt;break-after:avoid}h3,h4{font-size:12pt;break-after:avoid}.code-card{break-inside:avoid}.code-card pre{max-height:none;overflow:visible;font-size:10pt;line-height:1.6;padding:10pt}.table-wrap{overflow:visible}table{min-width:0;font-size:9pt;line-height:1.5}tr{break-inside:avoid}th,td{padding:6pt}a{color:inherit}img{max-height:160mm;object-fit:contain;break-inside:avoid}details{padding:8pt}.tabbar{display:none}.tab-panel[hidden]{display:block!important}.tab-panel+.tab-panel{break-before:page}.tab-next{display:none}.split{display:block;height:auto}.split-pane{height:auto;overflow:visible;border:0;padding:0}}
+</style></head><body><header class="topbar"><div class="brand">林口康橋國際學校｜規格文件班</div><div class="top-links"><a href="../../01_%E5%AD%B8%E5%93%A1%E8%AC%9B%E7%BE%A9%E8%88%87%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97.html">學員講義</a><a href="../../02_%E7%B7%B4%E7%BF%92%E8%B3%87%E6%96%99/01_%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE_%E5%8E%9F%E5%A7%8B%E8%B3%87%E6%96%99.html">原始資料</a><a href="../../01_%E5%AD%B8%E5%93%A1%E8%AC%9B%E7%BE%A9%E8%88%87%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97.html#checklist">檢核表</a><button type="button" id="print-guide">列印／存成 PDF</button></div></header><div class="layout"><nav class="sidebar" aria-label="章節"><strong>選一個章節閱讀</strong><label for="chapter-search">篩選章節標題</label><input id="chapter-search" type="search" placeholder="例如：流程圖、驗收" autocomplete="off"><p class="nav-help">搜尋全文請按 Ctrl+F</p><a href="#section-1" data-topic="1 環境與資料">1 環境與資料</a><a href="#section-2" data-topic="2 明確案例">2 明確案例</a><a href="#section-3" data-topic="3 通過條件與結果記錄">3 通過條件與結果記錄</a></nav><main id="main"><div class="page-note">課後案例包。由同名 Markdown 產生；Markdown 原稿可用 MarkText 開啟修改。</div><h1>D07 驗收規格與測試案例：怎樣算符合需求</h1>
+<p><a href="../04_%E5%B8%B8%E8%A6%8B%E6%96%87%E4%BB%B6%E5%AE%8C%E6%95%B4%E7%AF%84%E4%BE%8B.html">回文件索引</a> · <a href="00_%E5%85%B1%E5%90%8C%E6%A1%88%E4%BE%8B%E8%88%87%E6%A2%9D%E4%BB%B6.html">共同案例與條件</a></p>
+<blockquote>
+<p>虛構場地借用教學範例，未經校方核定；實際系統、API、資料庫與驗收均未執行。引用的 DEMO 條件請見共同案例。</p>
+</blockquote>
+<p>文件名稱：場地借用驗收計畫｜讀者：業務、測試及工程。狀態：案例已寫，所有執行結果均未執行。依據：BR01～BR12、FR01～FR08。</p>
+<h2 id="section-1">1 環境與資料</h2>
+<p>使用隔離測試環境與虛構身分，固定演練時鐘為 2026-12-01 09:00 台北時間。建立場地 A 及前述 12/09 10:00～11:00 已核准前提；各案例獨立重設，不能連續相互污染。並發案例使用兩位不同管理者、兩個同場地待審核案件。案例中的 400、403、404、409、412、503、ETag、If-Match 與並發等名詞，白話意思見 <a href="00_%E5%85%B1%E5%90%8C%E6%A1%88%E4%BE%8B%E8%88%87%E6%A2%9D%E4%BB%B6.html#terms">00 名詞對照</a>。</p>
+<h2 id="section-2">2 明確案例</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>案例</th>
+<th>前提與操作</th>
+<th>預期結果</th>
+<th>規則</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AT01 正常</td>
+<td>甲申請 A，12/09 11:15～12:00，用途「課程討論」，乙核准。</td>
+<td>建立待審核，再已核准；占用到 12:15，含建立與核准歷程。</td>
+<td>BR01～BR05、BR11。</td>
+</tr>
+<tr>
+<td>AT02 清場衝突</td>
+<td>申請 11:00 或 11:14～12:00。</td>
+<td>409 衝突，保留表單、不成立單；兩例分別執行。</td>
+<td>BR03、BR04。</td>
+</tr>
+<tr>
+<td>AT03 相接</td>
+<td>申請 11:15～12:00。</td>
+<td>與既有清場剛好相接，其他條件合法可成立待審核，不直接核准。</td>
+<td>BR03、BR04。</td>
+</tr>
+<tr>
+<td>AT04 反向相接</td>
+<td>新活動 09:00～09:45，清場到 10:00。</td>
+<td>與既有 10:00 開始相接，允許成立。</td>
+<td>BR03。</td>
+</tr>
+<tr>
+<td>AT05 反向重疊</td>
+<td>新活動 09:00～09:46，清場到 10:01。</td>
+<td>衝突，不成立單；不能漏算新申請的清場。</td>
+<td>BR03。</td>
+</tr>
+<tr>
+<td>AT06 欄位與開放時間</td>
+<td>用途純空白；開始等於結束；17:00～17:46；缺場地，分別送出。</td>
+<td>400 對應驗證錯誤，保留表單；17:45 結束且其他合法則可成立。</td>
+<td>BR01、BR02。</td>
+</tr>
+<tr>
+<td>AT07 越權查詢</td>
+<td>無本人關係與場地授權的丁讀明細，並查詢含該案件的篩選條件。</td>
+<td>明細 404，不回案件存在與內容；清單及總數均不納入該案件，不因此取得操作權。</td>
+<td>BR10。</td>
+</tr>
+<tr>
+<td>AT08 不自審</td>
+<td>兼任管理者的甲核准自己的待審核單。</td>
+<td>403，仍待審核，沒有核准歷程；由其他授權管理者處理。</td>
+<td>BR05、BR10。</td>
+</tr>
+<tr>
+<td>AT09 核准重查</td>
+<td>兩個原本可送出的待審核申請時間重疊，乙先核准其一。</td>
+<td>第二筆再核准時 409，維持待審核，不自動退回。</td>
+<td>BR05。</td>
+</tr>
+<tr>
+<td>AT10 並發核准</td>
+<td>乙、丙同時核准兩筆同場地重疊申請。</td>
+<td>最多一筆已核准；另一筆重查後 409，或鎖逾時 503 後重新讀取再確認；不可兩筆均核准。</td>
+<td>BR05、BR11。</td>
+</tr>
+<tr>
+<td>AT11 交易失敗</td>
+<td>在核准寫入或歷程保存前注入測試故障。</td>
+<td>整個交易回復，案件及成功歷程不出現半套；回 503／500 與 traceId，重讀後再判斷。</td>
+<td>BR11。</td>
+</tr>
+<tr>
+<td>AT12 退回</td>
+<td>乙對他人待審核單填「請補用途」退回；另以純空白原因嘗試。</td>
+<td>前者已退回並留原因；後者 400、仍待審核。</td>
+<td>BR06、BR11。</td>
+</tr>
+<tr>
+<td>AT13 重送</td>
+<td>甲修改本人已退回單為合法資料後重送；另以衝突時段重送。</td>
+<td>合法時待審核、保存修改與歷程；衝突時仍已退回，舊資料不被覆蓋。</td>
+<td>BR04、BR07。</td>
+</tr>
+<tr>
+<td>AT14 取消</td>
+<td>甲在開始前取消本人待審核或已核准單。</td>
+<td>已取消、資料與歷程保留；已核准占用釋出。</td>
+<td>BR08、BR11。</td>
+</tr>
+<tr>
+<td>AT15 取消邊界</td>
+<td>固定現在等於開始時刻，或以已退回／已取消單嘗試取消。</td>
+<td>409，不變狀態；無查看權限者取消他人回 404，可查看但非本人回 403，分別測試。</td>
+<td>BR08、BR09、BR10。</td>
+</tr>
+<tr>
+<td>AT16 歷程與保存</td>
+<td>一筆退回→重送→核准→開始前取消，檢查各事件；資料達保存期。</td>
+<td>歷次操作者、時間、前後狀態、原因保留；期滿進人工覆核，不自動刪除。</td>
+<td>BR11、BR12。</td>
+</tr>
+<tr>
+<td>AT17 重複建立</td>
+<td>同一人、同鍵、同內容在 24 小時內重送；再用同鍵換內容。</td>
+<td>同內容回 200、相同案件，不再建單；換內容 409。首次建立回 201。</td>
+<td>BR11、DEMO14。</td>
+</tr>
+<tr>
+<td>AT18 過期版本</td>
+<td>以舊 ETag 再核准、退回、重送或取消；另不帶 If-Match。</td>
+<td>舊版本 412、原資料不變；缺 header 400。重讀後由人重新確認，不自動覆蓋。</td>
+<td>BR11、DEMO14。</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-3">3 通過條件與結果記錄</h2>
+<p>每次執行記測試人、時間、版本、輸入、實際結果、證據位置及通過／失敗。所有 P0、權限、時間與並發案例通過，重大缺陷解決，才能提交業務驗收。備份回復、效能與外部身分失敗另執行 NFR 測試。</p>
+<p>目前只有文件及契約檢查，沒有上述系統，因此不能把「預期結果」抄進「實際結果」。驗收簽認表保留「未執行、未簽認」。</p>
+<p><a href="../04_%E5%B8%B8%E8%A6%8B%E6%96%87%E4%BB%B6%E5%AE%8C%E6%95%B4%E7%AF%84%E4%BE%8B.html">回文件索引</a> · <a href="00_%E5%85%B1%E5%90%8C%E6%A1%88%E4%BE%8B%E8%88%87%E6%A2%9D%E4%BB%B6.html">共同案例與條件</a></p>
+<div class="footer">本網頁由 Markdown 原稿產生，無需安裝工具即可閱讀。案例與練習資料全為虛構；AI 協助整理，業務規則由人確認。</div></main></div><div id="copy-status" role="status" aria-live="polite"></div><script>
+const statusBox=document.getElementById('copy-status');let statusTimer;
+function announce(m){clearTimeout(statusTimer);statusBox.textContent=m;statusTimer=setTimeout(()=>{statusBox.textContent='';},6500);}
+document.addEventListener('click',async(e)=>{const b=e.target.closest('button[data-copy]');if(!b)return;const code=document.getElementById(b.dataset.copy);const text=code.textContent.replace(/\n$/,'');let ok=false;
+if(navigator.clipboard&&navigator.clipboard.writeText){try{await navigator.clipboard.writeText(text);ok=true;}catch{}}
+if(!ok){const a=document.createElement('textarea');a.value=text;a.setAttribute('readonly','');a.style.position='fixed';a.style.left='-9999px';document.body.append(a);a.select();try{ok=document.execCommand('copy');}catch{}a.remove();}
+if(ok){announce(b.dataset.copied || '已複製。切到 AI 或 MarkText，按 Ctrl+V 貼上，確認內容後再送出。');}else{if(code.hidden)code.hidden=false;const r=document.createRange();r.selectNodeContents(code);const s=window.getSelection();s.removeAllRanges();s.addRange(r);announce('瀏覽器無法自動複製，已選取全文。請按 Ctrl+C，再貼上。');}});
+const panels=[...document.querySelectorAll('.tab-panel')],tabLinks=[...document.querySelectorAll('.tabbar a')];
+function showTab(){if(!panels.length)return;const h=decodeURIComponent(location.hash.slice(1));const t=h?document.getElementById(h):null;const p=(t&&t.closest('.tab-panel'))||panels[0];panels.forEach(x=>{x.hidden=x!==p;});tabLinks.forEach(a=>{a.setAttribute('aria-current',a.dataset.tab===p.id?'true':'false');});if(t&&(t!==p||p.id==='u3'||p.id==='u4')){requestAnimationFrame(()=>{const header=document.querySelector('.sticky-head');if(header)document.documentElement.style.setProperty('--grill-head-offset',Math.ceil(header.getBoundingClientRect().height+12)+'px');t.scrollIntoView({block:'start',behavior:'instant'});});}else{window.scrollTo(0,0);}}
+window.addEventListener('hashchange',showTab);showTab();window.addEventListener('load',()=>{if(location.hash)showTab();});
+window.addEventListener('beforeprint',()=>panels.forEach(x=>{x.hidden=false;}));window.addEventListener('afterprint',showTab);
+const search=document.getElementById('chapter-search');if(search)search.addEventListener('input',()=>{const k=search.value.trim().toLocaleLowerCase();document.querySelectorAll('.sidebar a[data-topic]').forEach(a=>{a.hidden=!a.dataset.topic.toLocaleLowerCase().includes(k);});});
+document.getElementById('print-guide').addEventListener('click',()=>window.print());
+let opened=[];window.addEventListener('beforeprint',()=>{opened=[...document.querySelectorAll('details')].filter(d=>!d.open);opened.forEach(d=>{d.open=true;});});window.addEventListener('afterprint',()=>{opened.forEach(d=>{d.open=false;});opened=[];});
+</script></body></html>

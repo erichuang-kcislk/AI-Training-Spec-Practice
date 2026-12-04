@@ -1,0 +1,23 @@
+flowchart TD
+    Start(["提單人發現設備問題"]) --> Fill["提單人：填地點、設備、問題描述並送出"]
+    Fill --> Check{"三項必填都有填？"}
+    Check -->|"否"| Missing["系統：提示缺項，保留已填內容"]
+    Missing --> Fill
+    Check -->|"是"| Wait["系統：成立報修單，狀態「待指派」"]
+    Wait --> Who{"待指派時，誰先操作？"}
+    Who -->|"提單人取消"| CancelStep["提單人：取消報修單"]
+    CancelStep --> Cancel(["已取消，報修單保留"])
+    Who -->|"管理者指定承辦"| Assign["管理者：指定承辦，狀態「處理中」"]
+    Assign --> Work["承辦：填處理結果並送出"]
+    Work --> HasResult{"處理結果有填？"}
+    HasResult -->|"否"| NoResult["系統：提示補填處理結果"]
+    NoResult --> Work
+    HasResult -->|"是"| ToConfirm["系統：狀態改為「待確認」"]
+    ToConfirm --> Fixed{"提單人：修好了嗎？"}
+    Fixed -->|"修好了"| Closed(["已結案"])
+    Fixed -->|"仍有問題"| Reason{"有填仍有問題的原因？"}
+    Reason -->|"否"| NoReason["系統：提示補填原因"]
+    NoReason --> Fixed
+    Reason -->|"是"| Back["系統：退回原承辦，狀態「處理中」"]
+    Back --> Work
+    %% 圖旁共通規則：每一步都受權限限制（R06）；沒有人操作時停在原狀態（R07）；每次送出、確認、退回都留下處理紀錄（R08）。

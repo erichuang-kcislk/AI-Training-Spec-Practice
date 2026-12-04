@@ -1,0 +1,33 @@
+sequenceDiagram
+    actor Manager as 場地管理者
+    participant UI as 審核介面
+    participant API as API與業務用例
+    participant DB as SQL Server
+    Manager->>UI: 確認他人待審核案件
+    UI->>API: 核准請求，帶If-Match
+    API->>API: 驗證身分、可見範圍、操作角色與不得自審
+    alt 不存在或不在可見範圍
+        API-->>UI: 404，不回案件內容
+    else 可見但無核准權責或為自審
+        API-->>UI: 403，不改狀態
+    else 權責檢查通過
+        API->>DB: 開始交易，取得同場地排他鎖
+        DB-->>API: 鎖取得結果
+        alt 鎖失敗
+            API->>DB: 回復交易
+            API-->>UI: 503與traceId，保留原狀
+        else 鎖取得
+            API->>DB: 重讀案件；重查操作角色與不得自審、版本、狀態、時間與占用
+            DB-->>API: 目前資料
+            alt 檢查失敗
+                API->>DB: 回復交易
+                API-->>UI: 403、412或409，不改狀態
+            else 檢查通過
+                API->>DB: 更新已核准並新增歷程
+                API->>DB: 提交交易
+                DB-->>API: 新版本
+                API-->>UI: 200與新ETag
+                UI-->>Manager: 顯示已核准與歷程
+            end
+        end
+    end
